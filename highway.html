@@ -43,15 +43,15 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 
 #touch button{position:fixed;width:72px;height:72px;border-radius:50%;background:rgba(255,244,220,.88);border:3px solid var(--ink);display:grid;place-items:center;font-size:15px;padding:0}
 #touch button.on{background:var(--gold)}
 #touch svg{width:30px;fill:var(--ink)}
-/* Phone: left thumb = Left + Brake, right thumb = Right + Nitro. The middle stays free for the car */
-#touch #tL,#touch #tR{width:96px;height:96px;bottom:20px}#touch #tL svg,#touch #tR svg{width:42px}
-#tL{left:16px}#tR{right:16px}
-#tB{left:28px;bottom:128px}#tN{right:28px;bottom:128px}#tH{left:calc(50% - 36px);bottom:20px}
+/* Phone: left thumb steers, right thumb has Nitro, Brake and Horn, so turning and nitro work together */
+#touch #tL,#touch #tR,#touch #tN{width:88px;height:88px;bottom:20px}#touch #tL svg,#touch #tR svg{width:40px}#touch #tN{font-size:18px}
+#tL{left:12px}#tR{left:108px}#tN{right:16px}
+#tB{right:24px;bottom:118px}#tH{right:24px;bottom:200px}
 .touch #pSpd{top:14px;bottom:auto;width:auto;padding:6px 10px}
 .touch #pSpd b{display:inline;font-size:26px}.touch #pSpd b+span{margin-left:4px}.touch #nit{height:10px;margin:1px 0 0}.touch #nit+span{display:none}
 .touch #pLap{width:112px;min-width:0;padding:6px 10px}.touch #pLap b,.touch #pPos b{font-size:24px;white-space:nowrap}
 @media(orientation:portrait){.touch #pSpd{left:108px;right:136px;max-width:170px}.touch #bar{top:104px;left:16px;right:204px;width:auto;transform:none}.touch #msg{top:max(24%,156px)}}
-@media(orientation:landscape){.touch #pSpd{left:108px;right:auto;width:124px}.touch #bar{left:248px;right:144px;width:auto;transform:none}.touch #tools{top:80px}.touch #msg{top:max(24%,130px)}#tH{left:auto;right:128px}#tB,#tN{bottom:122px}}
+@media(orientation:landscape){.touch #pSpd{left:108px;right:auto;width:124px}.touch #bar{left:248px;right:144px;width:auto;transform:none}.touch #tools{top:80px}.touch #msg{top:max(24%,130px)}#tB{right:114px;bottom:20px}#tH{bottom:118px}}
 @media(max-width:350px){.touch #pSpd b+span{display:none}}
 .sheet{position:fixed;inset:0;display:grid;align-items:center;justify-items:start;padding:20px clamp(16px,6vw,90px);overflow:auto;touch-action:auto}
 .card{background:var(--maroon);color:var(--cream);border:4px solid var(--gold);border-radius:22px;padding:22px 24px;width:min(420px,100%);box-shadow:0 0 0 5px var(--ink)}
@@ -289,8 +289,15 @@ addEventListener('keydown',e=>{
   if(e.code=='KeyM')sound();
 });
 addEventListener('keyup',e=>{const k=MAP[e.code];if(k)key[k]=0});
-const letGo=()=>{for(const k in key)key[k]=0;document.querySelectorAll('#touch .on').forEach(b=>b.classList.remove('on'))};
-for(const[i,k]of[['tL','l'],['tR','r'],['tB','b'],['tN','n'],['tH','h']]){const b=$(i);
+const steer=new Map(),letGo=()=>{steer.clear();for(const k in key)key[k]=0;document.querySelectorAll('#touch .on').forEach(b=>b.classList.remove('on'))};
+// Steering: one thumb can slide from one arrow to the other without lifting
+const steerSet=()=>{for(const[i,k]of[['tL','l'],['tR','r']]){key[k]=[...steer.values()].includes(k)?1:0;$(i).classList.toggle('on',!!key[k])}};
+const steerAt=e=>{steer.set(e.pointerId,e.clientX<($('tL').getBoundingClientRect().right+$('tR').getBoundingClientRect().left)/2?'l':'r');steerSet()};
+for(const i of['tL','tR']){const b=$(i);
+  b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);steerAt(e)});
+  b.addEventListener('pointermove',e=>{if(steer.has(e.pointerId))steerAt(e)});
+  for(const t of['pointerup','pointercancel'])b.addEventListener(t,e=>{steer.delete(e.pointerId);steerSet()})}
+for(const[i,k]of[['tB','b'],['tN','n'],['tH','h']]){const b=$(i);
   b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);key[k]=1;b.classList.add('on');if(k=='h')horn()});
   for(const t of['pointerup','pointercancel'])b.addEventListener(t,()=>{key[k]=0;b.classList.remove('on')})}
 const setTouch=()=>{if(touch)return;touch=true;document.body.classList.add('touch');size();if(mode=='race'||mode=='count')$('touch').hidden=false};
