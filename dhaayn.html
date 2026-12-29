@@ -178,7 +178,7 @@ function kill(f,head){
 function shoot(x,y){
   if(mode!='play'||endT||cool>0||ducked>.35||down)return;const b=GUN[gun];
   if(ammo<=0){S.empty();cool=.2;$('duck').classList.add('need');if(msgT<=0)say('Chhupo dabaye rakho!',.8);return}
-  ammo--;shots++;cool=b.cd;flash=1;S.shot();ammohud();if(!ammo){$('duck').classList.add('need');say('Goli khatam! Chhupo!',.9)}else if(ammo==lowAt(b)){beep(880,.09,'square',.07);beep(880,.09,'square',.07,660,.13);say('Goli kam hai!',.9)}
+  ammo--;shots++;cool=b.cd;flash=1;S.shot();ammohud();if(!ammo){$('duck').classList.add('need');say('Goli khatam! Chhupo!',.9)}else if(ammo==lowAt(b)){beep(880,.09,'square',.07);beep(880,.09,'square',.07,660,.13);say('Reload! Reload!',.9)}
   aimX=x;let any1=false;
   // Bombs in the air first, they sit in front of everything
   for(const o of bombs)if(!o.gone&&Math.hypot(o.x-x,o.y-y)<30*o.s+b.r+6){o.gone=1;any1=true;score+=80;pop('Bomb uda diya! +80',o.x,o.y-20);for(let i=0;i<12;i++)bit(o.x,o.y,any(['#ff8a1f','#ffe08a']),6,220)}
@@ -257,7 +257,7 @@ const hearthud=()=>{$('pH').innerHTML=Array.from({length:HEARTS},(_,i)=>`<svg cl
 // Warn while there are still a few bullets left
 const lowAt=b=>Math.max(1,Math.round(b.mag*.3));
 // The button says it must be held, and fills up while the gun reloads
-const duckText=()=>{const b=GUN[gun],full=ammo>=b.mag,s=!down?'dabaye rakho':full?'ab chhodo':'goli bhar rahi hai',n=down?'Chhupe ho':'Chhupo';if($('dT').textContent!=n)$('dT').textContent=n;if($('dS').textContent!=s)$('dS').textContent=s;$('duck').style.setProperty('--k',down?(full?1:reload/b.rl).toFixed(2):0)};
+const duckText=()=>{const b=GUN[gun],full=ammo>=b.mag,s=!down?'dabaye rakho':full?'ab chhodo':'goli bhar rahi hai',n=down?'Reload':'Chhupo';if($('dT').textContent!=n)$('dT').textContent=n;if($('dS').textContent!=s)$('dS').textContent=s;$('duck').style.setProperty('--k',down?(full?1:reload/b.rl).toFixed(2):0)};
 const ammohud=()=>{const b=GUN[gun],a=$('amm'),low=ammo<=lowAt(b);$('pA').classList.toggle('low',low);$('duck').classList.toggle('low',low&&ammo>0);a.classList.toggle('big',b.mag>6);if(b.mag>6)a.textContent=ammo+'/'+b.mag;else a.innerHTML=Array.from({length:b.mag},(_,i)=>`<i class="${i<ammo?'':'x'}"></i>`).join('')};
 function hud(){const s=String(score);if($('sc').textContent!=s)$('sc').textContent=s;const m=Math.min(5,1+Math.floor(combo/4)),q=m>1?`Combo x${m}`:bossUp?'Boss!':`Gunde ${left+foes.filter(f=>!f.dead&&f.k!='civ').length}`;if($('cb').textContent!=q)$('cb').textContent=q;
   $('boss').hidden=!boss||boss.gone;if(boss)$('bh').style.width=clamp(boss.hp/boss.max,0,1)*100+'%'}
