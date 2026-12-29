@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://rohitgta77.github.io/games/"><img src="games-preview.png" alt="Desi browser games: Mummy Aa Gayi!, Highway Raja aur Kabadi Raja" width="100%"></a>
+<a href="https://rohitgta77.github.io/games/"><img src="games-preview.png" alt="Desi browser games: Mummy Aa Gayi!, Dhaayn Dhaayn!, Highway Raja aur Kabadi Raja" width="100%"></a>
 
 # 🎮 Desi browser games
 
@@ -8,7 +8,7 @@
 
 ### [▶️ Abhi khelo: rohitgta77.github.io/games](https://rohitgta77.github.io/games/)
 
-[😱 Mummy Aa Gayi!](#-mummy-aa-gayi) · [🏁 Highway Raja](#-highway-raja) · [🛒 Kabadi Raja](#-kabadi-raja)
+[😱 Mummy Aa Gayi!](#-mummy-aa-gayi) · [💥 Dhaayn Dhaayn!](#-dhaayn-dhaayn) · [🏁 Highway Raja](#-highway-raja) · [🛒 Kabadi Raja](#-kabadi-raja)
 
 </div>
 
@@ -34,11 +34,34 @@ Computer par mouse ya `Space` daba ke rakho. Ant mein apna title pao, score card
 
 ---
 
+## 💥 Dhaayn Dhaayn!
+
+<a href="https://rohitgta77.github.io/games/dhaayn.html"><img src="dhaayn-preview.png" alt="Bazaar mein boss aur gunde, saamne hero ki bandook" width="100%"></a>
+
+Mohalle mein gunde ghus aaye hain. Hero tum ho. Laal gola band hone se pehle chhup jao!
+
+| | Kaise khele |
+|---|---|
+| 👆 **Tap / click** | Goli chalao. Sar par nishana, zyada score |
+| 🧱 **Chhupo daba ke rakho** | Goli se bacho, gun bhi bhar jati hai (computer par `Space`) |
+| ☕ **Udti chai** | Tap karo, ek jaan wapas |
+| 🙌 **Haath upar wale** | Aam log hain, unhe mat maaro |
+
+**5 level:** Bazaar → Railway yard → Purani haveli → Godown → Bada Bhai ka adda. Har level mein ek boss, aur jeetne par naya hathiyar.
+
+### [▶️ Dhaayn Dhaayn! khelo](https://rohitgta77.github.io/games/dhaayn.html)
+
+---
+
 ## 🏁 Highway Raja
 
 <a href="https://rohitgta77.github.io/games/highway.html"><img src="highway-preview.png" alt="Registan ke highway par laal race car" width="100%"></a>
 
-3 lap, 7 rivals. Truck aur auto se bacho, chai uthao, nitro maaro.
+Truck aur auto se bacho, chai uthao, nitro maaro. Top 3 mein aao to agla level khulega.
+
+🏜️ Jaipur → 🌊 Mumbai → 🌴 Kochi → 🏔️ Manali → 🌃 Delhi
+
+**10 level, 5 sheher, 5 gaadiyan:** Raja 01, Dhakkad, Toofan, Bijli aur Maharaja. Har sheher jeetne par nayi gaadi.
 
 | Button | Kaam |
 |---|---|
@@ -47,7 +70,7 @@ Computer par mouse ya `Space` daba ke rakho. Ant mein apna title pao, score card
 | `H` | Horn, aage wale side denge |
 | `P` / `M` | Pause / sound |
 
-Gaadi ka rang aur mushkil (Aasaan, Normal, Mushkil) khud chuno. Phone par touch se chalta hai.
+Gaadi ka rang aur mushkil (Aasaan, Normal, Mushkil) khud chuno. Phone par gol steering ya button, jo pasand ho Setting mein chuno.
 
 ### [▶️ Highway Raja khelo](https://rohitgta77.github.io/games/highway.html)
 
@@ -75,6 +98,7 @@ Har game ek hi HTML file hai: seedha HTML, CSS aur JavaScript. Koi build step na
 |---|---|
 | [`index.html`](index.html) | Home page |
 | [`mummy.html`](mummy.html) | Mummy Aa Gayi! |
+| [`dhaayn.html`](dhaayn.html) | Dhaayn Dhaayn! |
 | [`highway.html`](highway.html) | Highway Raja |
 | [`kabadi.html`](kabadi.html) | Kabadi Raja |
 
