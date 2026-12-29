@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://rohitgta77.github.io/games/"><img src="games-preview.png" alt="Desi browser games: Mummy Aa Gayi!, Dhaayn Dhaayn!, Highway Raja aur Kabadi Raja" width="100%"></a>
+<a href="https://rohitgta77.github.io/games/"><img src="games-preview.png" alt="Desi browser games: Highway Raja, Kabadi Raja, Mummy Aa Gayi! aur Dhaayn Dhaayn!" width="100%"></a>
 
 # 🎮 Desi browser games
 
@@ -8,9 +8,46 @@
 
 ### [▶️ Abhi khelo: rohitgta77.github.io/games](https://rohitgta77.github.io/games/)
 
-[😱 Mummy Aa Gayi!](#-mummy-aa-gayi) · [💥 Dhaayn Dhaayn!](#-dhaayn-dhaayn) · [🏁 Highway Raja](#-highway-raja) · [🛒 Kabadi Raja](#-kabadi-raja)
+[🏁 Highway Raja](#-highway-raja) · [🛒 Kabadi Raja](#-kabadi-raja) · [😱 Mummy Aa Gayi!](#-mummy-aa-gayi) · [💥 Dhaayn Dhaayn!](#-dhaayn-dhaayn)
 
 </div>
+
+---
+
+## 🏁 Highway Raja
+
+<a href="https://rohitgta77.github.io/games/highway.html"><img src="highway.gif" alt="Registan ke highway par laal race car" width="100%"></a>
+
+Truck aur auto se bacho, chai uthao, nitro maaro. Top 3 mein aao to agla level khulega.
+
+🏜️ Jaipur → 🌊 Mumbai → 🌴 Kochi → 🏔️ Manali → 🌃 Delhi
+
+**10 level, 5 sheher, 5 gaadiyan:** Raja 01, Dhakkad, Toofan, Bijli aur Maharaja. Har sheher jeetne par nayi gaadi.
+
+| Button | Kaam |
+|---|---|
+| `Arrow` / `W A S D` | Gas, brake, mudna |
+| `Space` | Nitro |
+| `H` | Horn, aage wale side denge |
+| `P` / `M` | Pause / sound |
+
+Gaadi ka rang aur mushkil (Aasaan, Normal, Mushkil) khud chuno. Phone par gol steering ya button, jo pasand ho Setting mein chuno.
+
+### [▶️ Highway Raja khelo](https://rohitgta77.github.io/games/highway.html)
+
+---
+
+## 🛒 Kabadi Raja
+
+<a href="https://rohitgta77.github.io/games/kabadi.html"><img src="kabadi.gif" alt="Dabbon aur botalon se bhara kabad ka thela" width="100%"></a>
+
+Dukan se kabad khareedo, factory mein becho, aur apna dhandha badhao.
+
+🎒 Jhola → 🚲 Cycle → 🛒 Thela → 🛺 Tempo → 🚚 Truck
+
+Kisi dukan par tap karo ya arrow keys se chalo. Game 24 bhashaon mein hai: Hinglish, English, Hindi aur baaki Bharatiya bhashayein.
+
+### [▶️ Kabadi Raja khelo](https://rohitgta77.github.io/games/kabadi.html)
 
 ---
 
@@ -53,43 +90,6 @@ Mohalle mein gunde ghus aaye hain. Hero tum ho. Laal gola band hone se pehle chh
 
 ---
 
-## 🏁 Highway Raja
-
-<a href="https://rohitgta77.github.io/games/highway.html"><img src="highway.gif" alt="Registan ke highway par laal race car" width="100%"></a>
-
-Truck aur auto se bacho, chai uthao, nitro maaro. Top 3 mein aao to agla level khulega.
-
-🏜️ Jaipur → 🌊 Mumbai → 🌴 Kochi → 🏔️ Manali → 🌃 Delhi
-
-**10 level, 5 sheher, 5 gaadiyan:** Raja 01, Dhakkad, Toofan, Bijli aur Maharaja. Har sheher jeetne par nayi gaadi.
-
-| Button | Kaam |
-|---|---|
-| `Arrow` / `W A S D` | Gas, brake, mudna |
-| `Space` | Nitro |
-| `H` | Horn, aage wale side denge |
-| `P` / `M` | Pause / sound |
-
-Gaadi ka rang aur mushkil (Aasaan, Normal, Mushkil) khud chuno. Phone par gol steering ya button, jo pasand ho Setting mein chuno.
-
-### [▶️ Highway Raja khelo](https://rohitgta77.github.io/games/highway.html)
-
----
-
-## 🛒 Kabadi Raja
-
-<a href="https://rohitgta77.github.io/games/kabadi.html"><img src="kabadi.gif" alt="Dabbon aur botalon se bhara kabad ka thela" width="100%"></a>
-
-Dukan se kabad khareedo, factory mein becho, aur apna dhandha badhao.
-
-🎒 Jhola → 🚲 Cycle → 🛒 Thela → 🛺 Tempo → 🚚 Truck
-
-Kisi dukan par tap karo ya arrow keys se chalo. Game 24 bhashaon mein hai: Hinglish, English, Hindi aur baaki Bharatiya bhashayein.
-
-### [▶️ Kabadi Raja khelo](https://rohitgta77.github.io/games/kabadi.html)
-
----
-
 ## 🛠️ Kaise bana hai
 
 Har game ek hi HTML file hai: seedha HTML, CSS aur JavaScript. Koi build step nahi, koi library nahi.
@@ -97,10 +97,10 @@ Har game ek hi HTML file hai: seedha HTML, CSS aur JavaScript. Koi build step na
 | File | Kya hai |
 |---|---|
 | [`index.html`](index.html) | Home page |
-| [`mummy.html`](mummy.html) | Mummy Aa Gayi! |
-| [`dhaayn.html`](dhaayn.html) | Dhaayn Dhaayn! |
 | [`highway.html`](highway.html) | Highway Raja |
 | [`kabadi.html`](kabadi.html) | Kabadi Raja |
+| [`mummy.html`](mummy.html) | Mummy Aa Gayi! |
+| [`dhaayn.html`](dhaayn.html) | Dhaayn Dhaayn! |
 
 Apne computer par chalane ke liye file download karo aur browser mein kholo.
 
