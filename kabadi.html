@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<title>Kabadi Raja</title>
+<meta name="claude:search" content="A scrap trading browser game. The player walks a boy around an illustrated Indian mohalla, buys plastic bottles, beer cans, paper, iron and copper from shops, sells them at factories for profit, and grows from a jhola to a cycle, thela, tempo and truck, with a godown, helpers and daily changing prices. Playable in 24 languages: Hinglish, English, Hindi and the other scheduled Indian languages. Works with keyboard and touch. Also: kabadiwala game, tycoon, trading simulator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#2b1730;--teal:#0b5d63;--deep:#083f45;--pink:#d81e5b;--yel:#ffcf33;--paper:#fff;--soft:#e4f4f1;--ok:#0a7a48;--bad:#b3173f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:#dcb083;color:var(--ink);font:500 16px/1.4 "Baloo 2","Nirmala UI","Trebuchet MS",sans-serif;-webkit-user-select:none;user-select:none}
+#cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button{font:inherit;font-weight:700;color:inherit;border:0;border-radius:10px;min-height:44px;padding:4px 14px;cursor:pointer;background:var(--soft);touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.go{background:var(--yel);box-shadow:0 3px 0 #c58d00}
+.go:active{transform:translateY(2px);box-shadow:0 1px 0 #c58d00}
+.hot{background:var(--pink);color:#fff;box-shadow:0 3px 0 #8d0d38}
+#hud{position:fixed;inset:0 0 auto;background:var(--teal);color:#fff;border-bottom:4px solid var(--yel);display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:6px 14px}
+#hud .n{font-size:14px;line-height:1.15;color:#c5eae5}
+#hud b{display:block;font-size:20px;line-height:1.1;color:#fff;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+#hud #money{color:var(--yel);font-size:25px}
+.bar{height:7px;border-radius:4px;background:#083f45;overflow:hidden;margin-top:3px;width:104px}
+.bar i{display:block;height:100%;width:0;background:var(--yel)}
+#btns{margin-inline-start:auto;display:flex;gap:6px}
+#btns button{background:var(--deep);color:#fff;padding:4px 12px}
+#goal{position:fixed;inset-inline-start:14px;top:calc(var(--hh,68px) + 8px);max-width:min(350px,calc(100vw - 28px));background:#fff;border-radius:10px;padding:7px 14px 9px;box-shadow:0 3px 0 #0003;font-size:15px;line-height:1.25;pointer-events:none}
+#goal b{display:block;font-size:17px}
+#goal .bar{width:100%;background:#d3e6e3}#goal .bar i{background:var(--pink)}
+#act{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);font-size:19px;padding:8px 26px;min-height:56px;max-width:92vw;white-space:nowrap}
+#toast{position:fixed;left:50%;top:10px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 18px;border-radius:10px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center;width:max-content;max-width:92vw;z-index:9}
+#toast.on{opacity:1}
+#veil{position:fixed;inset:0;background:#2b173088;display:flex;align-items:center;justify-content:center;padding:14px;z-index:5}
+#dlg{background:var(--paper);width:min(640px,100%);max-height:100%;border-radius:16px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 8px 0 #0004}
+#dlg header{color:#fff;display:flex;gap:12px;align-items:center;padding:10px 14px}
+#dlg header h2{margin:0;font-size:25px;line-height:1.05;font-weight:800}
+#dlg header p{margin:2px 0 0;font-size:15px;line-height:1.2}
+#dlg header canvas{width:62px;height:62px;flex:none;border-radius:50%;background:#ffffff40}
+#dlg header>div{flex:1}
+#x{background:#0004;color:#fff;padding:0;width:44px;flex:none;font-size:22px}
+#in{overflow-y:auto;padding:10px 14px 16px;overscroll-behavior:contain}
+.sum{display:flex;flex-wrap:wrap;gap:2px 18px;font-weight:700;padding:2px 0 8px}
+.r{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 0;border-top:2px solid var(--soft)}
+.r img{width:46px;height:46px}
+.r b{font-size:17px;line-height:1.15;display:block}
+.r small{font-size:14px;line-height:1.25;display:block;color:#5b4560}
+.q{display:flex;gap:6px}.q button{padding:4px 12px;font-variant-numeric:tabular-nums}
+.up,.r .dn{white-space:nowrap}.up{color:var(--ok);font-weight:700}.dn{color:var(--bad);font-weight:700}
+.foot{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px}.foot button{flex:1 1 150px}
+h3{margin:14px 0 4px;font-size:18px;line-height:1.2}
+#in p{margin:4px 0 8px;user-select:text}
+.note{background:#fff0b8;border-radius:10px;padding:8px 12px;margin:4px 0 8px}
+#hg{position:relative;height:38px;border-radius:10px;margin:8px 0;background:linear-gradient(90deg,#e55676 0 30%,#ffcf33 30% 43%,#23a468 43% 57%,#ffcf33 57% 70%,#e55676 70%)}
+#hg i{position:absolute;top:-5px;bottom:-5px;width:6px;margin-left:-3px;background:var(--ink);border-radius:3px}
+.pl{border-top:2px solid var(--soft);padding:8px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.pl small{font-size:14px;line-height:1.35;color:#5b4560}.pl b{line-height:1.2}
+#title{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(#0b5d6300 25%,#083f45e8 70%);color:#fff;padding:20px max(20px,6vw) max(26px,5vh)}
+#title h1{margin:0;font-size:clamp(52px,11vw,104px);line-height:.88;font-weight:800;color:var(--yel);text-shadow:0 5px 0 var(--pink)}
+#title h1{white-space:pre-line}.ind #title h1{line-height:1.12;font-size:clamp(46px,9vw,84px)}
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;padding-top:4px}.lg button{padding:8px;line-height:1.3}.lg span{display:block;font-size:18px}.lg small{font-size:13px;font-weight:500}
+#title p{margin:26px 0 14px;max-width:560px;font-size:17px;line-height:1.35}
+#title div{display:flex;flex-wrap:wrap;gap:10px}
+#title button{color:var(--ink);font-size:19px;min-height:54px;padding:6px 26px}
+#title .hot{color:#fff}
+[hidden]{display:none!important}
+@media(max-width:620px){
+#hud{gap:4px 14px;padding:6px 10px}#hud b{font-size:17px}#hud #money{font-size:21px}.bar{width:78px}
+#btns{margin:0;width:100%}#btns button{flex:1;padding:2px 6px}
+#goal{inset-inline-start:10px}#toast{font-size:15px}#veil[hidden]~#toast{top:calc(var(--hh,114px) + 84px)}
+#veil{align-items:flex-end;padding:40px 0 0}#dlg{border-radius:16px 16px 0 0}
+.t .q{grid-column:1/-1}.t .q{flex-wrap:wrap}.t .q button{flex:1 0 auto}
+}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="cv" aria-label="Mohalle ka naksha. Kisi dukan par tap karo to ladka wahan jaata hai."></canvas>
+<div id="hud" hidden>
+  <div class="n"><span id="lMoney"></span><b id="money"></b></div>
+  <div class="n"><span id="day"></span><b id="clock"></b><div class="bar"><i id="dayb"></i></div></div>
+  <div class="n"><span id="veh"></span><b id="load"></b><div class="bar"><i id="loadb"></i></div></div>
+  <div id="btns"><button id="bBhaav">Bhaav</button><button id="bSnd">Sound on</button><button id="bMenu">Menu</button></div>
+</div>
+<div id="goal" hidden><span id="lNext"></span><b id="gt"></b><div class="bar"><i id="gb"></i></div></div>
+<button id="act" class="go" hidden></button>
+<div id="title">
+  <h1 id="tt1">Kabadi Raja</h1>
+  <p id="tt2">Dukan se kabad khareedo, factory mein becho, aur jhole se truck tak pahuncho. Kisi dukan par tap karo ya arrow keys se chalo.</p>
+  <div><button id="bPlay" class="go">Khel shuru karo</button><button id="bNew" class="hot" hidden>Naya game</button><button id="bLang">Language</button></div>
+</div>
+<div id="veil" hidden><section id="dlg" role="dialog" aria-modal="true" aria-labelledby="dh"><header id="dhead"><canvas id="face" width="124" height="124"></canvas><div><h2 id="dh"></h2><p id="dp"></p></div><button id="x" aria-label="Band karo">✕</button></header><div id="in"></div></section></div>
+<div id="toast" role="status"></div>
+<script>
+{
+const $=i=>document.getElementById(i),R=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const KEY='kabadi-raja-v1',DAY=110;
+
+/* ---------- languages ----------
+ Every pack has the same lines in the same order, fields split by "|":
+ items, gaadi, helpers, places, then the interface keys in KEYS. {0} {1} {2} are filled in by tr().
+ n: name in its own script, f: Google font, rtl: right to left, beta: needs a native reader's check */
+const KEYS=`title intro play cont newg sure lang
+money day kg rates sndon sndoff menu next
+buyAt sellAt openAt gSell gGod gHelp gAll gOwn
+found done opened got newdone close
+dealP dealB dealS once deal need dealTag plot space stock
+max all hagT hagB hagGo hag1 hag2 hag3
+notHere empty profit loss sellAll wont today fall
+vehI owned first buy
+gI put take takeall gempty build grow helper hNo hInfo perday hI hire fire
+homeP rumour sleep ownP
+acct sold bought work seeR lg1 lg2 lg3
+rt bHere sHere other go
+auto stat how h1 h2 keep yes
+win winP winI
+e0 eCheap eUp eRain eLow sayS sayF`;
+const LANGS={
+hinglish:{n:'Hinglish',s:`Plastic bottle|Beer can|Beer bottle|Gatta|Akhbaar|Loha|Purani battery|E-kachra|Peetal|Tamba
+Jhola|Cycle|Thela|Tempo|Truck
+Ramu bhaiya|Salma didi|Balwant ji
+Mera Ghar|Raju Kirana|Chintu Cold Drink|Sab Kuch Kabadi|Gyan Book Depot|Naya Theka|Mera Godown|Pappu Garage|Laxmi Bartan|Bittu Gaadi Bazaar|Roshan Bijli|Hello Mobile|Plastic Kaanch Factory|Kagaz Mill|Dhatu Bhatti|E-Kachra Plant|Hotel Maharaja|Aapki Factory
+Kabadi Raja|Dukan se kabad khareedo, factory mein becho, aur jhole se truck tak pahuncho. Kisi dukan par tap karo ya arrow keys se chalo.|Khel shuru karo|Aage khelo, din {0}|Naya game|Pakka? Purana mit jaayega|Bhasha
+Paisa|Din {0}|{0} kg|Bhaav|Sound on|Sound off|Menu|Agla kaam
+Khareedo: {0}|Becho: {0}|Kholo: {0}|Maal kisi factory mein becho|Apna godown banao, {0}|Godown par ek helper rakho|Saari dukan aur factory kholo|Apni factory banao, {0}
+Sadak se mila: {0}|Kaam poora! Inaam {0}|{0} ab khula hai!|{0} ab aapka hai!|Naya game shuru!|Band karo
+Pehle deal pakki karo, phir roz ka dhandha.|Yahan se khareed sakoge: {0}|Yahan bech sakoge: {0}|Deal ki rakam ek hi baar deni hai.|Deal karo: {0}|Abhi {0} aur chahiye.|Deal {0}|Khaali plot|Jagah: {0}|Dukan mein {0}
+Max {0}|Sab {0}|Suii hare hisse mein ho tab dabao!|Abhi bolo!|Mol-bhaav karo (din mein ek baar)|Zabardast mol-bhaav! Aaj 12% sasta.|Theek hai, aaj 5% sasta.|Dukandar naraz hai, aaj 5% mehenga.
+Aapka maal yahan nahi bikta. {0} mein sab bikta hai.|Bechne ko kuch nahi hai. Pehle dukan se maal lao.|Fayda {0}|Nuksaan {0}|Sab becho, {0}|Yahan nahi bikega: {0}|Aaj ke bhaav|Ek hi maal zyada bechoge to bhaav girega. Kal tak kaafi sambhal jaata hai.
+Jagah {0}, raftaar {1}x, dukanon mein maal {2}x|Aapka hai|Pehle {0}|Khareedo
+Aapke paas {0}, godown mein {1}. Best bhaav {2}|Rakho|Nikalo {0}|Nikalo sab|Godown khaali hai.|Godown banao: {0}|Godown bada karo: {0}|Helper|Godown banne ke baad helper rakh sakte ho.|Helper roz raat godown mein maal laate hain. Paisa na ho to us din nahi aate.|{0}/din|Roz lagbhag: {0}|Rakho|Hatao
+Soge to agla din shuru hoga aur bhaav badlenge.|Kal ki afwah: {0}|So jao, agla din|Yeh aakhri manzil hai. Apni factory sabse achha bhaav degi.
+Din {0} ka hisaab|Bikri {0}|Khareed {0}|Kaam par chalo|Aaj ke bhaav dekho|{0} nahi aaye, {1} mazdoori ka paisa nahi tha.|{0} khaali baithe, godown full hai.|{0} laye: {1}. Mazdoori {2}.
+Bhaav aur raasta|Yahan se khareedo|Yahan becho|Baaki jagah|Chalo
+Game apne aap save hota rehta hai.|Kul fayda {0}, kul kabad becha {1}|Kaise khelein|Dukan par tap karo, ladka khud chala jaayega. Ungli ghaseet kar bhi chala sakte ho. Keyboard par arrow ya WASD se chalo, E se kholo, Esc se band karo, M se sound.|Sadak par pada maal muft hai. Har factory alag maal ka achha bhaav deti hai.|Khelte raho|Haan, sab mita do
+Aap ban gaye Kabadi Raja!|Jhole se apni factory tak.|{0} din mein {1} kabad becha.
+Aaj bazaar shaant hai|Sasta: {0}|Bhaav upar: {0}|Baarish, chalna dheema|Factory ke bhaav thode neeche|Aao, kya loge?|Achha maal lao, achha daam pao.`,
+say:`Thak gaye? So jao, kal naya bhaav milega.|Aao beta! Khaali dabbe aur gatta bahut pada hai.|Thanda piyo, khaali bottle le jao!|Yahan sab bikta hai. Bhaav thoda kam, par jhanjhat zero.|Purane akhbaar tol ke le jao.|Khaali bottle aur can, dono milenge.|Maal yahan rakho, bhaav badhe tab becho.|Purana loha hai, bhaari hai, sambhal ke!|Toote bartan, asli peetal!|Badi gaadi, bada dhandha. Dekho dekho!|Purani taar mein tamba hi tamba.|Dead phone, dead laptop, sab le jao.|Plastic aur kaanch lao, achha daam pao.|Kagaz sookha hona chahiye, bas.|Dhatu pighalti hai, paisa banta hai.|Battery aur circuit, seedha yahan.|Kal shaadi thi, kabad ka pahaad hai!|Yeh zameen aapka intezaar kar rahi hai.`},
+hi:{n:'हिन्दी',s:`प्लास्टिक बोतल|बीयर कैन|बीयर बोतल|गत्ता|अख़बार|लोहा|पुरानी बैटरी|ई-कचरा|पीतल|तांबा
+झोला|साइकिल|ठेला|टेम्पो|ट्रक
+रामू भैया|सलमा दीदी|बलवंत जी
+मेरा घर|राजू किराना|चिंटू कोल्ड ड्रिंक|सब कुछ कबाड़ी|ज्ञान बुक डिपो|नया ठेका|मेरा गोदाम|पप्पू गैराज|लक्ष्मी बर्तन|बिट्टू गाड़ी बाज़ार|रोशन बिजली|हैलो मोबाइल|प्लास्टिक कांच फैक्ट्री|काग़ज़ मिल|धातु भट्टी|ई-कचरा प्लांट|होटल महाराजा|आपकी फैक्ट्री
+कबाड़ी राजा|दुकान से कबाड़ ख़रीदो, फैक्ट्री में बेचो, और झोले से ट्रक तक पहुंचो। किसी दुकान पर टैप करो या ऐरो कुंजियों से चलो।|खेल शुरू करो|आगे खेलो, दिन {0}|नया खेल|पक्का? पुराना खेल मिट जाएगा|भाषा
+पैसा|दिन {0}|{0} किलो|भाव|आवाज़ चालू|आवाज़ बंद|मेन्यू|अगला काम
+ख़रीदो: {0}|बेचो: {0}|खोलो: {0}|माल किसी फैक्ट्री में बेचो|अपना गोदाम बनाओ, {0}|गोदाम पर एक सहायक रखो|सारी दुकानें और फैक्ट्री खोलो|अपनी फैक्ट्री बनाओ, {0}
+सड़क से मिला: {0}|काम पूरा! इनाम {0}|{0} अब खुला है!|{0} अब आपका है!|नया खेल शुरू!|बंद करो
+पहले सौदा पक्का करो, फिर रोज़ का धंधा।|यहां से ख़रीद सकोगे: {0}|यहां बेच सकोगे: {0}|सौदे की रक़म एक ही बार देनी है।|सौदा करो: {0}|अभी {0} और चाहिए।|सौदा {0}|ख़ाली प्लॉट|जगह: {0}|दुकान में {0}
+अधिकतम {0}|सब {0}|सुई हरे हिस्से में हो तब दबाओ!|अभी बोलो!|मोल-भाव करो (दिन में एक बार)|ज़बरदस्त मोल-भाव! आज 12% सस्ता।|ठीक है, आज 5% सस्ता।|दुकानदार नाराज़ है, आज 5% महंगा।
+आपका माल यहां नहीं बिकता। {0} में सब बिकता है।|बेचने को कुछ नहीं है। पहले दुकान से माल लाओ।|फ़ायदा {0}|नुकसान {0}|सब बेचो, {0}|यहां नहीं बिकेगा: {0}|आज के भाव|एक ही माल ज़्यादा बेचोगे तो भाव गिरेगा। कल तक काफ़ी संभल जाता है।
+जगह {0}, रफ़्तार {1}x, दुकानों में माल {2}x|आपका है|पहले {0}|ख़रीदो
+आपके पास {0}, गोदाम में {1}. सबसे अच्छा भाव {2}|रखो|निकालो {0}|सब निकालो|गोदाम ख़ाली है।|गोदाम बनाओ: {0}|गोदाम बड़ा करो: {0}|सहायक|गोदाम बनने के बाद सहायक रख सकते हो।|सहायक रोज़ रात गोदाम में माल लाते हैं। पैसा न हो तो उस दिन नहीं आते।|{0}/दिन|रोज़ लगभग: {0}|काम पर रखो|हटाओ
+सोओगे तो अगला दिन शुरू होगा और भाव बदलेंगे।|कल की अफ़वाह: {0}|सो जाओ, अगला दिन|यह आख़िरी मंज़िल है। अपनी फैक्ट्री सबसे अच्छा भाव देगी।
+दिन {0} का हिसाब|बिक्री {0}|ख़रीद {0}|काम पर चलो|आज के भाव देखो|{0} नहीं आए, {1} मज़दूरी का पैसा नहीं था।|{0} ख़ाली बैठे, गोदाम भरा है।|{0} लाए: {1}. मज़दूरी {2}.
+भाव और रास्ता|यहां से ख़रीदो|यहां बेचो|बाक़ी जगह|चलो
+खेल अपने आप सेव होता रहता है।|कुल फ़ायदा {0}, कुल कबाड़ बेचा {1}|कैसे खेलें|दुकान पर टैप करो, लड़का ख़ुद चला जाएगा। उंगली घसीट कर भी चला सकते हो। कीबोर्ड पर ऐरो या WASD से चलो, E से खोलो, Esc से बंद करो, M से आवाज़।|सड़क पर पड़ा माल मुफ़्त है। हर फैक्ट्री अलग माल का अच्छा भाव देती है।|खेलते रहो|हां, सब मिटा दो
+आप बन गए कबाड़ी राजा!|झोले से अपनी फैक्ट्री तक।|{0} दिन में {1} कबाड़ बेचा।
+आज बाज़ार शांत है|सस्ता: {0}|भाव ऊपर: {0}|बारिश, चलना धीमा|फैक्ट्री के भाव थोड़े नीचे|आओ, क्या लोगे?|अच्छा माल लाओ, अच्छा दाम पाओ।`,
+say:`थक गए? सो जाओ, कल नया भाव मिलेगा।|आओ बेटा! ख़ाली डिब्बे और गत्ता बहुत पड़ा है।|ठंडा पियो, ख़ाली बोतल ले जाओ!|यहां सब बिकता है। भाव थोड़ा कम, पर झंझट ज़ीरो।|पुराने अख़बार तौल के ले जाओ।|ख़ाली बोतल और कैन, दोनों मिलेंगे।|माल यहां रखो, भाव बढ़े तब बेचो।|पुराना लोहा है, भारी है, संभल के!|टूटे बर्तन, असली पीतल!|बड़ी गाड़ी, बड़ा धंधा। देखो देखो!|पुराने तार में तांबा ही तांबा।|ख़राब फ़ोन, ख़राब लैपटॉप, सब ले जाओ।|प्लास्टिक और कांच लाओ, अच्छा दाम पाओ।|काग़ज़ सूखा होना चाहिए, बस।|धातु पिघलती है, पैसा बनता है।|बैटरी और सर्किट, सीधा यहां।|कल शादी थी, कबाड़ का पहाड़ है!|यह ज़मीन आपका इंतज़ार कर रही है।`},
+en:{n:'English',s:`Plastic bottle|Beer can|Beer bottle|Cardboard|Newspaper|Iron|Old battery|E-waste|Brass|Copper
+Sack|Bicycle|Handcart|Tempo|Truck
+Ramu|Salma|Balwant
+My Home|Raju Grocery|Chintu Cold Drinks|Everything Scrap|Gyan Book Depot|New Liquor Shop|My Warehouse|Pappu Garage|Laxmi Utensils|Bittu Vehicle Bazaar|Roshan Electricals|Hello Mobile|Plastic Glass Factory|Paper Mill|Metal Foundry|E-Waste Plant|Hotel Maharaja|Your Factory
+Kabadi Raja|Buy scrap from shops, sell it at factories, and grow from a sack to a truck. Tap a shop or use the arrow keys to walk.|Start game|Continue, day {0}|New game|Sure? The old game will be erased|Language
+Money|Day {0}|{0} kg|Prices|Sound on|Sound off|Menu|Next goal
+Buy: {0}|Sell: {0}|Open: {0}|Sell your goods at any factory|Build your warehouse, {0}|Hire a helper at the warehouse|Unlock every shop and factory|Build your own factory, {0}
+Found on the road: {0}|Goal done! Reward {0}|{0} is open now!|Now yours: {0}|New game started!|Close
+Settle the deal first, then trade every day.|You can buy here: {0}|You can sell here: {0}|You pay for the deal only once.|Make a deal: {0}|You need {0} more.|Deal {0}|Empty plot|Space: {0}|In shop: {0}
+Max {0}|All {0}|Press when the needle is on green!|Say it now!|Bargain (once a day)|Great bargaining! 12% cheaper today.|Fine, 5% cheaper today.|The shopkeeper is upset, 5% costlier today.
+Your goods do not sell here. {0} buys everything.|You have nothing to sell. Buy from a shop first.|Profit {0}|Loss {0}|Sell all, {0}|Will not sell here: {0}|Prices today|Selling a lot of one item lowers its price. It mostly recovers by tomorrow.
+Space {0}, speed {1}x, shop stock {2}x|Yours|First: {0}|Buy
+With you {0}, in warehouse {1}. Best price {2}|Store|Take {0}|Take all|The warehouse is empty.|Build warehouse: {0}|Bigger warehouse: {0}|Helpers|You can hire helpers once you have a warehouse.|Helpers bring goods to the warehouse every night. If you cannot pay, they do not come that day.|{0}/day|Daily, about: {0}|Hire|Remove
+When you sleep, a new day starts and prices change.|Rumour for tomorrow: {0}|Sleep until tomorrow|This is the final goal. Your own factory pays the best prices.
+Day {0} accounts|Sales {0}|Purchases {0}|Get to work|See prices today|{0} did not come, there was no money for the {1} wage.|{0} had nothing to do, the warehouse is full.|{0} brought: {1}. Wage {2}.
+Prices and directions|Buy here|Sell here|Other places|Go
+The game saves by itself.|Total profit {0}, scrap sold {1}|How to play|Tap a shop and the boy walks there. You can also drag your finger. On a keyboard, walk with the arrows or WASD, open with E, close with Esc, sound with M.|Goods lying on the road are free. Each factory pays well for different goods.|Keep playing|Yes, erase everything
+You are the Kabadi Raja!|From a sack to your own factory.|You sold {1} of scrap in {0} days.
+The market is calm|Cheap: {0}|Price up: {0}|Rain, walking is slow|Factory prices a little low|Welcome, what will you take?|Bring good scrap, get a good price.`,
+say:`Tired? Sleep, tomorrow brings new prices.|Come in! Plenty of empty boxes and cardboard here.|Have a cold drink, take the empties!|Everything sells here. A bit less money, zero hassle.|Old newspapers, weighed and ready.|Empty bottles and cans, we have both.|Keep goods here and sell when prices rise.|Old iron, heavy stuff, careful!|Broken utensils, real brass!|Bigger vehicle, bigger business. Take a look!|Old wires are full of copper.|Dead phones, dead laptops, take them all.|Bring plastic and glass, get a good price.|The paper must be dry, that is all.|Metal melts, money is made.|Batteries and circuits come straight here.|There was a wedding yesterday, a mountain of scrap!|This land is waiting for you.`},
+bn:{n:'বাংলা',f:'Baloo Da 2',s:`প্লাস্টিক বোতল|বিয়ার ক্যান|বিয়ার বোতল|পিচবোর্ড|খবরের কাগজ|লোহা|পুরনো ব্যাটারি|ই-বর্জ্য|পিতল|তামা
+ঝোলা|সাইকেল|ঠেলাগাড়ি|টেম্পো|ট্রাক
+রামু দাদা|সালমা দিদি|বলবন্ত জি
+আমার বাড়ি|রাজু মুদিখানা|চিন্টু কোল্ড ড্রিংক|সব কিছু ভাঙারি|জ্ঞান বুক ডিপো|নতুন মদের দোকান|আমার গুদাম|পাপ্পু গ্যারেজ|লক্ষ্মী বাসন|বিট্টু গাড়ি বাজার|রোশন ইলেকট্রিক|হ্যালো মোবাইল|প্লাস্টিক কাচ কারখানা|কাগজ কল|ধাতু চুল্লি|ই-বর্জ্য প্ল্যান্ট|হোটেল মহারাজা|আপনার কারখানা
+কাবাড়ি রাজা|দোকান থেকে ভাঙারি কিনুন, কারখানায় বেচুন, আর ঝোলা থেকে ট্রাক পর্যন্ত পৌঁছান। কোনও দোকানে ট্যাপ করুন বা তীর বোতামে হাঁটুন।|খেলা শুরু|আবার খেলুন, দিন {0}|নতুন খেলা|নিশ্চিত? পুরনো খেলা মুছে যাবে|ভাষা
+টাকা|দিন {0}|{0} কেজি|দর|শব্দ চালু|শব্দ বন্ধ|মেনু|পরের কাজ
+কিনুন: {0}|বেচুন: {0}|খুলুন: {0}|কোনও কারখানায় মাল বেচুন|নিজের গুদাম বানান, {0}|গুদামে একজন সহকারী রাখুন|সব দোকান ও কারখানা খুলুন|নিজের কারখানা বানান, {0}
+রাস্তায় পেলেন: {0}|কাজ শেষ! পুরস্কার {0}|{0} এখন খোলা!|{0} এখন আপনার!|নতুন খেলা শুরু!|বন্ধ করুন
+আগে চুক্তি করুন, তারপর রোজ ব্যবসা।|এখানে কিনতে পারবেন: {0}|এখানে বেচতে পারবেন: {0}|চুক্তির টাকা একবারই দিতে হবে।|চুক্তি করুন: {0}|আরও {0} দরকার।|চুক্তি {0}|খালি জমি|জায়গা: {0}|দোকানে {0}
+সর্বোচ্চ {0}|সব {0}|কাঁটা সবুজে এলে চাপুন!|এখন বলুন!|দরাদরি করুন (দিনে একবার)|দারুণ দরাদরি! আজ 12% সস্তা।|ঠিক আছে, আজ 5% সস্তা।|দোকানদার রেগে গেছেন, আজ 5% বেশি।
+আপনার মাল এখানে বিক্রি হয় না। {0} সব কেনে।|বেচার কিছু নেই। আগে দোকান থেকে মাল আনুন।|লাভ {0}|লোকসান {0}|সব বেচুন, {0}|এখানে বিক্রি হবে না: {0}|আজকের দর|একই মাল বেশি বেচলে দর পড়ে। কাল অনেকটা ঠিক হয়ে যায়।
+জায়গা {0}, গতি {1}x, দোকানে মাল {2}x|আপনার|আগে {0}|কিনুন
+আপনার কাছে {0}, গুদামে {1}. সেরা দর {2}|রাখুন|নিন {0}|সব নিন|গুদাম খালি।|গুদাম বানান: {0}|গুদাম বড় করুন: {0}|সহকারী|গুদাম হলে সহকারী রাখতে পারবেন।|সহকারীরা রোজ রাতে গুদামে মাল আনেন। টাকা না থাকলে সেদিন আসেন না।|{0}/দিন|রোজ প্রায়: {0}|কাজে রাখুন|সরান
+ঘুমালে নতুন দিন শুরু হবে আর দর বদলাবে।|কালকের গুজব: {0}|ঘুমান, পরের দিন|এটাই শেষ লক্ষ্য। নিজের কারখানা সেরা দর দেবে।
+দিন {0} এর হিসাব|বিক্রি {0}|কেনা {0}|কাজে চলুন|আজকের দর দেখুন|{0} আসেননি, {1} মজুরির টাকা ছিল না।|{0} বসে ছিলেন, গুদাম ভর্তি।|{0} এনেছেন: {1}. মজুরি {2}.
+দর ও পথ|এখানে কিনুন|এখানে বেচুন|অন্য জায়গা|চলুন
+খেলা নিজে থেকেই সেভ হয়।|মোট লাভ {0}, মোট বিক্রি {1}|কীভাবে খেলবেন|দোকানে ট্যাপ করলে ছেলেটি নিজেই যাবে। আঙুল টেনেও চালানো যায়। কিবোর্ডে তীর বা WASD দিয়ে হাঁটুন, E দিয়ে খুলুন, Esc দিয়ে বন্ধ, M দিয়ে শব্দ।|রাস্তায় পড়া মাল বিনামূল্যে। এক এক কারখানা এক এক মালের ভালো দর দেয়।|খেলতে থাকুন|হ্যাঁ, সব মুছুন
+আপনি হলেন কাবাড়ি রাজা!|ঝোলা থেকে নিজের কারখানা।|{0} দিনে {1} ভাঙারি বেচেছেন।
+আজ বাজার শান্ত|সস্তা: {0}|দর বেশি: {0}|বৃষ্টি, হাঁটা ধীর|কারখানার দর একটু কম|আসুন, কী নেবেন?|ভালো মাল আনুন, ভালো দাম পান।`},
+mr:{n:'मराठी',s:`प्लास्टिक बाटली|बिअर कॅन|बिअर बाटली|पुठ्ठा|वर्तमानपत्र|लोखंड|जुनी बॅटरी|ई-कचरा|पितळ|तांबे
+झोळी|सायकल|हातगाडी|टेम्पो|ट्रक
+रामू दादा|सलमा ताई|बळवंत जी
+माझे घर|राजू किराणा|चिंटू कोल्ड ड्रिंक|सगळे भंगार|ज्ञान बुक डेपो|नवे दारू दुकान|माझे गोदाम|पप्पू गॅरेज|लक्ष्मी भांडी|बिट्टू गाडी बाजार|रोशन इलेक्ट्रिक|हॅलो मोबाईल|प्लास्टिक काच कारखाना|कागद गिरणी|धातू भट्टी|ई-कचरा प्लांट|हॉटेल महाराजा|तुमचा कारखाना
+कबाडी राजा|दुकानातून भंगार घ्या, कारखान्यात विका आणि झोळीपासून ट्रकपर्यंत पोहोचा. दुकानावर टॅप करा किंवा बाणाच्या बटणांनी चाला.|खेळ सुरू करा|पुढे खेळा, दिवस {0}|नवा खेळ|नक्की? जुना खेळ पुसला जाईल|भाषा
+पैसे|दिवस {0}|{0} किलो|भाव|आवाज चालू|आवाज बंद|मेनू|पुढचे काम
+घ्या: {0}|विका: {0}|उघडा: {0}|माल कोणत्याही कारखान्यात विका|स्वतःचे गोदाम बांधा, {0}|गोदामावर एक मदतनीस ठेवा|सगळी दुकाने आणि कारखाने उघडा|स्वतःचा कारखाना बांधा, {0}
+रस्त्यावर मिळाले: {0}|काम पूर्ण! बक्षीस {0}|{0} आता उघडे आहे!|आता तुमचे: {0}|नवा खेळ सुरू!|बंद करा
+आधी सौदा पक्का करा, मग रोजचा धंदा.|इथे घेता येईल: {0}|इथे विकता येईल: {0}|सौद्याचे पैसे एकदाच द्यायचे.|सौदा करा: {0}|अजून {0} हवेत.|सौदा {0}|रिकामा प्लॉट|जागा: {0}|दुकानात {0}
+कमाल {0}|सर्व {0}|काटा हिरव्या भागात आला की दाबा!|आता बोला!|घासाघीस करा (दिवसातून एकदा)|जबरदस्त घासाघीस! आज 12% स्वस्त.|ठीक आहे, आज 5% स्वस्त.|दुकानदार नाराज, आज 5% महाग.
+तुमचा माल इथे विकला जात नाही. {0} सगळे घेते.|विकायला काही नाही. आधी दुकानातून माल आणा.|नफा {0}|तोटा {0}|सगळे विका, {0}|इथे विकणार नाही: {0}|आजचे भाव|एकच माल जास्त विकला तर भाव पडतो. उद्यापर्यंत बराच सावरतो.
+जागा {0}, वेग {1}x, दुकानात माल {2}x|तुमचे आहे|आधी {0}|घ्या
+तुमच्याकडे {0}, गोदामात {1}. सर्वोत्तम भाव {2}|ठेवा|काढा {0}|सगळे काढा|गोदाम रिकामे आहे.|गोदाम बांधा: {0}|गोदाम मोठे करा: {0}|मदतनीस|गोदाम झाल्यावर मदतनीस ठेवता येतील.|मदतनीस रोज रात्री गोदामात माल आणतात. पैसे नसतील तर त्या दिवशी येत नाहीत.|{0}/दिवस|रोज सुमारे: {0}|कामावर ठेवा|काढून टाका
+झोपल्यावर नवा दिवस सुरू होईल आणि भाव बदलतील.|उद्याची अफवा: {0}|झोपा, पुढचा दिवस|हे शेवटचे ध्येय आहे. स्वतःचा कारखाना सर्वोत्तम भाव देईल.
+दिवस {0} चा हिशोब|विक्री {0}|खरेदी {0}|कामाला चला|आजचे भाव पाहा|{0} आले नाहीत, {1} मजुरीचे पैसे नव्हते.|{0} बसून राहिले, गोदाम भरले आहे.|{0} यांनी आणले: {1}. मजुरी {2}.
+भाव आणि रस्ता|इथून घ्या|इथे विका|इतर जागा|चला
+खेळ आपोआप सेव्ह होतो.|एकूण नफा {0}, एकूण भंगार विकले {1}|कसे खेळायचे|दुकानावर टॅप करा, मुलगा स्वतः जाईल. बोट ओढूनही चालवता येते. कीबोर्डवर बाण किंवा WASD ने चाला, E ने उघडा, Esc ने बंद करा, M ने आवाज.|रस्त्यावर पडलेला माल फुकट आहे. प्रत्येक कारखाना वेगळ्या मालाला चांगला भाव देतो.|खेळत राहा|हो, सगळे पुसा
+तुम्ही झालात कबाडी राजा!|झोळीपासून स्वतःच्या कारखान्यापर्यंत.|{0} दिवसांत {1} भंगार विकले.
+आज बाजार शांत आहे|स्वस्त: {0}|भाव वर: {0}|पाऊस, चालणे हळू|कारखान्याचे भाव थोडे कमी|या, काय घेणार?|चांगला माल आणा, चांगला भाव घ्या.`},
+te:{n:'తెలుగు',f:'Baloo Tammudu 2',s:`ప్లాస్టిక్ బాటిల్|బీర్ క్యాన్|బీర్ సీసా|అట్ట|వార్తాపత్రిక|ఇనుము|పాత బ్యాటరీ|ఈ-వ్యర్థం|ఇత్తడి|రాగి
+సంచి|సైకిల్|తోపుడు బండి|టెంపో|ట్రక్
+రాము అన్న|సల్మా అక్క|బల్వంత్ గారు
+నా ఇల్లు|రాజు కిరాణా|చింటూ కూల్ డ్రింక్స్|అన్నీ పాత సామాను|జ్ఞాన్ బుక్ డిపో|కొత్త మద్యం షాపు|నా గోదాం|పప్పు గ్యారేజ్|లక్ష్మి పాత్రలు|బిట్టు బండ్ల బజార్|రోషన్ ఎలక్ట్రికల్|హలో మొబైల్|ప్లాస్టిక్ గాజు ఫ్యాక్టరీ|కాగితం మిల్లు|లోహపు కొలిమి|ఈ-వ్యర్థ ప్లాంట్|హోటల్ మహారాజా|మీ ఫ్యాక్టరీ
+కబాడీ రాజా|షాపుల్లో పాత సామాను కొని, ఫ్యాక్టరీలో అమ్మి, సంచి నుంచి ట్రక్ దాకా ఎదగండి. ఏదైనా షాపుపై నొక్కండి లేదా బాణం కీలతో నడవండి.|ఆట మొదలు|కొనసాగించు, రోజు {0}|కొత్త ఆట|ఖాయమా? పాత ఆట చెరిగిపోతుంది|భాష
+డబ్బు|రోజు {0}|{0} కిలోలు|ధరలు|శబ్దం ఆన్|శబ్దం ఆఫ్|మెనూ|తర్వాతి పని
+కొనండి: {0}|అమ్మండి: {0}|తెరవండి: {0}|సరుకును ఏదైనా ఫ్యాక్టరీలో అమ్మండి|సొంత గోదాం కట్టండి, {0}|గోదాంలో ఒక సహాయకుడిని పెట్టండి|అన్ని షాపులు, ఫ్యాక్టరీలు తెరవండి|సొంత ఫ్యాక్టరీ కట్టండి, {0}
+దారిలో దొరికింది: {0}|పని పూర్తి! బహుమతి {0}|{0} ఇప్పుడు తెరిచి ఉంది!|{0} ఇక మీదే!|కొత్త ఆట మొదలైంది!|మూసివేయి
+ముందు ఒప్పందం, తర్వాత రోజూ వ్యాపారం.|ఇక్కడ కొనగలరు: {0}|ఇక్కడ అమ్మగలరు: {0}|ఒప్పందం డబ్బు ఒక్కసారే ఇవ్వాలి.|ఒప్పందం చేయండి: {0}|ఇంకా {0} కావాలి.|ఒప్పందం {0}|ఖాళీ స్థలం|చోటు: {0}|షాపులో {0}
+గరిష్ఠం {0}|అన్నీ {0}|ముల్లు పచ్చ భాగంలో ఉన్నప్పుడు నొక్కండి!|ఇప్పుడే చెప్పండి!|బేరం ఆడండి (రోజుకు ఒకసారి)|అద్భుతమైన బేరం! ఈరోజు 12% తక్కువ.|సరే, ఈరోజు 5% తక్కువ.|షాపు యజమానికి కోపం, ఈరోజు 5% ఎక్కువ.
+మీ సరుకు ఇక్కడ అమ్ముడుపోదు. {0} అన్నీ కొంటుంది.|అమ్మడానికి ఏమీ లేదు. ముందు షాపు నుంచి సరుకు తెండి.|లాభం {0}|నష్టం {0}|అన్నీ అమ్మండి, {0}|ఇక్కడ అమ్ముడుపోదు: {0}|ఈరోజు ధరలు|ఒకే సరుకు ఎక్కువ అమ్మితే ధర పడిపోతుంది. రేపటికి చాలావరకు కోలుకుంటుంది.
+చోటు {0}, వేగం {1}x, షాపుల్లో సరుకు {2}x|మీదే|ముందు {0}|కొనండి
+మీ దగ్గర {0}, గోదాంలో {1}. మంచి ధర {2}|దాచండి|తీయండి {0}|అన్నీ తీయండి|గోదాం ఖాళీగా ఉంది.|గోదాం కట్టండి: {0}|గోదాం పెంచండి: {0}|సహాయకులు|గోదాం కట్టాక సహాయకులను పెట్టుకోవచ్చు.|సహాయకులు రోజూ రాత్రి గోదాంకు సరుకు తెస్తారు. డబ్బు లేకపోతే ఆ రోజు రారు.|{0}/రోజు|రోజూ సుమారు: {0}|పనిలో పెట్టండి|తీసేయండి
+నిద్రపోతే కొత్త రోజు మొదలై ధరలు మారతాయి.|రేపటి పుకారు: {0}|నిద్రపో, మరుసటి రోజు|ఇదే చివరి లక్ష్యం. సొంత ఫ్యాక్టరీ అన్నిటికంటే మంచి ధర ఇస్తుంది.
+రోజు {0} లెక్క|అమ్మకం {0}|కొనుగోలు {0}|పనికి వెళ్దాం|ఈరోజు ధరలు చూడండి|{0} రాలేదు, {1} కూలీకి డబ్బు లేదు.|{0} ఖాళీగా ఉన్నారు, గోదాం నిండింది.|{0} తెచ్చారు: {1}. కూలీ {2}.
+ధరలు, దారి|ఇక్కడ కొనండి|ఇక్కడ అమ్మండి|ఇతర చోట్లు|వెళ్ళు
+ఆట దానంతట అదే సేవ్ అవుతుంది.|మొత్తం లాభం {0}, అమ్మిన సామాను {1}|ఎలా ఆడాలి|షాపుపై నొక్కితే అబ్బాయి తనే వెళ్తాడు. వేలు లాగి కూడా నడపవచ్చు. కీబోర్డులో బాణాలు లేదా WASD తో నడవండి, E తో తెరవండి, Esc తో మూయండి, M తో శబ్దం.|దారిలో పడిన సరుకు ఉచితం. ఒక్కో ఫ్యాక్టరీ ఒక్కో సరుకుకు మంచి ధర ఇస్తుంది.|ఆడుతూ ఉండండి|అవును, అన్నీ చెరిపేయండి
+మీరే కబాడీ రాజా!|సంచి నుంచి సొంత ఫ్యాక్టరీ దాకా.|{0} రోజుల్లో {1} సామాను అమ్మారు.
+ఈరోజు మార్కెట్ ప్రశాంతం|చవక: {0}|ధర పెరిగింది: {0}|వాన, నడక నెమ్మది|ఫ్యాక్టరీ ధరలు కొంచెం తక్కువ|రండి, ఏం కావాలి?|మంచి సరుకు తెండి, మంచి ధర పొందండి.`},
+ta:{n:'தமிழ்',f:'Baloo Thambi 2',s:`பிளாஸ்டிக் பாட்டில்|பீர் கேன்|பீர் பாட்டில்|அட்டை|செய்தித்தாள்|இரும்பு|பழைய பேட்டரி|மின்கழிவு|பித்தளை|செம்பு
+பை|சைக்கிள்|தள்ளுவண்டி|டெம்போ|லாரி
+ராமு அண்ணன்|சல்மா அக்கா|பல்வந்த் ஐயா
+என் வீடு|ராஜு மளிகை|சிண்டு கூல் டிரிங்ஸ்|எல்லாம் பழைய இரும்பு கடை|ஞான் புத்தக கடை|புதிய மதுக்கடை|என் கிடங்கு|பப்பு கேரேஜ்|லட்சுமி பாத்திரம்|பிட்டு வண்டி சந்தை|ரோஷன் எலக்ட்ரிக்|ஹலோ மொபைல்|பிளாஸ்டிக் கண்ணாடி ஆலை|காகித ஆலை|உலோக உலை|மின்கழிவு ஆலை|ஹோட்டல் மகாராஜா|உங்கள் ஆலை
+கபாடி ராஜா|கடைகளில் பழைய பொருள் வாங்கி, ஆலையில் விற்று, பையிலிருந்து லாரி வரை வளருங்கள். கடையைத் தட்டுங்கள் அல்லது அம்பு விசைகளால் நடங்கள்.|விளையாட்டைத் தொடங்கு|தொடர், நாள் {0}|புதிய ஆட்டம்|உறுதியா? பழைய ஆட்டம் அழிந்துவிடும்|மொழி
+பணம்|நாள் {0}|{0} கிலோ|விலைகள்|ஒலி ஆன்|ஒலி ஆஃப்|மெனு|அடுத்த வேலை
+வாங்கு: {0}|விற்பனை: {0}|திற: {0}|பொருளை ஏதாவது ஆலையில் விற்கவும்|சொந்தக் கிடங்கு கட்டுங்கள், {0}|கிடங்கில் ஓர் உதவியாளரை அமர்த்துங்கள்|எல்லாக் கடைகளையும் ஆலைகளையும் திறங்கள்|சொந்த ஆலை கட்டுங்கள், {0}
+சாலையில் கிடைத்தது: {0}|வேலை முடிந்தது! பரிசு {0}|{0} இப்போது திறந்துள்ளது!|{0} இனி உங்களுடையது!|புதிய ஆட்டம் தொடங்கியது!|மூடு
+முதலில் ஒப்பந்தம், பிறகு தினமும் வியாபாரம்.|இங்கே வாங்கலாம்: {0}|இங்கே விற்கலாம்: {0}|ஒப்பந்தப் பணம் ஒரு முறை மட்டும்.|ஒப்பந்தம் செய்: {0}|இன்னும் {0} தேவை.|ஒப்பந்தம் {0}|காலி மனை|இடம்: {0}|கடையில் {0}
+அதிகபட்சம் {0}|எல்லாம் {0}|முள் பச்சையில் இருக்கும்போது அழுத்துங்கள்!|இப்போது சொல்!|பேரம் பேசு (நாளுக்கு ஒரு முறை)|அருமையான பேரம்! இன்று 12% மலிவு.|சரி, இன்று 5% மலிவு.|கடைக்காரருக்குக் கோபம், இன்று 5% அதிகம்.
+உங்கள் பொருள் இங்கே விற்காது. {0} எல்லாம் வாங்கும்.|விற்க எதுவும் இல்லை. முதலில் கடையில் வாங்குங்கள்.|லாபம் {0}|நஷ்டம் {0}|எல்லாம் விற்கவும், {0}|இங்கே விற்காது: {0}|இன்றைய விலை|ஒரே பொருளை அதிகம் விற்றால் விலை குறையும். நாளைக்குள் பெரும்பாலும் சரியாகும்.
+இடம் {0}, வேகம் {1}x, கடையில் சரக்கு {2}x|உங்களுடையது|முதலில் {0}|வாங்கு
+உங்களிடம் {0}, கிடங்கில் {1}. சிறந்த விலை {2}|வை|எடு {0}|எல்லாம் எடு|கிடங்கு காலியாக உள்ளது.|கிடங்கு கட்டு: {0}|கிடங்கைப் பெரிதாக்கு: {0}|உதவியாளர்கள்|கிடங்கு கட்டிய பிறகு உதவியாளர்களை அமர்த்தலாம்.|உதவியாளர்கள் தினமும் இரவில் கிடங்குக்குப் பொருள் கொண்டு வருவார்கள். பணம் இல்லையெனில் அன்று வரமாட்டார்கள்.|{0}/நாள்|தினமும் சுமார்: {0}|வேலைக்கு வை|நீக்கு
+தூங்கினால் புதிய நாள் தொடங்கும், விலைகள் மாறும்.|நாளைய வதந்தி: {0}|தூங்கு, அடுத்த நாள்|இதுவே கடைசி இலக்கு. சொந்த ஆலை சிறந்த விலை தரும்.
+நாள் {0} கணக்கு|விற்பனை {0}|கொள்முதல் {0}|வேலைக்குப் போகலாம்|இன்றைய விலையைப் பார்|{0} வரவில்லை, {1} கூலிக்குப் பணம் இல்லை.|{0} சும்மா இருந்தார், கிடங்கு நிறைந்துவிட்டது.|{0} கொண்டு வந்தார்: {1}. கூலி {2}.
+விலையும் வழியும்|இங்கே வாங்கு|இங்கே விற்கவும்|மற்ற இடங்கள்|போ
+விளையாட்டு தானாகவே சேமிக்கப்படும்.|மொத்த லாபம் {0}, விற்ற பொருள் {1}|எப்படி விளையாடுவது|கடையைத் தட்டினால் பையன் தானே செல்வான். விரலை இழுத்தும் நடத்தலாம். விசைப்பலகையில் அம்பு அல்லது WASD ஆல் நடக்கவும், E திறக்க, Esc மூட, M ஒலி.|சாலையில் கிடக்கும் பொருள் இலவசம். ஒவ்வோர் ஆலையும் வெவ்வேறு பொருளுக்கு நல்ல விலை தரும்.|தொடர்ந்து விளையாடு|ஆம், எல்லாம் அழி
+நீங்கள் கபாடி ராஜா ஆனீர்கள்!|பையிலிருந்து சொந்த ஆலை வரை.|{0} நாட்களில் {1} பழைய பொருள் விற்றீர்கள்.
+இன்று சந்தை அமைதி|மலிவு: {0}|விலை உயர்வு: {0}|மழை, நடை மெதுவாக|ஆலை விலை சற்றுக் குறைவு|வாங்க, என்ன வேண்டும்?|நல்ல பொருள் கொண்டு வா, நல்ல விலை பெறு.`},
+gu:{n:'ગુજરાતી',f:'Baloo Bhai 2',s:`પ્લાસ્ટિક બોટલ|બીયર કેન|બીયર બોટલ|પૂંઠું|છાપું|લોખંડ|જૂની બેટરી|ઈ-કચરો|પિત્તળ|તાંબું
+થેલો|સાયકલ|લારી|ટેમ્પો|ટ્રક
+રામુ ભાઈ|સલમા બેન|બળવંત જી
+મારું ઘર|રાજુ કરિયાણા|ચિન્ટુ કોલ્ડ ડ્રિંક|બધું ભંગાર|જ્ઞાન બુક ડેપો|નવી દારૂની દુકાન|મારું ગોદામ|પપ્પુ ગેરેજ|લક્ષ્મી વાસણ|બિટ્ટુ ગાડી બજાર|રોશન ઇલેક્ટ્રિક|હેલો મોબાઇલ|પ્લાસ્ટિક કાચ ફેક્ટરી|કાગળ મિલ|ધાતુ ભઠ્ઠી|ઈ-કચરા પ્લાન્ટ|હોટેલ મહારાજા|તમારી ફેક્ટરી
+કબાડી રાજા|દુકાનમાંથી ભંગાર ખરીદો, ફેક્ટરીમાં વેચો અને થેલાથી ટ્રક સુધી પહોંચો. કોઈ દુકાન પર ટેપ કરો અથવા એરો કીથી ચાલો.|રમત શરૂ કરો|આગળ રમો, દિવસ {0}|નવી રમત|પાક્કું? જૂની રમત ભૂંસાઈ જશે|ભાષા
+પૈસા|દિવસ {0}|{0} કિલો|ભાવ|અવાજ ચાલુ|અવાજ બંધ|મેનુ|આગળનું કામ
+ખરીદો: {0}|વેચો: {0}|ખોલો: {0}|માલ કોઈ ફેક્ટરીમાં વેચો|પોતાનું ગોદામ બનાવો, {0}|ગોદામ પર એક મદદગાર રાખો|બધી દુકાન અને ફેક્ટરી ખોલો|પોતાની ફેક્ટરી બનાવો, {0}
+રસ્તા પરથી મળ્યું: {0}|કામ પૂરું! ઇનામ {0}|{0} હવે ખુલ્લું છે!|હવે તમારું: {0}|નવી રમત શરૂ!|બંધ કરો
+પહેલાં સોદો પાકો કરો, પછી રોજનો ધંધો.|અહીંથી ખરીદી શકશો: {0}|અહીં વેચી શકશો: {0}|સોદાની રકમ એક જ વાર આપવાની છે.|સોદો કરો: {0}|હજી {0} જોઈએ.|સોદો {0}|ખાલી પ્લોટ|જગ્યા: {0}|દુકાનમાં {0}
+વધુમાં વધુ {0}|બધું {0}|કાંટો લીલા ભાગમાં હોય ત્યારે દબાવો!|હવે બોલો!|ભાવતાલ કરો (દિવસમાં એક વાર)|જોરદાર ભાવતાલ! આજે 12% સસ્તું.|ઠીક છે, આજે 5% સસ્તું.|દુકાનદાર નારાજ છે, આજે 5% મોંઘું.
+તમારો માલ અહીં વેચાતો નથી. {0} બધું ખરીદે છે.|વેચવા માટે કંઈ નથી. પહેલાં દુકાનમાંથી માલ લાવો.|નફો {0}|ખોટ {0}|બધું વેચો, {0}|અહીં નહીં વેચાય: {0}|આજના ભાવ|એક જ માલ વધારે વેચશો તો ભાવ ઘટશે. કાલ સુધીમાં ઘણો સુધરી જાય છે.
+જગ્યા {0}, ઝડપ {1}x, દુકાનમાં માલ {2}x|તમારું છે|પહેલાં {0}|ખરીદો
+તમારી પાસે {0}, ગોદામમાં {1}. સૌથી સારો ભાવ {2}|મૂકો|કાઢો {0}|બધું કાઢો|ગોદામ ખાલી છે.|ગોદામ બનાવો: {0}|ગોદામ મોટું કરો: {0}|મદદગાર|ગોદામ બન્યા પછી મદદગાર રાખી શકશો.|મદદગાર રોજ રાત્રે ગોદામમાં માલ લાવે છે. પૈસા ન હોય તો તે દિવસે આવતા નથી.|{0}/દિવસ|રોજ આશરે: {0}|કામે રાખો|હટાવો
+ઊંઘશો એટલે નવો દિવસ શરૂ થશે અને ભાવ બદલાશે.|કાલની અફવા: {0}|ઊંઘી જાઓ, આગલો દિવસ|આ છેલ્લું લક્ષ્ય છે. પોતાની ફેક્ટરી સૌથી સારો ભાવ આપશે.
+દિવસ {0} નો હિસાબ|વેચાણ {0}|ખરીદી {0}|કામે ચાલો|આજના ભાવ જુઓ|{0} આવ્યા નહીં, {1} મજૂરીના પૈસા ન હતા.|{0} ખાલી બેઠા, ગોદામ ભરેલું છે.|{0} લાવ્યા: {1}. મજૂરી {2}.
+ભાવ અને રસ્તો|અહીંથી ખરીદો|અહીં વેચો|બીજી જગ્યાઓ|ચાલો
+રમત આપોઆપ સેવ થાય છે.|કુલ નફો {0}, કુલ ભંગાર વેચ્યો {1}|કેવી રીતે રમવું|દુકાન પર ટેપ કરો, છોકરો જાતે જશે. આંગળી ખેંચીને પણ ચલાવી શકો. કીબોર્ડ પર એરો અથવા WASD થી ચાલો, E થી ખોલો, Esc થી બંધ કરો, M થી અવાજ.|રસ્તા પર પડેલો માલ મફત છે. દરેક ફેક્ટરી અલગ માલનો સારો ભાવ આપે છે.|રમતા રહો|હા, બધું ભૂંસી નાખો
+તમે બન્યા કબાડી રાજા!|થેલાથી પોતાની ફેક્ટરી સુધી.|{0} દિવસમાં {1} ભંગાર વેચ્યો.
+આજે બજાર શાંત છે|સસ્તું: {0}|ભાવ ઉપર: {0}|વરસાદ, ચાલવું ધીમું|ફેક્ટરીના ભાવ થોડા નીચા|આવો, શું લેશો?|સારો માલ લાવો, સારો ભાવ મેળવો.`},
+kn:{n:'ಕನ್ನಡ',f:'Baloo Tamma 2',s:`ಪ್ಲಾಸ್ಟಿಕ್ ಬಾಟಲಿ|ಬಿಯರ್ ಕ್ಯಾನ್|ಬಿಯರ್ ಬಾಟಲಿ|ರಟ್ಟು|ದಿನಪತ್ರಿಕೆ|ಕಬ್ಬಿಣ|ಹಳೆ ಬ್ಯಾಟರಿ|ಇ-ತ್ಯಾಜ್ಯ|ಹಿತ್ತಾಳೆ|ತಾಮ್ರ
+ಚೀಲ|ಸೈಕಲ್|ತಳ್ಳುಗಾಡಿ|ಟೆಂಪೋ|ಟ್ರಕ್
+ರಾಮು ಅಣ್ಣ|ಸಲ್ಮಾ ಅಕ್ಕ|ಬಲವಂತ್ ಅವರು
+ನನ್ನ ಮನೆ|ರಾಜು ಕಿರಾಣಿ|ಚಿಂಟು ಕೂಲ್ ಡ್ರಿಂಕ್ಸ್|ಎಲ್ಲಾ ಗುಜರಿ|ಜ್ಞಾನ್ ಬುಕ್ ಡಿಪೋ|ಹೊಸ ಮದ್ಯದಂಗಡಿ|ನನ್ನ ಗೋದಾಮು|ಪಪ್ಪು ಗ್ಯಾರೇಜ್|ಲಕ್ಷ್ಮಿ ಪಾತ್ರೆ|ಬಿಟ್ಟು ಗಾಡಿ ಬಜಾರ್|ರೋಷನ್ ಎಲೆಕ್ಟ್ರಿಕ್|ಹಲೋ ಮೊಬೈಲ್|ಪ್ಲಾಸ್ಟಿಕ್ ಗಾಜು ಕಾರ್ಖಾನೆ|ಕಾಗದ ಗಿರಣಿ|ಲೋಹದ ಕುಲುಮೆ|ಇ-ತ್ಯಾಜ್ಯ ಘಟಕ|ಹೋಟೆಲ್ ಮಹಾರಾಜ|ನಿಮ್ಮ ಕಾರ್ಖಾನೆ
+ಕಬಾಡಿ ರಾಜ|ಅಂಗಡಿಯಲ್ಲಿ ಗುಜರಿ ಕೊಳ್ಳಿ, ಕಾರ್ಖಾನೆಯಲ್ಲಿ ಮಾರಿ, ಚೀಲದಿಂದ ಟ್ರಕ್‌ವರೆಗೆ ಬೆಳೆಯಿರಿ. ಯಾವುದಾದರೂ ಅಂಗಡಿ ಮೇಲೆ ಒತ್ತಿ ಅಥವಾ ಬಾಣದ ಕೀಲಿಗಳಿಂದ ನಡೆಯಿರಿ.|ಆಟ ಶುರು ಮಾಡಿ|ಮುಂದುವರಿಸಿ, ದಿನ {0}|ಹೊಸ ಆಟ|ಖಚಿತವೇ? ಹಳೆ ಆಟ ಅಳಿಸಿಹೋಗುತ್ತದೆ|ಭಾಷೆ
+ಹಣ|ದಿನ {0}|{0} ಕೆಜಿ|ದರಗಳು|ಶಬ್ದ ಆನ್|ಶಬ್ದ ಆಫ್|ಮೆನು|ಮುಂದಿನ ಕೆಲಸ
+ಕೊಳ್ಳಿ: {0}|ಮಾರಿ: {0}|ತೆರೆಯಿರಿ: {0}|ಸರಕನ್ನು ಯಾವುದಾದರೂ ಕಾರ್ಖಾನೆಯಲ್ಲಿ ಮಾರಿ|ಸ್ವಂತ ಗೋದಾಮು ಕಟ್ಟಿ, {0}|ಗೋದಾಮಿಗೆ ಒಬ್ಬ ಸಹಾಯಕರನ್ನು ಇಡಿ|ಎಲ್ಲಾ ಅಂಗಡಿ, ಕಾರ್ಖಾನೆ ತೆರೆಯಿರಿ|ಸ್ವಂತ ಕಾರ್ಖಾನೆ ಕಟ್ಟಿ, {0}
+ರಸ್ತೆಯಲ್ಲಿ ಸಿಕ್ಕಿತು: {0}|ಕೆಲಸ ಮುಗಿಯಿತು! ಬಹುಮಾನ {0}|{0} ಈಗ ತೆರೆದಿದೆ!|{0} ಈಗ ನಿಮ್ಮದು!|ಹೊಸ ಆಟ ಶುರು!|ಮುಚ್ಚಿ
+ಮೊದಲು ಒಪ್ಪಂದ, ನಂತರ ದಿನವೂ ವ್ಯಾಪಾರ.|ಇಲ್ಲಿ ಕೊಳ್ಳಬಹುದು: {0}|ಇಲ್ಲಿ ಮಾರಬಹುದು: {0}|ಒಪ್ಪಂದದ ಹಣ ಒಮ್ಮೆ ಮಾತ್ರ.|ಒಪ್ಪಂದ ಮಾಡಿ: {0}|ಇನ್ನೂ {0} ಬೇಕು.|ಒಪ್ಪಂದ {0}|ಖಾಲಿ ಜಾಗ|ಸ್ಥಳ: {0}|ಅಂಗಡಿಯಲ್ಲಿ {0}
+ಗರಿಷ್ಠ {0}|ಎಲ್ಲಾ {0}|ಮುಳ್ಳು ಹಸಿರಿನಲ್ಲಿದ್ದಾಗ ಒತ್ತಿ!|ಈಗ ಹೇಳಿ!|ಚೌಕಾಸಿ ಮಾಡಿ (ದಿನಕ್ಕೊಮ್ಮೆ)|ಅದ್ಭುತ ಚೌಕಾಸಿ! ಇಂದು 12% ಅಗ್ಗ.|ಸರಿ, ಇಂದು 5% ಅಗ್ಗ.|ಅಂಗಡಿಯವರಿಗೆ ಕೋಪ, ಇಂದು 5% ದುಬಾರಿ.
+ನಿಮ್ಮ ಸರಕು ಇಲ್ಲಿ ಮಾರಾಟವಾಗುವುದಿಲ್ಲ. {0} ಎಲ್ಲವನ್ನೂ ಕೊಳ್ಳುತ್ತದೆ.|ಮಾರಲು ಏನೂ ಇಲ್ಲ. ಮೊದಲು ಅಂಗಡಿಯಿಂದ ಸರಕು ತನ್ನಿ.|ಲಾಭ {0}|ನಷ್ಟ {0}|ಎಲ್ಲಾ ಮಾರಿ, {0}|ಇಲ್ಲಿ ಮಾರಾಟವಾಗದು: {0}|ಇಂದಿನ ದರ|ಒಂದೇ ಸರಕು ಹೆಚ್ಚು ಮಾರಿದರೆ ದರ ಇಳಿಯುತ್ತದೆ. ನಾಳೆಗೆ ಬಹುತೇಕ ಸರಿಯಾಗುತ್ತದೆ.
+ಸ್ಥಳ {0}, ವೇಗ {1}x, ಅಂಗಡಿ ಸರಕು {2}x|ನಿಮ್ಮದು|ಮೊದಲು {0}|ಕೊಳ್ಳಿ
+ನಿಮ್ಮ ಬಳಿ {0}, ಗೋದಾಮಿನಲ್ಲಿ {1}. ಉತ್ತಮ ದರ {2}|ಇಡಿ|ತೆಗೆಯಿರಿ {0}|ಎಲ್ಲಾ ತೆಗೆಯಿರಿ|ಗೋದಾಮು ಖಾಲಿ ಇದೆ.|ಗೋದಾಮು ಕಟ್ಟಿ: {0}|ಗೋದಾಮು ದೊಡ್ಡದು ಮಾಡಿ: {0}|ಸಹಾಯಕರು|ಗೋದಾಮು ಕಟ್ಟಿದ ಮೇಲೆ ಸಹಾಯಕರನ್ನು ಇಡಬಹುದು.|ಸಹಾಯಕರು ಪ್ರತಿ ರಾತ್ರಿ ಗೋದಾಮಿಗೆ ಸರಕು ತರುತ್ತಾರೆ. ಹಣ ಇಲ್ಲದಿದ್ದರೆ ಆ ದಿನ ಬರುವುದಿಲ್ಲ.|{0}/ದಿನ|ದಿನವೂ ಸುಮಾರು: {0}|ಕೆಲಸಕ್ಕೆ ಇಡಿ|ತೆಗೆದುಹಾಕಿ
+ಮಲಗಿದರೆ ಹೊಸ ದಿನ ಶುರುವಾಗಿ ದರಗಳು ಬದಲಾಗುತ್ತವೆ.|ನಾಳೆಯ ವದಂತಿ: {0}|ಮಲಗಿ, ಮುಂದಿನ ದಿನ|ಇದೇ ಕೊನೆಯ ಗುರಿ. ಸ್ವಂತ ಕಾರ್ಖಾನೆ ಅತ್ಯುತ್ತಮ ದರ ಕೊಡುತ್ತದೆ.
+ದಿನ {0} ರ ಲೆಕ್ಕ|ಮಾರಾಟ {0}|ಖರೀದಿ {0}|ಕೆಲಸಕ್ಕೆ ಹೋಗೋಣ|ಇಂದಿನ ದರ ನೋಡಿ|{0} ಬರಲಿಲ್ಲ, {1} ಕೂಲಿಗೆ ಹಣ ಇರಲಿಲ್ಲ.|{0} ಸುಮ್ಮನಿದ್ದರು, ಗೋದಾಮು ತುಂಬಿದೆ.|{0} ತಂದರು: {1}. ಕೂಲಿ {2}.
+ದರ ಮತ್ತು ದಾರಿ|ಇಲ್ಲಿ ಕೊಳ್ಳಿ|ಇಲ್ಲಿ ಮಾರಿ|ಇತರ ಸ್ಥಳಗಳು|ಹೋಗಿ
+ಆಟ ತಾನಾಗಿಯೇ ಸೇವ್ ಆಗುತ್ತದೆ.|ಒಟ್ಟು ಲಾಭ {0}, ಮಾರಿದ ಗುಜರಿ {1}|ಆಡುವುದು ಹೇಗೆ|ಅಂಗಡಿ ಮೇಲೆ ಒತ್ತಿದರೆ ಹುಡುಗ ತಾನೇ ಹೋಗುತ್ತಾನೆ. ಬೆರಳು ಎಳೆದೂ ನಡೆಸಬಹುದು. ಕೀಬೋರ್ಡ್‌ನಲ್ಲಿ ಬಾಣ ಅಥವಾ WASD ನಿಂದ ನಡೆಯಿರಿ, E ತೆರೆಯಲು, Esc ಮುಚ್ಚಲು, M ಶಬ್ದ.|ರಸ್ತೆಯಲ್ಲಿ ಬಿದ್ದ ಸರಕು ಉಚಿತ. ಪ್ರತಿ ಕಾರ್ಖಾನೆ ಬೇರೆ ಸರಕಿಗೆ ಒಳ್ಳೆ ದರ ಕೊಡುತ್ತದೆ.|ಆಡುತ್ತಿರಿ|ಹೌದು, ಎಲ್ಲಾ ಅಳಿಸಿ
+ನೀವು ಕಬಾಡಿ ರಾಜ ಆದಿರಿ!|ಚೀಲದಿಂದ ಸ್ವಂತ ಕಾರ್ಖಾನೆವರೆಗೆ.|{0} ದಿನಗಳಲ್ಲಿ {1} ಗುಜರಿ ಮಾರಿದಿರಿ.
+ಇಂದು ಮಾರುಕಟ್ಟೆ ಶಾಂತ|ಅಗ್ಗ: {0}|ದರ ಏರಿಕೆ: {0}|ಮಳೆ, ನಡಿಗೆ ನಿಧಾನ|ಕಾರ್ಖಾನೆ ದರ ಸ್ವಲ್ಪ ಕಡಿಮೆ|ಬನ್ನಿ, ಏನು ಬೇಕು?|ಒಳ್ಳೆ ಸರಕು ತನ್ನಿ, ಒಳ್ಳೆ ದರ ಪಡೆಯಿರಿ.`},
+ml:{n:'മലയാളം',f:'Baloo Chettan 2',s:`പ്ലാസ്റ്റിക് കുപ്പി|ബിയർ ക്യാൻ|ബിയർ കുപ്പി|കാർഡ്ബോർഡ്|പത്രം|ഇരുമ്പ്|പഴയ ബാറ്ററി|ഇ-മാലിന്യം|പിച്ചള|ചെമ്പ്
+സഞ്ചി|സൈക്കിൾ|ഉന്തുവണ്ടി|ടെമ്പോ|ട്രക്ക്
+രാമു ചേട്ടൻ|സൽമ ചേച്ചി|ബൽവന്ത് ജി
+എന്റെ വീട്|രാജു പലചരക്ക്|ചിന്റു കൂൾ ഡ്രിങ്ക്സ്|എല്ലാം ആക്രി|ഗ്യാൻ ബുക്ക് ഡിപ്പോ|പുതിയ മദ്യക്കട|എന്റെ ഗോഡൗൺ|പപ്പു ഗാരേജ്|ലക്ഷ്മി പാത്രക്കട|ബിട്ടു വണ്ടി ബസാർ|റോഷൻ ഇലക്ട്രിക്|ഹലോ മൊബൈൽ|പ്ലാസ്റ്റിക് ഗ്ലാസ് ഫാക്ടറി|പേപ്പർ മിൽ|ലോഹ ചൂള|ഇ-മാലിന്യ പ്ലാന്റ്|ഹോട്ടൽ മഹാരാജ|നിങ്ങളുടെ ഫാക്ടറി
+കബാഡി രാജ|കടകളിൽ നിന്ന് ആക്രി വാങ്ങി, ഫാക്ടറിയിൽ വിറ്റ്, സഞ്ചിയിൽ നിന്ന് ട്രക്ക് വരെ വളരൂ. ഒരു കടയിൽ തൊടുക, അല്ലെങ്കിൽ ആരോ കീകൾ കൊണ്ട് നടക്കുക.|കളി തുടങ്ങൂ|തുടരുക, ദിവസം {0}|പുതിയ കളി|ഉറപ്പാണോ? പഴയ കളി മായും|ഭാഷ
+പണം|ദിവസം {0}|{0} കിലോ|വിലകൾ|ശബ്ദം ഓൺ|ശബ്ദം ഓഫ്|മെനു|അടുത്ത ജോലി
+വാങ്ങൂ: {0}|വിൽക്കൂ: {0}|തുറക്കൂ: {0}|സാധനം ഏതെങ്കിലും ഫാക്ടറിയിൽ വിൽക്കൂ|സ്വന്തം ഗോഡൗൺ പണിയൂ, {0}|ഗോഡൗണിൽ ഒരു സഹായിയെ വയ്ക്കൂ|എല്ലാ കടയും ഫാക്ടറിയും തുറക്കൂ|സ്വന്തം ഫാക്ടറി പണിയൂ, {0}
+വഴിയിൽ കിട്ടി: {0}|ജോലി കഴിഞ്ഞു! സമ്മാനം {0}|{0} ഇപ്പോൾ തുറന്നു!|{0} ഇനി നിങ്ങളുടേത്!|പുതിയ കളി തുടങ്ങി!|അടയ്ക്കുക
+ആദ്യം കരാർ, പിന്നെ ദിവസവും കച്ചവടം.|ഇവിടെ വാങ്ങാം: {0}|ഇവിടെ വിൽക്കാം: {0}|കരാർ തുക ഒരിക്കൽ മാത്രം.|കരാർ ചെയ്യൂ: {0}|ഇനി {0} കൂടി വേണം.|കരാർ {0}|ഒഴിഞ്ഞ സ്ഥലം|സ്ഥലം: {0}|കടയിൽ {0}
+പരമാവധി {0}|എല്ലാം {0}|സൂചി പച്ചയിൽ വരുമ്പോൾ അമർത്തൂ!|ഇപ്പോൾ പറയൂ!|വിലപേശുക (ദിവസം ഒരിക്കൽ)|ഗംഭീര വിലപേശൽ! ഇന്ന് 12% കുറവ്.|ശരി, ഇന്ന് 5% കുറവ്.|കടക്കാരൻ പിണങ്ങി, ഇന്ന് 5% കൂടുതൽ.
+നിങ്ങളുടെ സാധനം ഇവിടെ വിൽക്കില്ല. {0} എല്ലാം വാങ്ങും.|വിൽക്കാൻ ഒന്നുമില്ല. ആദ്യം കടയിൽ നിന്ന് വാങ്ങൂ.|ലാഭം {0}|നഷ്ടം {0}|എല്ലാം വിൽക്കൂ, {0}|ഇവിടെ വിൽക്കില്ല: {0}|ഇന്നത്തെ വില|ഒരേ സാധനം കൂടുതൽ വിറ്റാൽ വില കുറയും. നാളെയോടെ മിക്കവാറും ശരിയാകും.
+സ്ഥലം {0}, വേഗം {1}x, കടയിലെ സാധനം {2}x|നിങ്ങളുടേത്|ആദ്യം {0}|വാങ്ങൂ
+കൈയിൽ {0}, ഗോഡൗണിൽ {1}. മികച്ച വില {2}|വയ്ക്കൂ|എടുക്കൂ {0}|എല്ലാം എടുക്കൂ|ഗോഡൗൺ കാലിയാണ്.|ഗോഡൗൺ പണിയൂ: {0}|ഗോഡൗൺ വലുതാക്കൂ: {0}|സഹായികൾ|ഗോഡൗൺ പണിത ശേഷം സഹായികളെ വയ്ക്കാം.|സഹായികൾ എല്ലാ രാത്രിയും ഗോഡൗണിൽ സാധനം കൊണ്ടുവരും. പണമില്ലെങ്കിൽ അന്ന് വരില്ല.|{0}/ദിവസം|ദിവസവും ഏകദേശം: {0}|ജോലിക്ക് വയ്ക്കൂ|മാറ്റൂ
+ഉറങ്ങിയാൽ പുതിയ ദിവസം തുടങ്ങും, വില മാറും.|നാളത്തെ കിംവദന്തി: {0}|ഉറങ്ങൂ, അടുത്ത ദിവസം|ഇതാണ് അവസാന ലക്ഷ്യം. സ്വന്തം ഫാക്ടറി ഏറ്റവും നല്ല വില തരും.
+ദിവസം {0} കണക്ക്|വിൽപ്പന {0}|വാങ്ങൽ {0}|ജോലിക്ക് പോകാം|ഇന്നത്തെ വില കാണൂ|{0} വന്നില്ല, {1} കൂലിക്ക് പണമില്ലായിരുന്നു.|{0} വെറുതെ ഇരുന്നു, ഗോഡൗൺ നിറഞ്ഞു.|{0} കൊണ്ടുവന്നു: {1}. കൂലി {2}.
+വിലയും വഴിയും|ഇവിടെ വാങ്ങൂ|ഇവിടെ വിൽക്കൂ|മറ്റ് സ്ഥലങ്ങൾ|പോകൂ
+കളി തനിയെ സേവ് ആകും.|ആകെ ലാഭം {0}, വിറ്റ ആക്രി {1}|എങ്ങനെ കളിക്കാം|കടയിൽ തൊട്ടാൽ പയ്യൻ തനിയെ പോകും. വിരൽ വലിച്ചും നടത്താം. കീബോർഡിൽ ആരോ അല്ലെങ്കിൽ WASD കൊണ്ട് നടക്കുക, E തുറക്കാൻ, Esc അടയ്ക്കാൻ, M ശബ്ദം.|വഴിയിൽ കിടക്കുന്ന സാധനം സൗജന്യം. ഓരോ ഫാക്ടറിയും വേറെ സാധനത്തിന് നല്ല വില തരും.|കളി തുടരൂ|അതെ, എല്ലാം മായ്ക്കൂ
+നിങ്ങൾ കബാഡി രാജയായി!|സഞ്ചിയിൽ നിന്ന് സ്വന്തം ഫാക്ടറി വരെ.|{0} ദിവസം കൊണ്ട് {1} ആക്രി വിറ്റു.
+ഇന്ന് വിപണി ശാന്തം|വിലക്കുറവ്: {0}|വില കൂടി: {0}|മഴ, നടത്തം പതുക്കെ|ഫാക്ടറി വില അല്പം കുറവ്|വരൂ, എന്ത് വേണം?|നല്ല സാധനം കൊണ്ടുവരൂ, നല്ല വില നേടൂ.`},
+pa:{n:'ਪੰਜਾਬੀ',f:'Baloo Paaji 2',s:`ਪਲਾਸਟਿਕ ਬੋਤਲ|ਬੀਅਰ ਕੈਨ|ਬੀਅਰ ਬੋਤਲ|ਗੱਤਾ|ਅਖ਼ਬਾਰ|ਲੋਹਾ|ਪੁਰਾਣੀ ਬੈਟਰੀ|ਈ-ਕੂੜਾ|ਪਿੱਤਲ|ਤਾਂਬਾ
+ਝੋਲਾ|ਸਾਈਕਲ|ਰੇਹੜੀ|ਟੈਂਪੂ|ਟਰੱਕ
+ਰਾਮੂ ਵੀਰ|ਸਲਮਾ ਦੀਦੀ|ਬਲਵੰਤ ਜੀ
+ਮੇਰਾ ਘਰ|ਰਾਜੂ ਕਰਿਆਨਾ|ਚਿੰਟੂ ਕੋਲਡ ਡ੍ਰਿੰਕ|ਸਭ ਕੁਝ ਕਬਾੜੀ|ਗਿਆਨ ਬੁੱਕ ਡਿਪੂ|ਨਵਾਂ ਠੇਕਾ|ਮੇਰਾ ਗੋਦਾਮ|ਪੱਪੂ ਗੈਰੇਜ|ਲਕਸ਼ਮੀ ਭਾਂਡੇ|ਬਿੱਟੂ ਗੱਡੀ ਬਾਜ਼ਾਰ|ਰੋਸ਼ਨ ਬਿਜਲੀ|ਹੈਲੋ ਮੋਬਾਈਲ|ਪਲਾਸਟਿਕ ਕੱਚ ਫੈਕਟਰੀ|ਕਾਗਜ਼ ਮਿੱਲ|ਧਾਤ ਭੱਠੀ|ਈ-ਕੂੜਾ ਪਲਾਂਟ|ਹੋਟਲ ਮਹਾਰਾਜਾ|ਤੁਹਾਡੀ ਫੈਕਟਰੀ
+ਕਬਾੜੀ ਰਾਜਾ|ਦੁਕਾਨ ਤੋਂ ਕਬਾੜ ਖ਼ਰੀਦੋ, ਫੈਕਟਰੀ ਵਿੱਚ ਵੇਚੋ, ਤੇ ਝੋਲੇ ਤੋਂ ਟਰੱਕ ਤੱਕ ਪਹੁੰਚੋ। ਕਿਸੇ ਦੁਕਾਨ ਉੱਤੇ ਟੈਪ ਕਰੋ ਜਾਂ ਤੀਰ ਬਟਨਾਂ ਨਾਲ ਤੁਰੋ।|ਖੇਡ ਸ਼ੁਰੂ ਕਰੋ|ਅੱਗੇ ਖੇਡੋ, ਦਿਨ {0}|ਨਵੀਂ ਖੇਡ|ਪੱਕਾ? ਪੁਰਾਣੀ ਖੇਡ ਮਿਟ ਜਾਵੇਗੀ|ਭਾਸ਼ਾ
+ਪੈਸਾ|ਦਿਨ {0}|{0} ਕਿਲੋ|ਭਾਅ|ਆਵਾਜ਼ ਚਾਲੂ|ਆਵਾਜ਼ ਬੰਦ|ਮੀਨੂ|ਅਗਲਾ ਕੰਮ
+ਖ਼ਰੀਦੋ: {0}|ਵੇਚੋ: {0}|ਖੋਲ੍ਹੋ: {0}|ਮਾਲ ਕਿਸੇ ਫੈਕਟਰੀ ਵਿੱਚ ਵੇਚੋ|ਆਪਣਾ ਗੋਦਾਮ ਬਣਾਓ, {0}|ਗੋਦਾਮ ਤੇ ਇੱਕ ਸਹਾਇਕ ਰੱਖੋ|ਸਾਰੀਆਂ ਦੁਕਾਨਾਂ ਤੇ ਫੈਕਟਰੀਆਂ ਖੋਲ੍ਹੋ|ਆਪਣੀ ਫੈਕਟਰੀ ਬਣਾਓ, {0}
+ਸੜਕ ਤੋਂ ਮਿਲਿਆ: {0}|ਕੰਮ ਪੂਰਾ! ਇਨਾਮ {0}|{0} ਹੁਣ ਖੁੱਲ੍ਹਾ ਹੈ!|{0} ਹੁਣ ਤੁਹਾਡਾ ਹੈ!|ਨਵੀਂ ਖੇਡ ਸ਼ੁਰੂ!|ਬੰਦ ਕਰੋ
+ਪਹਿਲਾਂ ਸੌਦਾ ਪੱਕਾ ਕਰੋ, ਫਿਰ ਰੋਜ਼ ਦਾ ਧੰਦਾ।|ਇੱਥੋਂ ਖ਼ਰੀਦ ਸਕੋਗੇ: {0}|ਇੱਥੇ ਵੇਚ ਸਕੋਗੇ: {0}|ਸੌਦੇ ਦੀ ਰਕਮ ਇੱਕੋ ਵਾਰ ਦੇਣੀ ਹੈ।|ਸੌਦਾ ਕਰੋ: {0}|ਹਾਲੇ {0} ਹੋਰ ਚਾਹੀਦੇ ਹਨ।|ਸੌਦਾ {0}|ਖ਼ਾਲੀ ਪਲਾਟ|ਥਾਂ: {0}|ਦੁਕਾਨ ਵਿੱਚ {0}
+ਵੱਧ ਤੋਂ ਵੱਧ {0}|ਸਭ {0}|ਸੂਈ ਹਰੇ ਹਿੱਸੇ ਵਿੱਚ ਹੋਵੇ ਤਾਂ ਦਬਾਓ!|ਹੁਣੇ ਬੋਲੋ!|ਮੁੱਲ-ਭਾਅ ਕਰੋ (ਦਿਨ ਵਿੱਚ ਇੱਕ ਵਾਰ)|ਕਮਾਲ ਦਾ ਮੁੱਲ-ਭਾਅ! ਅੱਜ 12% ਸਸਤਾ।|ਠੀਕ ਹੈ, ਅੱਜ 5% ਸਸਤਾ।|ਦੁਕਾਨਦਾਰ ਨਾਰਾਜ਼ ਹੈ, ਅੱਜ 5% ਮਹਿੰਗਾ।
+ਤੁਹਾਡਾ ਮਾਲ ਇੱਥੇ ਨਹੀਂ ਵਿਕਦਾ। {0} ਸਭ ਕੁਝ ਲੈਂਦਾ ਹੈ।|ਵੇਚਣ ਨੂੰ ਕੁਝ ਨਹੀਂ ਹੈ। ਪਹਿਲਾਂ ਦੁਕਾਨ ਤੋਂ ਮਾਲ ਲਿਆਓ।|ਮੁਨਾਫ਼ਾ {0}|ਘਾਟਾ {0}|ਸਭ ਵੇਚੋ, {0}|ਇੱਥੇ ਨਹੀਂ ਵਿਕੇਗਾ: {0}|ਅੱਜ ਦੇ ਭਾਅ|ਇੱਕੋ ਮਾਲ ਬਹੁਤਾ ਵੇਚੋਗੇ ਤਾਂ ਭਾਅ ਡਿੱਗੇਗਾ। ਕੱਲ੍ਹ ਤੱਕ ਕਾਫ਼ੀ ਸੰਭਲ ਜਾਂਦਾ ਹੈ।
+ਥਾਂ {0}, ਰਫ਼ਤਾਰ {1}x, ਦੁਕਾਨਾਂ ਵਿੱਚ ਮਾਲ {2}x|ਤੁਹਾਡਾ ਹੈ|ਪਹਿਲਾਂ {0}|ਖ਼ਰੀਦੋ
+ਤੁਹਾਡੇ ਕੋਲ {0}, ਗੋਦਾਮ ਵਿੱਚ {1}. ਸਭ ਤੋਂ ਵਧੀਆ ਭਾਅ {2}|ਰੱਖੋ|ਕੱਢੋ {0}|ਸਭ ਕੱਢੋ|ਗੋਦਾਮ ਖ਼ਾਲੀ ਹੈ।|ਗੋਦਾਮ ਬਣਾਓ: {0}|ਗੋਦਾਮ ਵੱਡਾ ਕਰੋ: {0}|ਸਹਾਇਕ|ਗੋਦਾਮ ਬਣਨ ਤੋਂ ਬਾਅਦ ਸਹਾਇਕ ਰੱਖ ਸਕਦੇ ਹੋ।|ਸਹਾਇਕ ਰੋਜ਼ ਰਾਤ ਗੋਦਾਮ ਵਿੱਚ ਮਾਲ ਲਿਆਉਂਦੇ ਹਨ। ਪੈਸੇ ਨਾ ਹੋਣ ਤਾਂ ਉਸ ਦਿਨ ਨਹੀਂ ਆਉਂਦੇ।|{0}/ਦਿਨ|ਰੋਜ਼ ਲਗਭਗ: {0}|ਕੰਮ ਤੇ ਰੱਖੋ|ਹਟਾਓ
+ਸੌਂਵੋਗੇ ਤਾਂ ਨਵਾਂ ਦਿਨ ਸ਼ੁਰੂ ਹੋਵੇਗਾ ਤੇ ਭਾਅ ਬਦਲਣਗੇ।|ਕੱਲ੍ਹ ਦੀ ਅਫ਼ਵਾਹ: {0}|ਸੌਂ ਜਾਓ, ਅਗਲਾ ਦਿਨ|ਇਹ ਆਖ਼ਰੀ ਮੰਜ਼ਿਲ ਹੈ। ਆਪਣੀ ਫੈਕਟਰੀ ਸਭ ਤੋਂ ਵਧੀਆ ਭਾਅ ਦੇਵੇਗੀ।
+ਦਿਨ {0} ਦਾ ਹਿਸਾਬ|ਵਿਕਰੀ {0}|ਖ਼ਰੀਦ {0}|ਕੰਮ ਤੇ ਚੱਲੋ|ਅੱਜ ਦੇ ਭਾਅ ਦੇਖੋ|{0} ਨਹੀਂ ਆਏ, {1} ਮਜ਼ਦੂਰੀ ਦੇ ਪੈਸੇ ਨਹੀਂ ਸਨ।|{0} ਵਿਹਲੇ ਬੈਠੇ, ਗੋਦਾਮ ਭਰਿਆ ਹੈ।|{0} ਲਿਆਏ: {1}. ਮਜ਼ਦੂਰੀ {2}.
+ਭਾਅ ਤੇ ਰਾਹ|ਇੱਥੋਂ ਖ਼ਰੀਦੋ|ਇੱਥੇ ਵੇਚੋ|ਬਾਕੀ ਥਾਵਾਂ|ਚੱਲੋ
+ਖੇਡ ਆਪਣੇ ਆਪ ਸੇਵ ਹੁੰਦੀ ਰਹਿੰਦੀ ਹੈ।|ਕੁੱਲ ਮੁਨਾਫ਼ਾ {0}, ਕੁੱਲ ਕਬਾੜ ਵੇਚਿਆ {1}|ਕਿਵੇਂ ਖੇਡੀਏ|ਦੁਕਾਨ ਉੱਤੇ ਟੈਪ ਕਰੋ, ਮੁੰਡਾ ਆਪ ਚਲਾ ਜਾਵੇਗਾ। ਉਂਗਲ ਘਸੀਟ ਕੇ ਵੀ ਤੋਰ ਸਕਦੇ ਹੋ। ਕੀਬੋਰਡ ਤੇ ਤੀਰ ਜਾਂ WASD ਨਾਲ ਤੁਰੋ, E ਨਾਲ ਖੋਲ੍ਹੋ, Esc ਨਾਲ ਬੰਦ ਕਰੋ, M ਨਾਲ ਆਵਾਜ਼।|ਸੜਕ ਤੇ ਪਿਆ ਮਾਲ ਮੁਫ਼ਤ ਹੈ। ਹਰ ਫੈਕਟਰੀ ਵੱਖਰੇ ਮਾਲ ਦਾ ਚੰਗਾ ਭਾਅ ਦਿੰਦੀ ਹੈ।|ਖੇਡਦੇ ਰਹੋ|ਹਾਂ, ਸਭ ਮਿਟਾ ਦਿਓ
+ਤੁਸੀਂ ਬਣ ਗਏ ਕਬਾੜੀ ਰਾਜਾ!|ਝੋਲੇ ਤੋਂ ਆਪਣੀ ਫੈਕਟਰੀ ਤੱਕ।|{0} ਦਿਨਾਂ ਵਿੱਚ {1} ਕਬਾੜ ਵੇਚਿਆ।
+ਅੱਜ ਬਾਜ਼ਾਰ ਸ਼ਾਂਤ ਹੈ|ਸਸਤਾ: {0}|ਭਾਅ ਉੱਪਰ: {0}|ਮੀਂਹ, ਤੁਰਨਾ ਹੌਲੀ|ਫੈਕਟਰੀ ਦੇ ਭਾਅ ਥੋੜ੍ਹੇ ਹੇਠਾਂ|ਆਓ, ਕੀ ਲਵੋਗੇ?|ਚੰਗਾ ਮਾਲ ਲਿਆਓ, ਚੰਗਾ ਮੁੱਲ ਪਾਓ।`},
+or:{n:'ଓଡ଼ିଆ',f:'Baloo Bhaina 2',s:`ପ୍ଲାଷ୍ଟିକ ବୋତଲ|ବିଅର କ୍ୟାନ|ବିଅର ବୋତଲ|କାର୍ଡବୋର୍ଡ|ଖବରକାଗଜ|ଲୁହା|ପୁରୁଣା ବ୍ୟାଟେରୀ|ଇ-ବର୍ଜ୍ୟ|ପିତ୍ତଳ|ତମ୍ବା
+ଝୁଲା|ସାଇକେଲ|ଠେଲାଗାଡ଼ି|ଟେମ୍ପୋ|ଟ୍ରକ
+ରାମୁ ଭାଇ|ସଲମା ଦିଦି|ବଳବନ୍ତ ଜୀ
+ମୋ ଘର|ରାଜୁ କିରାଣା|ଚିଣ୍ଟୁ କୋଲ୍ଡ ଡ୍ରିଙ୍କ|ସବୁ କବାଡ଼ି|ଜ୍ଞାନ ବୁକ ଡିପୋ|ନୂଆ ମଦ ଦୋକାନ|ମୋ ଗୋଦାମ|ପପ୍ପୁ ଗ୍ୟାରେଜ|ଲକ୍ଷ୍ମୀ ବାସନ|ବିଟ୍ଟୁ ଗାଡ଼ି ବଜାର|ରୋଶନ ଇଲେକ୍ଟ୍ରିକ|ହେଲୋ ମୋବାଇଲ|ପ୍ଲାଷ୍ଟିକ କାଚ କାରଖାନା|କାଗଜ କଳ|ଧାତୁ ଭାଟି|ଇ-ବର୍ଜ୍ୟ ପ୍ଲାଣ୍ଟ|ହୋଟେଲ ମହାରାଜା|ଆପଣଙ୍କ କାରଖାନା
+କବାଡ଼ି ରାଜା|ଦୋକାନରୁ କବାଡ଼ି କିଣନ୍ତୁ, କାରଖାନାରେ ବିକନ୍ତୁ, ଝୁଲାରୁ ଟ୍ରକ ପର୍ଯ୍ୟନ୍ତ ପହଞ୍ଚନ୍ତୁ। କୌଣସି ଦୋକାନ ଉପରେ ଟ୍ୟାପ କରନ୍ତୁ କିମ୍ବା ତୀର ବଟନରେ ଚାଲନ୍ତୁ।|ଖେଳ ଆରମ୍ଭ|ଆଗକୁ ଖେଳନ୍ତୁ, ଦିନ {0}|ନୂଆ ଖେଳ|ନିଶ୍ଚିତ? ପୁରୁଣା ଖେଳ ଲିଭିଯିବ|ଭାଷା
+ଟଙ୍କା|ଦିନ {0}|{0} କିଲୋ|ଦର|ଶବ୍ଦ ଚାଲୁ|ଶବ୍ଦ ବନ୍ଦ|ମେନୁ|ପରବର୍ତ୍ତୀ କାମ
+କିଣନ୍ତୁ: {0}|ବିକନ୍ତୁ: {0}|ଖୋଲନ୍ତୁ: {0}|ମାଲ କୌଣସି କାରଖାନାରେ ବିକନ୍ତୁ|ନିଜ ଗୋଦାମ ତିଆରି କରନ୍ତୁ, {0}|ଗୋଦାମରେ ଜଣେ ସହାୟକ ରଖନ୍ତୁ|ସବୁ ଦୋକାନ ଓ କାରଖାନା ଖୋଲନ୍ତୁ|ନିଜ କାରଖାନା ତିଆରି କରନ୍ତୁ, {0}
+ରାସ୍ତାରୁ ମିଳିଲା: {0}|କାମ ଶେଷ! ପୁରସ୍କାର {0}|{0} ଏବେ ଖୋଲା!|{0} ଏବେ ଆପଣଙ୍କର!|ନୂଆ ଖେଳ ଆରମ୍ଭ!|ବନ୍ଦ କରନ୍ତୁ
+ପ୍ରଥମେ ଚୁକ୍ତି କରନ୍ତୁ, ତାପରେ ପ୍ରତିଦିନ ବ୍ୟବସାୟ।|ଏଠାରୁ କିଣିପାରିବେ: {0}|ଏଠାରେ ବିକିପାରିବେ: {0}|ଚୁକ୍ତି ଟଙ୍କା ଥରେ ମାତ୍ର ଦେବାକୁ ହେବ।|ଚୁକ୍ତି କରନ୍ତୁ: {0}|ଆଉ {0} ଦରକାର।|ଚୁକ୍ତି {0}|ଖାଲି ଜମି|ଜାଗା: {0}|ଦୋକାନରେ {0}
+ସର୍ବାଧିକ {0}|ସବୁ {0}|କଣ୍ଟା ସବୁଜ ଭାଗରେ ଥିଲେ ଦବାନ୍ତୁ!|ଏବେ କୁହନ୍ତୁ!|ମୂଲଚାଲ କରନ୍ତୁ (ଦିନକୁ ଥରେ)|ଚମତ୍କାର ମୂଲଚାଲ! ଆଜି 12% ଶସ୍ତା।|ଠିକ ଅଛି, ଆଜି 5% ଶସ୍ତା।|ଦୋକାନୀ ରାଗିଛନ୍ତି, ଆଜି 5% ମହଙ୍ଗା।
+ଆପଣଙ୍କ ମାଲ ଏଠାରେ ବିକ୍ରି ହୁଏ ନାହିଁ। {0} ସବୁ କିଣେ।|ବିକିବାକୁ କିଛି ନାହିଁ। ପ୍ରଥମେ ଦୋକାନରୁ ମାଲ ଆଣନ୍ତୁ।|ଲାଭ {0}|କ୍ଷତି {0}|ସବୁ ବିକନ୍ତୁ, {0}|ଏଠାରେ ବିକ୍ରି ହେବ ନାହିଁ: {0}|ଆଜିର ଦର|ଗୋଟିଏ ମାଲ ଅଧିକ ବିକିଲେ ଦର କମେ। କାଲି ସୁଦ୍ଧା ବହୁତ ସୁଧୁରିଯାଏ।
+ଜାଗା {0}, ବେଗ {1}x, ଦୋକାନରେ ମାଲ {2}x|ଆପଣଙ୍କର|ପ୍ରଥମେ {0}|କିଣନ୍ତୁ
+ଆପଣଙ୍କ ପାଖରେ {0}, ଗୋଦାମରେ {1}. ସବୁଠାରୁ ଭଲ ଦର {2}|ରଖନ୍ତୁ|କାଢ଼ନ୍ତୁ {0}|ସବୁ କାଢ଼ନ୍ତୁ|ଗୋଦାମ ଖାଲି ଅଛି।|ଗୋଦାମ ତିଆରି: {0}|ଗୋଦାମ ବଡ଼ କରନ୍ତୁ: {0}|ସହାୟକ|ଗୋଦାମ ହେଲା ପରେ ସହାୟକ ରଖିପାରିବେ।|ସହାୟକମାନେ ପ୍ରତି ରାତିରେ ଗୋଦାମକୁ ମାଲ ଆଣନ୍ତି। ଟଙ୍କା ନଥିଲେ ସେଦିନ ଆସନ୍ତି ନାହିଁ।|{0}/ଦିନ|ପ୍ରତିଦିନ ପ୍ରାୟ: {0}|କାମରେ ରଖନ୍ତୁ|ହଟାନ୍ତୁ
+ଶୋଇଲେ ନୂଆ ଦିନ ଆରମ୍ଭ ହେବ ଓ ଦର ବଦଳିବ।|କାଲିର ଗୁଜବ: {0}|ଶୋଇପଡ଼ନ୍ତୁ, ପରଦିନ|ଏହା ଶେଷ ଲକ୍ଷ୍ୟ। ନିଜ କାରଖାନା ସବୁଠାରୁ ଭଲ ଦର ଦେବ।
+ଦିନ {0} ର ହିସାବ|ବିକ୍ରି {0}|କିଣା {0}|କାମକୁ ଚାଲନ୍ତୁ|ଆଜିର ଦର ଦେଖନ୍ତୁ|{0} ଆସିଲେ ନାହିଁ, {1} ମଜୁରି ପାଇଁ ଟଙ୍କା ନଥିଲା।|{0} ବସି ରହିଲେ, ଗୋଦାମ ଭର୍ତ୍ତି।|{0} ଆଣିଲେ: {1}. ମଜୁରି {2}.
+ଦର ଓ ବାଟ|ଏଠାରୁ କିଣନ୍ତୁ|ଏଠାରେ ବିକନ୍ତୁ|ଅନ୍ୟ ଜାଗା|ଚାଲନ୍ତୁ
+ଖେଳ ନିଜେ ନିଜେ ସେଭ ହୁଏ।|ମୋଟ ଲାଭ {0}, ମୋଟ ବିକ୍ରି {1}|କିପରି ଖେଳିବେ|ଦୋକାନ ଉପରେ ଟ୍ୟାପ କଲେ ପିଲାଟି ନିଜେ ଯିବ। ଆଙ୍ଗୁଠି ଟାଣି ମଧ୍ୟ ଚଲାଇପାରିବେ। କିବୋର୍ଡରେ ତୀର କିମ୍ବା WASD ରେ ଚାଲନ୍ତୁ, E ରେ ଖୋଲନ୍ତୁ, Esc ରେ ବନ୍ଦ, M ରେ ଶବ୍ଦ।|ରାସ୍ତାରେ ପଡ଼ିଥିବା ମାଲ ମାଗଣା। ପ୍ରତ୍ୟେକ କାରଖାନା ଅଲଗା ମାଲର ଭଲ ଦର ଦିଏ।|ଖେଳି ଚାଲନ୍ତୁ|ହଁ, ସବୁ ଲିଭାନ୍ତୁ
+ଆପଣ ହେଲେ କବାଡ଼ି ରାଜା!|ଝୁଲାରୁ ନିଜ କାରଖାନା ପର୍ଯ୍ୟନ୍ତ।|{0} ଦିନରେ {1} କବାଡ଼ି ବିକିଲେ।
+ଆଜି ବଜାର ଶାନ୍ତ|ଶସ୍ତା: {0}|ଦର ବଢ଼ିଛି: {0}|ବର୍ଷା, ଚାଲିବା ଧୀର|କାରଖାନା ଦର ଟିକେ କମ|ଆସନ୍ତୁ, କଣ ନେବେ?|ଭଲ ମାଲ ଆଣନ୍ତୁ, ଭଲ ଦାମ ପାଆନ୍ତୁ।`},
+as:{n:'অসমীয়া',f:'Baloo Da 2',s:`প্লাষ্টিক বটল|বিয়েৰ কেন|বিয়েৰ বটল|কাৰ্ডবৰ্ড|বাতৰি কাকত|লো|পুৰণি বেটাৰী|ই-আৱৰ্জনা|পিতল|তাম
+মোনা|চাইকেল|ঠেলাগাড়ী|টেম্পো|ট্ৰাক
+ৰামু দাদা|চালমা বাইদেউ|বলৱন্ত জী
+মোৰ ঘৰ|ৰাজু গেলামালৰ দোকান|চিণ্টু কোল্ড ড্ৰিংক|সকলো কাবাৰী|জ্ঞান বুক ডিপো|নতুন মদৰ দোকান|মোৰ গুদাম|পাপ্পু গেৰেজ|লক্ষ্মী বাচন|বিট্টু গাড়ী বজাৰ|ৰোচন ইলেক্ট্ৰিক|হেল্লো মোবাইল|প্লাষ্টিক কাঁচ কাৰখানা|কাগজ কল|ধাতু ভাটি|ই-আৱৰ্জনা প্লাণ্ট|হোটেল মহাৰাজা|আপোনাৰ কাৰখানা
+কাবাৰী ৰজা|দোকানৰ পৰা পুৰণি বস্তু কিনক, কাৰখানাত বেচক, মোনাৰ পৰা ট্ৰাকলৈ আগবাঢ়ক। যিকোনো দোকানত টেপ কৰক বা কাঁড় বুটামেৰে খোজ কাঢ়ক।|খেল আৰম্ভ কৰক|আগলৈ খেলক, দিন {0}|নতুন খেল|নিশ্চিতনে? পুৰণি খেল মচ খাব|ভাষা
+টকা|দিন {0}|{0} কেজি|দাম|শব্দ অন|শব্দ অফ|মেনু|পৰৱৰ্তী কাম
+কিনক: {0}|বেচক: {0}|খোলক: {0}|বস্তু যিকোনো কাৰখানাত বেচক|নিজৰ গুদাম সাজক, {0}|গুদামত এজন সহায়ক ৰাখক|সকলো দোকান আৰু কাৰখানা খোলক|নিজৰ কাৰখানা সাজক, {0}
+ৰাস্তাত পালে: {0}|কাম সম্পূৰ্ণ! পুৰস্কাৰ {0}|{0} এতিয়া খোলা!|{0} এতিয়া আপোনাৰ!|নতুন খেল আৰম্ভ!|বন্ধ কৰক
+প্ৰথমে চুক্তি কৰক, তাৰপিছত সদায় ব্যৱসায়।|ইয়াত কিনিব পাৰিব: {0}|ইয়াত বেচিব পাৰিব: {0}|চুক্তিৰ টকা এবাৰেই দিব লাগে।|চুক্তি কৰক: {0}|আৰু {0} লাগে।|চুক্তি {0}|খালী মাটি|ঠাই: {0}|দোকানত {0}
+সৰ্বাধিক {0}|সকলো {0}|কাঁটা সেউজীয়াত থাকোঁতে টিপক!|এতিয়া কওক!|দৰদাম কৰক (দিনে এবাৰ)|বঢ়িয়া দৰদাম! আজি 12% সস্তা।|ঠিক আছে, আজি 5% সস্তা।|দোকানীৰ খং উঠিছে, আজি 5% বেছি।
+আপোনাৰ বস্তু ইয়াত বিক্ৰী নহয়। {0} সকলো কিনে।|বেচিবলৈ একো নাই। আগতে দোকানৰ পৰা বস্তু আনক।|লাভ {0}|লোকচান {0}|সকলো বেচক, {0}|ইয়াত বিক্ৰী নহ’ব: {0}|আজিৰ দাম|একেটা বস্তু বেছিকৈ বেচিলে দাম কমে। কাইলৈ বহুখিনি ঠিক হয়।
+ঠাই {0}, বেগ {1}x, দোকানত বস্তু {2}x|আপোনাৰ|প্ৰথমে {0}|কিনক
+আপোনাৰ ওচৰত {0}, গুদামত {1}. শ্ৰেষ্ঠ দাম {2}|ৰাখক|উলিয়াওক {0}|সকলো উলিয়াওক|গুদাম খালী।|গুদাম সাজক: {0}|গুদাম ডাঙৰ কৰক: {0}|সহায়ক|গুদাম সজাৰ পিছত সহায়ক ৰাখিব পাৰিব।|সহায়কে সদায় ৰাতি গুদামলৈ বস্তু আনে। টকা নাথাকিলে সেইদিনা নাহে।|{0}/দিন|সদায় প্ৰায়: {0}|কামত ৰাখক|আঁতৰাওক
+শুলে নতুন দিন আৰম্ভ হ’ব আৰু দাম সলনি হ’ব।|কাইলৈৰ উৰাবাতৰি: {0}|শোৱক, পিছদিনা|এয়াই শেষ লক্ষ্য। নিজৰ কাৰখানাই আটাইতকৈ ভাল দাম দিব।
+দিন {0} ৰ হিচাপ|বিক্ৰী {0}|কিনা {0}|কামলৈ যাওক|আজিৰ দাম চাওক|{0} নাহিল, {1} মজুৰিৰ টকা নাছিল।|{0} বহি থাকিল, গুদাম ভৰ্তি।|{0} আনিলে: {1}. মজুৰি {2}.
+দাম আৰু বাট|ইয়াত কিনক|ইয়াত বেচক|আন ঠাই|যাওক
+খেল নিজে নিজে ছেভ হয়।|মুঠ লাভ {0}, মুঠ বিক্ৰী {1}|কেনেকৈ খেলিব|দোকানত টেপ কৰিলে ল’ৰাজন নিজেই যাব। আঙুলি টানিও চলাব পাৰি। কীব’ৰ্ডত কাঁড় বা WASD ৰে খোজ কাঢ়ক, E ৰে খোলক, Esc ৰে বন্ধ, M ৰে শব্দ।|ৰাস্তাত পৰি থকা বস্তু বিনামূলীয়া। প্ৰতিটো কাৰখানাই বেলেগ বস্তুৰ ভাল দাম দিয়ে।|খেলি থাকক|হয়, সকলো মচক
+আপুনি হ’ল কাবাৰী ৰজা!|মোনাৰ পৰা নিজৰ কাৰখানালৈ।|{0} দিনত {1} পুৰণি বস্তু বেচিলে।
+আজি বজাৰ শান্ত|সস্তা: {0}|দাম বাঢ়িছে: {0}|বৰষুণ, খোজ লাহে|কাৰখানাৰ দাম অলপ কম|আহক, কি ল’ব?|ভাল বস্তু আনক, ভাল দাম পাওক।`},
+ur:{n:'اردو',f:'Noto Naskh Arabic',rtl:1,s:`پلاسٹک بوتل|بیئر کین|بیئر بوتل|گتا|اخبار|لوہا|پرانی بیٹری|ای کچرا|پیتل|تانبا
+جھولا|سائیکل|ٹھیلا|ٹیمپو|ٹرک
+رامو بھیا|سلمیٰ دیدی|بلونت جی
+میرا گھر|راجو کریانہ|چنٹو کولڈ ڈرنک|سب کچھ کباڑی|گیان بک ڈپو|نیا ٹھیکہ|میرا گودام|پپو گیراج|لکشمی برتن|بٹو گاڑی بازار|روشن بجلی|ہیلو موبائل|پلاسٹک شیشہ فیکٹری|کاغذ مل|دھات بھٹی|ای کچرا پلانٹ|ہوٹل مہاراجہ|آپ کی فیکٹری
+کباڑی راجا|دکان سے کباڑ خریدیں، فیکٹری میں بیچیں، اور جھولے سے ٹرک تک پہنچیں۔ کسی دکان پر ٹیپ کریں یا تیر والے بٹنوں سے چلیں۔|کھیل شروع کریں|آگے کھیلیں، دن {0}|نیا کھیل|پکا؟ پرانا کھیل مٹ جائے گا|زبان
+پیسہ|دن {0}|{0} کلو|بھاؤ|آواز آن|آواز بند|مینو|اگلا کام
+خریدیں: {0}|بیچیں: {0}|کھولیں: {0}|مال کسی فیکٹری میں بیچیں|اپنا گودام بنائیں، {0}|گودام پر ایک مددگار رکھیں|ساری دکانیں اور فیکٹریاں کھولیں|اپنی فیکٹری بنائیں، {0}
+سڑک سے ملا: {0}|کام پورا! انعام {0}|{0} اب کھلا ہے!|{0} اب آپ کا ہے!|نیا کھیل شروع!|بند کریں
+پہلے سودا پکا کریں، پھر روز کا دھندا۔|یہاں سے خرید سکیں گے: {0}|یہاں بیچ سکیں گے: {0}|سودے کی رقم ایک ہی بار دینی ہے۔|سودا کریں: {0}|ابھی {0} اور چاہیے۔|سودا {0}|خالی پلاٹ|جگہ: {0}|دکان میں {0}
+زیادہ سے زیادہ {0}|سب {0}|سوئی ہرے حصے میں ہو تب دبائیں!|ابھی بولیں!|مول بھاؤ کریں (دن میں ایک بار)|زبردست مول بھاؤ! آج 12% سستا۔|ٹھیک ہے، آج 5% سستا۔|دکاندار ناراض ہے، آج 5% مہنگا۔
+آپ کا مال یہاں نہیں بکتا۔ {0} میں سب بکتا ہے۔|بیچنے کو کچھ نہیں ہے۔ پہلے دکان سے مال لائیں۔|فائدہ {0}|نقصان {0}|سب بیچیں، {0}|یہاں نہیں بکے گا: {0}|آج کے بھاؤ|ایک ہی مال زیادہ بیچیں گے تو بھاؤ گرے گا۔ کل تک کافی سنبھل جاتا ہے۔
+جگہ {0}، رفتار {1}x، دکانوں میں مال {2}x|آپ کا ہے|پہلے {0}|خریدیں
+آپ کے پاس {0}، گودام میں {1}۔ سب سے اچھا بھاؤ {2}|رکھیں|نکالیں {0}|سب نکالیں|گودام خالی ہے۔|گودام بنائیں: {0}|گودام بڑا کریں: {0}|مددگار|گودام بننے کے بعد مددگار رکھ سکتے ہیں۔|مددگار روز رات گودام میں مال لاتے ہیں۔ پیسہ نہ ہو تو اس دن نہیں آتے۔|{0}/دن|روز تقریباً: {0}|کام پر رکھیں|ہٹائیں
+سوئیں گے تو نیا دن شروع ہوگا اور بھاؤ بدلیں گے۔|کل کی افواہ: {0}|سو جائیں، اگلا دن|یہ آخری منزل ہے۔ اپنی فیکٹری سب سے اچھا بھاؤ دے گی۔
+دن {0} کا حساب|فروخت {0}|خرید {0}|کام پر چلیں|آج کے بھاؤ دیکھیں|{0} نہیں آئے، {1} مزدوری کا پیسہ نہیں تھا۔|{0} خالی بیٹھے، گودام بھرا ہے۔|{0} لائے: {1}۔ مزدوری {2}۔
+بھاؤ اور راستہ|یہاں سے خریدیں|یہاں بیچیں|باقی جگہیں|چلیں
+کھیل خود بخود محفوظ ہوتا رہتا ہے۔|کل فائدہ {0}، کل کباڑ بیچا {1}|کیسے کھیلیں|دکان پر ٹیپ کریں، لڑکا خود چلا جائے گا۔ انگلی گھسیٹ کر بھی چلا سکتے ہیں۔ کی بورڈ پر تیر یا WASD سے چلیں، E سے کھولیں، Esc سے بند کریں، M سے آواز۔|سڑک پر پڑا مال مفت ہے۔ ہر فیکٹری الگ مال کا اچھا بھاؤ دیتی ہے۔|کھیلتے رہیں|ہاں، سب مٹا دیں
+آپ بن گئے کباڑی راجا!|جھولے سے اپنی فیکٹری تک۔|{0} دن میں {1} کباڑ بیچا۔
+آج بازار پرسکون ہے|سستا: {0}|بھاؤ اوپر: {0}|بارش، چلنا دھیما|فیکٹری کے بھاؤ تھوڑے نیچے|آئیے، کیا لیں گے؟|اچھا مال لائیں، اچھا دام پائیں۔`},
+ne:{n:'नेपाली',s:`प्लास्टिक बोतल|बियर क्यान|बियर बोतल|कार्टुन|अखबार|फलाम|पुरानो ब्याट्री|ई-फोहोर|पित्तल|तामा
+झोला|साइकल|ठेला|टेम्पो|ट्रक
+रामु दाइ|सलमा दिदी|बलवन्त जी
+मेरो घर|राजु किराना|चिन्टु कोल्ड ड्रिंक|सबै कबाडी|ज्ञान बुक डिपो|नयाँ रक्सी पसल|मेरो गोदाम|पप्पु ग्यारेज|लक्ष्मी भाँडा|बिट्टु गाडी बजार|रोशन बिजुली|हेलो मोबाइल|प्लास्टिक काँच कारखाना|कागज मिल|धातु भट्टी|ई-फोहोर प्लान्ट|होटल महाराजा|तपाईंको कारखाना
+कबाडी राजा|पसलबाट कबाड किन्नुहोस्, कारखानामा बेच्नुहोस्, र झोलाबाट ट्रकसम्म पुग्नुहोस्। कुनै पसलमा ट्याप गर्नुहोस् वा एरो बटनले हिँड्नुहोस्।|खेल सुरु गर्नुहोस्|अगाडि खेल्नुहोस्, दिन {0}|नयाँ खेल|पक्का? पुरानो खेल मेटिनेछ|भाषा
+पैसा|दिन {0}|{0} किलो|भाउ|आवाज अन|आवाज बन्द|मेनु|अर्को काम
+किन्नुहोस्: {0}|बेच्नुहोस्: {0}|खोल्नुहोस्: {0}|सामान कुनै कारखानामा बेच्नुहोस्|आफ्नै गोदाम बनाउनुहोस्, {0}|गोदाममा एक सहयोगी राख्नुहोस्|सबै पसल र कारखाना खोल्नुहोस्|आफ्नै कारखाना बनाउनुहोस्, {0}
+बाटोमा भेटियो: {0}|काम पूरा! इनाम {0}|{0} अब खुला छ!|{0} अब तपाईंको भयो!|नयाँ खेल सुरु!|बन्द गर्नुहोस्
+पहिले सम्झौता, अनि दिनदिनै व्यापार।|यहाँ किन्न सकिन्छ: {0}|यहाँ बेच्न सकिन्छ: {0}|सम्झौताको पैसा एक पटक मात्र तिर्ने हो।|सम्झौता गर्नुहोस्: {0}|अझै {0} चाहिन्छ।|सम्झौता {0}|खाली जग्गा|ठाउँ: {0}|पसलमा {0}
+बढीमा {0}|सबै {0}|सुई हरियोमा हुँदा थिच्नुहोस्!|अहिले भन्नुहोस्!|मोलमोलाइ गर्नुहोस् (दिनमा एक पटक)|गजबको मोलमोलाइ! आज 12% सस्तो।|ठीक छ, आज 5% सस्तो।|पसले रिसाए, आज 5% महँगो।
+तपाईंको सामान यहाँ बिक्दैन। {0} ले सबै किन्छ।|बेच्ने केही छैन। पहिले पसलबाट सामान ल्याउनुहोस्।|नाफा {0}|घाटा {0}|सबै बेच्नुहोस्, {0}|यहाँ बिक्दैन: {0}|आजको भाउ|एउटै सामान धेरै बेचे भाउ घट्छ। भोलिसम्म धेरै सुधार हुन्छ।
+ठाउँ {0}, गति {1}x, पसलमा सामान {2}x|तपाईंको|पहिले {0}|किन्नुहोस्
+तपाईंसँग {0}, गोदाममा {1}. राम्रो भाउ {2}|राख्नुहोस्|निकाल्नुहोस् {0}|सबै निकाल्नुहोस्|गोदाम खाली छ।|गोदाम बनाउनुहोस्: {0}|गोदाम ठूलो बनाउनुहोस्: {0}|सहयोगी|गोदाम बनेपछि सहयोगी राख्न सकिन्छ।|सहयोगीले हरेक रात गोदाममा सामान ल्याउँछन्। पैसा नभए त्यो दिन आउँदैनन्।|{0}/दिन|दिनको करिब: {0}|काममा राख्नुहोस्|हटाउनुहोस्
+सुतेपछि नयाँ दिन सुरु हुन्छ र भाउ बदलिन्छ।|भोलिको हल्ला: {0}|सुत्नुहोस्, अर्को दिन|यो अन्तिम लक्ष्य हो। आफ्नै कारखानाले सबैभन्दा राम्रो भाउ दिन्छ।
+दिन {0} को हिसाब|बिक्री {0}|खरिद {0}|काममा जाऔं|आजको भाउ हेर्नुहोस्|{0} आएनन्, {1} ज्यालाको पैसा थिएन।|{0} खाली बसे, गोदाम भरियो।|{0} ले ल्याए: {1}. ज्याला {2}.
+भाउ र बाटो|यहाँ किन्नुहोस्|यहाँ बेच्नुहोस्|अरू ठाउँ|जानुहोस्
+खेल आफैं सेभ हुन्छ।|जम्मा नाफा {0}, जम्मा कबाड बिक्री {1}|कसरी खेल्ने|पसलमा ट्याप गर्नुहोस्, केटो आफैं जान्छ। औंला तानेर पनि चलाउन सकिन्छ। किबोर्डमा एरो वा WASD ले हिँड्नुहोस्, E ले खोल्नुहोस्, Esc ले बन्द, M ले आवाज।|बाटोमा परेको सामान सित्तैं हो। हरेक कारखानाले फरक सामानको राम्रो भाउ दिन्छ।|खेलिरहनुहोस्|हो, सबै मेटाउनुहोस्
+तपाईं कबाडी राजा बन्नुभयो!|झोलाबाट आफ्नै कारखानासम्म।|{0} दिनमा {1} कबाड बेच्नुभयो।
+आज बजार शान्त छ|सस्तो: {0}|भाउ बढ्यो: {0}|पानी पर्‍यो, हिँडाइ ढिलो|कारखानाको भाउ अलि कम|आउनुहोस्, के लिनुहुन्छ?|राम्रो सामान ल्याउनुहोस्, राम्रो दाम पाउनुहोस्।`},
+mai:{n:'मैथिली',beta:1,s:`प्लास्टिक बोतल|बियर कैन|बियर बोतल|गत्ता|अखबार|लोहा|पुरान बैटरी|ई-कचरा|पितर|तामा
+झोरा|साइकिल|ठेला|टेम्पो|ट्रक
+रामू भैया|सलमा दीदी|बलवंत जी
+हमर घर|राजू किराना|चिंटू कोल्ड ड्रिंक|सब किछु कबाड़ी|ज्ञान बुक डिपो|नव ठेका|हमर गोदाम|पप्पू गैराज|लक्ष्मी बासन|बिट्टू गाड़ी बजार|रोशन बिजली|हैलो मोबाइल|प्लास्टिक काँच फैक्ट्री|कागज मिल|धातु भट्ठी|ई-कचरा प्लांट|होटल महाराजा|अहाँक फैक्ट्री
+कबाड़ी राजा|दोकान सँ कबाड़ कीनू, फैक्ट्री मे बेचू, आ झोरा सँ ट्रक धरि पहुँचू। कोनो दोकान पर टैप करू वा तीर बटन सँ चलू।|खेल शुरू करू|आगाँ खेलू, दिन {0}|नव खेल|पक्का? पुरान खेल मेटा जायत|भाषा
+पाइ|दिन {0}|{0} किलो|भाव|आवाज चालू|आवाज बंद|मेनू|अगिला काज
+कीनू: {0}|बेचू: {0}|खोलू: {0}|माल कोनो फैक्ट्री मे बेचू|अपन गोदाम बनाउ, {0}|गोदाम पर एकटा सहायक राखू|सब दोकान आ फैक्ट्री खोलू|अपन फैक्ट्री बनाउ, {0}
+सड़क पर भेटल: {0}|काज पूरा! इनाम {0}|{0} आब खुजल अछि!|{0} आब अहाँक अछि!|नव खेल शुरू!|बंद करू
+पहिने सौदा पक्का करू, तखन रोजक धंधा।|एतय सँ कीनि सकब: {0}|एतय बेचि सकब: {0}|सौदाक पाइ एके बेर देबाक अछि।|सौदा करू: {0}|एखन {0} आर चाही।|सौदा {0}|खाली जमीन|जगह: {0}|दोकान मे {0}
+बेसी सँ बेसी {0}|सब {0}|सूइ हरियर भाग मे हो तखन दबाउ!|आब बाजू!|मोल-भाव करू (दिन मे एक बेर)|जबरदस्त मोल-भाव! आइ 12% सस्त।|ठीक अछि, आइ 5% सस्त।|दोकानदार तमसायल छथि, आइ 5% महग।
+अहाँक माल एतय नहि बिकाइत अछि। {0} मे सब बिकाइत अछि।|बेचबाक लेल किछु नहि अछि। पहिने दोकान सँ माल आनू।|फायदा {0}|घाटा {0}|सब बेचू, {0}|एतय नहि बिकायत: {0}|आजुक भाव|एके माल बेसी बेचब तँ भाव खसत। काल्हि धरि बहुत सम्हरि जाइत अछि।
+जगह {0}, गति {1}x, दोकान मे माल {2}x|अहाँक अछि|पहिने {0}|कीनू
+अहाँ लग {0}, गोदाम मे {1}. सबसँ नीक भाव {2}|राखू|निकालू {0}|सब निकालू|गोदाम खाली अछि।|गोदाम बनाउ: {0}|गोदाम पैघ करू: {0}|सहायक|गोदाम बनलाक बाद सहायक राखि सकैत छी।|सहायक रोज राति गोदाम मे माल अनैत छथि। पाइ नहि हो तँ ओहि दिन नहि अबैत छथि।|{0}/दिन|रोज लगभग: {0}|काज पर राखू|हटाउ
+सुतब तँ नव दिन शुरू होयत आ भाव बदलत।|काल्हिक अफवाह: {0}|सुति रहू, अगिला दिन|ई अंतिम लक्ष्य अछि। अपन फैक्ट्री सबसँ नीक भाव देत।
+दिन {0} क हिसाब|बिक्री {0}|खरीद {0}|काज पर चलू|आजुक भाव देखू|{0} नहि अयलाह, {1} मजूरीक पाइ नहि छल।|{0} खाली बैसल रहलाह, गोदाम भरल अछि।|{0} अनलनि: {1}. मजूरी {2}.
+भाव आ बाट|एतय सँ कीनू|एतय बेचू|बाकी जगह|चलू
+खेल अपने आप सेव होइत अछि।|कुल फायदा {0}, कुल कबाड़ बेचल {1}|कोना खेलाइ|दोकान पर टैप करू, लड़का अपने चलि जायत। आंगुर घीचि कऽ सेहो चला सकैत छी। कीबोर्ड पर तीर वा WASD सँ चलू, E सँ खोलू, Esc सँ बंद करू, M सँ आवाज।|सड़क पर पड़ल माल मुफ्त अछि। हर फैक्ट्री अलग मालक नीक भाव दैत अछि।|खेलैत रहू|हँ, सब मेटा दिअ
+अहाँ बनि गेलहुँ कबाड़ी राजा!|झोरा सँ अपन फैक्ट्री धरि।|{0} दिन मे {1} कबाड़ बेचलहुँ।
+आइ बजार शांत अछि|सस्त: {0}|भाव ऊपर: {0}|बरखा, चलब धीरे|फैक्ट्रीक भाव कनी कम|आउ, की लेब?|नीक माल आनू, नीक दाम पाउ।`},
+kok:{n:'कोंकणी',beta:1,s:`प्लास्टिक बाटली|बियर कॅन|बियर बाटली|पुठ्ठो|दिसाळें|लोखंड|पोरनी बॅटरी|ई-कोयर|पितळ|तांबें
+पोती|सायकल|हातगाडी|टेम्पो|ट्रक
+रामू दादा|सलमा बाय|बळवंत जी
+म्हजें घर|राजू किराणा|चिंटू कोल्ड ड्रिंक|सगळें भंगार|ज्ञान बुक डेपो|नवो सोऱ्याचो पसरो|म्हजें गोदाम|पप्पू गॅरेज|लक्ष्मी आयदनां|बिट्टू गाडी बाजार|रोशन इलेक्ट्रिक|हॅलो मोबायल|प्लास्टिक कांच कारखानो|कागद मिल|धातू भट्टी|ई-कोयर प्लांट|हॉटेल महाराजा|तुमचो कारखानो
+कबाडी राजा|पसऱ्यांतल्यान भंगार घेयात, कारखान्यांत विकात आनी पोतयेसावन ट्रका मेरेन पावात. पसऱ्याचेर टॅप करात वा बाणाच्या बटणांनी चलात.|खेळ सुरू करात|फुडें खेळात, दीस {0}|नवो खेळ|खात्री? पोरनो खेळ पुसून वतलो|भास
+पयशे|दीस {0}|{0} किलो|भाव|आवाज चालू|आवाज बंद|मेनू|फुडलें काम
+घेयात: {0}|विकात: {0}|उक्तें करात: {0}|माल खंयच्याय कारखान्यांत विकात|आपलें गोदाम बांदात, {0}|गोदामाचेर एक मजतगार दवरात|सगळे पसरे आनी कारखाने उक्ते करात|आपलो कारखानो बांदात, {0}
+रस्त्यार मेळ्ळें: {0}|काम जालें! इनाम {0}|{0} आतां उक्तें आसा!|{0} आतां तुमचें!|नवो खेळ सुरू!|बंद करात
+पयलीं सोदो करात, मागीर दर दिसाचो धंदो.|हांगा घेवंक मेळटलें: {0}|हांगा विकूंक मेळटलें: {0}|सोद्याचे पयशे एकदांच दिवपाचे.|सोदो करात: {0}|आनीक {0} जाय.|सोदो {0}|रितो प्लॉट|सुवात: {0}|पसऱ्यांत {0}
+चडांत चड {0}|सगळें {0}|कांटो पाचव्या भागांत आसतना दामात!|आतां सांगात!|भाव करात (दिसाक एकदां)|बरो भाव केलो! आयज 12% सवाय.|बरें, आयज 5% सवाय.|पसरकार रागार जाला, आयज 5% म्हारग.
+तुमचो माल हांगा विकना. {0} सगळें घेता.|विकपाक कांयच ना. पयलीं पसऱ्यांतल्यान माल हाडात.|फायदो {0}|लुकसाण {0}|सगळें विकात, {0}|हांगा विकचें ना: {0}|आयचे भाव|एकूच माल चड विकल्यार भाव देंवता. फाल्यां मेरेन बरोच सुदारता.
+सुवात {0}, वेग {1}x, पसऱ्यांत माल {2}x|तुमचें|पयलीं {0}|घेयात
+तुमचे कडेन {0}, गोदामांत {1}. बरो भाव {2}|दवरात|काडात {0}|सगळें काडात|गोदाम रितें आसा.|गोदाम बांदात: {0}|गोदाम व्हड करात: {0}|मजतगार|गोदाम जाले उपरांत मजतगार दवरूंक मेळटा.|मजतगार दर रातीं गोदामांत माल हाडटात. पयशे नासल्यार त्या दिसा येनात.|{0}/दीस|दर दिसा सुमार: {0}|कामार दवरात|काडून उडयात
+न्हिदल्यार नवो दीस सुरू जातलो आनी भाव बदलतले.|फाल्याची अफवा: {0}|न्हिदात, फुडलो दीस|हें निमाणें ध्येय. आपलो कारखानो सगळ्यांत बरो भाव दितलो.
+दीस {0} चो हिशोब|विक्री {0}|खरेदी {0}|कामाक चलात|आयचे भाव पळयात|{0} आयले नात, {1} मजुरेचे पयशे नासले.|{0} बसून रावले, गोदाम भरलां.|{0} हाणी हाडलें: {1}. मजुरी {2}.
+भाव आनी वाट|हांगा घेयात|हांगा विकात|हेर सुवातो|चलात
+खेळ आपोआप सेव्ह जाता.|एकूण फायदो {0}, एकूण भंगार विकलें {1}|कशें खेळप|पसऱ्याचेर टॅप करात, चलो आपूण वतलो. बोट ओडूनय चलोवंक मेळटा. कीबोर्डाचेर बाण वा WASD न चलात, E न उक्तें, Esc न बंद, M न आवाज.|रस्त्यार पडिल्लो माल फुकट. दर कारखानो वेगळ्या मालाक बरो भाव दिता.|खेळत रावात|हय, सगळें पुसात
+तुमी जाले कबाडी राजा!|पोतयेसावन आपल्या कारखान्या मेरेन.|{0} दिसांनी {1} भंगार विकलें.
+आयज बाजार शांत|सवाय: {0}|भाव वयर: {0}|पावस, चलप ल्हव|कारखान्याचे भाव मात्शे उणे|येयात, कितें जाय?|बरो माल हाडात, बरो भाव घेयात.`},
+sa:{n:'संस्कृतम्',beta:1,s:`प्लास्टिक-कूपी|बियर-पात्रम्|बियर-कूपी|स्थूलपत्रम्|वृत्तपत्रम्|लोहम्|पुरातनः विद्युत्कोषः|ई-अवकरः|पित्तलम्|ताम्रम्
+स्यूतः|द्विचक्रिका|हस्तशकटः|टेम्पो|भारवाहनम्
+रामुः|सल्मा|बलवन्तः
+मम गृहम्|राजू-आपणः|चिण्टू शीतपेयम्|सर्वं पुरातनम्|ज्ञान-पुस्तकालयः|नूतनः मद्यापणः|मम भाण्डागारम्|पप्पू-यानशाला|लक्ष्मी-पात्राणि|बिट्टू-वाहनापणः|रोशन-विद्युत्|हेलो मोबाइल|प्लास्टिक-काच-यन्त्रालयः|कागद-यन्त्रालयः|धातु-भ्राष्ट्रः|ई-अवकर-यन्त्रालयः|होटल महाराजः|भवतः यन्त्रालयः
+कबाडी राजा|आपणात् पुरातनवस्तूनि क्रीणातु, यन्त्रालये विक्रीणातु, स्यूतात् भारवाहनपर्यन्तं गच्छतु। कमपि आपणं स्पृशतु अथवा बाणकीलैः चलतु।|क्रीडाम् आरभताम्|अग्रे क्रीडतु, दिनम् {0}|नूतना क्रीडा|निश्चितम्? पुरातना क्रीडा नश्यति|भाषा
+धनम्|दिनम् {0}|{0} किलो|मूल्यानि|ध्वनिः अस्ति|ध्वनिः नास्ति|सूची|अग्रिमं कार्यम्
+क्रीणातु: {0}|विक्रीणातु: {0}|उद्घाटयतु: {0}|वस्तूनि यन्त्रालये विक्रीणातु|स्वभाण्डागारं रचयतु, {0}|भाण्डागारे एकं सहायकं स्थापयतु|सर्वान् आपणान् यन्त्रालयान् च उद्घाटयतु|स्वयन्त्रालयं रचयतु, {0}
+मार्गे लब्धम्: {0}|कार्यं समाप्तम्! पारितोषिकम् {0}|{0} इदानीम् उद्घाटितम्!|इदानीं भवतः: {0}|नूतना क्रीडा आरब्धा!|पिदधातु
+प्रथमं सन्धिः, ततः प्रतिदिनं वाणिज्यम्।|अत्र क्रेतुं शक्यते: {0}|अत्र विक्रेतुं शक्यते: {0}|सन्धिधनम् एकवारम् एव देयम्।|सन्धिं करोतु: {0}|इतोऽपि {0} आवश्यकम्।|सन्धिः {0}|रिक्ता भूमिः|स्थानम्: {0}|आपणे {0}
+अधिकतमम् {0}|सर्वम् {0}|सूची हरितभागे भवति चेत् नुदतु!|इदानीं वदतु!|मूल्यचर्चां करोतु (दिने एकवारम्)|उत्तमा चर्चा! अद्य 12% न्यूनम्।|अस्तु, अद्य 5% न्यूनम्।|आपणिकः क्रुद्धः, अद्य 5% अधिकम्।
+भवतः वस्तु अत्र न विक्रीयते। {0} सर्वं क्रीणाति।|विक्रेतुं किमपि नास्ति। प्रथमम् आपणात् वस्तूनि आनयतु।|लाभः {0}|हानिः {0}|सर्वं विक्रीणातु, {0}|अत्र न विक्रीयते: {0}|अद्यतनमूल्यानि|एकमेव वस्तु अधिकं विक्रीयते चेत् मूल्यं पतति। श्वः प्रायः समीचीनं भवति।
+स्थानम् {0}, वेगः {1}x, आपणे वस्तूनि {2}x|भवतः|प्रथमम् {0}|क्रीणातु
+भवतः समीपे {0}, भाण्डागारे {1}. उत्तमं मूल्यम् {2}|स्थापयतु|स्वीकरोतु {0}|सर्वं स्वीकरोतु|भाण्डागारं रिक्तम्।|भाण्डागारं रचयतु: {0}|भाण्डागारं वर्धयतु: {0}|सहायकाः|भाण्डागारे सति सहायकाः स्थापयितुं शक्यन्ते।|सहायकाः प्रतिरात्रं भाण्डागारे वस्तूनि आनयन्ति। धनं नास्ति चेत् तस्मिन् दिने न आगच्छन्ति।|{0}/दिनम्|प्रतिदिनं प्रायः: {0}|नियोजयतु|निष्कासयतु
+शयनेन नूतनं दिनम् आरभते, मूल्यानि च परिवर्तन्ते।|श्वस्तनी वार्ता: {0}|शयनं करोतु, अग्रिमं दिनम्|एतत् अन्तिमं लक्ष्यम्। स्वयन्त्रालयः उत्तमं मूल्यं दास्यति।
+दिनस्य {0} गणना|विक्रयः {0}|क्रयः {0}|कार्याय चलतु|अद्यतनमूल्यानि पश्यतु|{0} न आगतवान्, {1} वेतनाय धनं नासीत्।|{0} रिक्तः आसीत्, भाण्डागारं पूर्णम्।|{0} आनीतम्: {1}. वेतनम् {2}.
+मूल्यं मार्गः च|अत्र क्रीणातु|अत्र विक्रीणातु|अन्यानि स्थानानि|चलतु
+क्रीडा स्वयमेव रक्ष्यते।|समग्रः लाभः {0}, विक्रीतम् {1}|कथं क्रीडनीयम्|आपणं स्पृशतु, बालकः स्वयं गमिष्यति। अङ्गुल्या कर्षणेन अपि चालयितुं शक्यते। कीलफलके बाणैः WASD वा चलतु, E उद्घाटनाय, Esc पिधानाय, M ध्वनये।|मार्गे पतितानि वस्तूनि निःशुल्कानि। प्रत्येकं यन्त्रालयः भिन्नवस्तुनः उत्तमं मूल्यं ददाति।|क्रीडतु एव|आम्, सर्वं नाशयतु
+भवान् कबाडी राजा अभवत्!|स्यूतात् स्वयन्त्रालयपर्यन्तम्।|{0} दिनेषु {1} विक्रीतम्।
+अद्य विपणिः शान्ता|न्यूनमूल्यम्: {0}|मूल्यवृद्धिः: {0}|वृष्टिः, गमनं मन्दम्|यन्त्रालयमूल्यानि किञ्चित् न्यूनानि|आगच्छतु, किम् इच्छति?|उत्तमं वस्तु आनयतु, उत्तमं मूल्यं प्राप्नोतु।`},
+sd:{n:'سنڌي',f:'Noto Naskh Arabic',rtl:1,beta:1,s:`پلاسٽڪ بوتل|بيئر ڪين|بيئر بوتل|گتو|اخبار|لوهه|پراڻي بيٽري|اي ڪچرو|پتل|ٽامو
+ٿيلهو|سائيڪل|ٺيلو|ٽيمپو|ٽرڪ
+رامو ڀاءُ|سلميٰ ادي|بلونت جي
+منهنجو گهر|راجو ڪريانو|چنٽو ڪولڊ ڊرنڪ|سڀ ڪجهه ڪٻاڙي|گيان بڪ ڊيپو|نئون ٺيڪو|منهنجو گودام|پپو گيراج|لڪشمي ٿانوَ|بٽو گاڏي بازار|روشن بجلي|هيلو موبائل|پلاسٽڪ شيشو فيڪٽري|ڪاغذ مل|ڌاتو ڀٺي|اي ڪچرو پلانٽ|هوٽل مهاراجا|توهان جي فيڪٽري
+ڪٻاڙي راجا|دڪان تان ڪٻاڙ خريد ڪريو، فيڪٽري ۾ وڪڻو، ۽ ٿيلهي کان ٽرڪ تائين پهچو. ڪنهن دڪان تي ٽيپ ڪريو يا تير بٽڻن سان هلو.|راند شروع ڪريو|اڳتي کيڏو، ڏينهن {0}|نئين راند|پڪ؟ پراڻي راند مٽجي ويندي|ٻولي
+پئسا|ڏينهن {0}|{0} ڪلو|اگهه|آواز آن|آواز بند|مينيو|ايندڙ ڪم
+خريد ڪريو: {0}|وڪڻو: {0}|کوليو: {0}|مال ڪنهن فيڪٽري ۾ وڪڻو|پنهنجو گودام ٺاهيو، {0}|گودام تي هڪ مددگار رکو|سڀ دڪان ۽ فيڪٽريون کوليو|پنهنجي فيڪٽري ٺاهيو، {0}
+رستي تان مليو: {0}|ڪم پورو! انعام {0}|{0} هاڻي کليل آهي!|{0} هاڻي توهان جو آهي!|نئين راند شروع!|بند ڪريو
+پهرين سودو پڪو ڪريو، پوءِ روز جو ڌنڌو.|هتان خريد ڪري سگهندا: {0}|هتي وڪڻي سگهندا: {0}|سودي جي رقم هڪ ئي ڀيرو ڏيڻي آهي.|سودو ڪريو: {0}|اڃا {0} گهرجن.|سودو {0}|خالي پلاٽ|جاءِ: {0}|دڪان ۾ {0}
+وڌ ۾ وڌ {0}|سڀ {0}|سُئي سائي حصي ۾ هجي تڏهن دٻايو!|هاڻي چئو!|اگهه تي ڳالهايو (ڏينهن ۾ هڪ ڀيرو)|زبردست! اڄ 12% سستو.|ٺيڪ آهي، اڄ 5% سستو.|دڪاندار ناراض آهي، اڄ 5% مهانگو.
+توهان جو مال هتي نٿو وڪامي. {0} سڀ وٺي ٿو.|وڪڻڻ لاءِ ڪجهه ناهي. پهرين دڪان تان مال آڻيو.|فائدو {0}|نقصان {0}|سڀ وڪڻو، {0}|هتي نه وڪامندو: {0}|اڄ جا اگهه|هڪ ئي مال گهڻو وڪڻندا ته اگهه ڪِرندو. سڀاڻي تائين ڪافي بهتر ٿي ويندو آهي.
+جاءِ {0}، رفتار {1}x، دڪانن ۾ مال {2}x|توهان جو آهي|پهرين {0}|خريد ڪريو
+توهان وٽ {0}، گودام ۾ {1}. بهترين اگهه {2}|رکو|ڪڍو {0}|سڀ ڪڍو|گودام خالي آهي.|گودام ٺاهيو: {0}|گودام وڏو ڪريو: {0}|مددگار|گودام ٺهڻ کان پوءِ مددگار رکي سگهو ٿا.|مددگار روز رات جو گودام ۾ مال آڻين ٿا. پئسا نه هجن ته ان ڏينهن نٿا اچن.|{0}/ڏينهن|روز لڳ ڀڳ: {0}|ڪم تي رکو|هٽايو
+سمهندا ته نئون ڏينهن شروع ٿيندو ۽ اگهه بدلجندا.|سڀاڻي جو افواهه: {0}|سمهي پئو، ٻيو ڏينهن|هي آخري منزل آهي. پنهنجي فيڪٽري سڀ کان سٺو اگهه ڏيندي.
+ڏينهن {0} جو حساب|وڪرو {0}|خريداري {0}|ڪم تي هلو|اڄ جا اگهه ڏسو|{0} نه آيو، {1} مزدوري جا پئسا نه هئا.|{0} واندو ويٺو، گودام ڀريل آهي.|{0} آندو: {1}. مزدوري {2}.
+اگهه ۽ رستو|هتان خريد ڪريو|هتي وڪڻو|ٻيون جايون|هلو
+راند پاڻمرادو محفوظ ٿيندي رهي ٿي.|ڪل فائدو {0}، ڪل ڪٻاڙ وڪيو {1}|ڪيئن کيڏجي|دڪان تي ٽيپ ڪريو، ڇوڪرو پاڻ هليو ويندو. آڱر گهلي به هلائي سگهو ٿا. ڪيبورڊ تي تير يا WASD سان هلو، E سان کوليو، Esc سان بند ڪريو، M سان آواز.|رستي تي پيل مال مفت آهي. هر فيڪٽري الڳ مال جو سٺو اگهه ڏئي ٿي.|کيڏندا رهو|ها، سڀ مٽايو
+توهان ڪٻاڙي راجا بڻجي ويا!|ٿيلهي کان پنهنجي فيڪٽري تائين.|{0} ڏينهن ۾ {1} ڪٻاڙ وڪيو.
+اڄ بازار شانت آهي|سستو: {0}|اگهه مٿي: {0}|مينهن، هلڻ آهستي|فيڪٽري جا اگهه ٿورا گهٽ|اچو، ڇا وٺندا؟|سٺو مال آڻيو، سٺو اگهه وٺو.`},
+doi:{n:'डोगरी',beta:1,s:`प्लास्टिक बोतल|बीयर कैन|बीयर बोतल|गत्ता|अखबार|लोहा|पुरानी बैटरी|ई-कचरा|पित्तल|तांबा
+झोला|साइकल|रेहड़ी|टेम्पू|ट्रक
+रामू भ्रा|सलमा दीदी|बलवंत जी
+मेरा घर|राजू करियाना|चिंटू कोल्ड ड्रिंक|सब किश कबाड़ी|ज्ञान बुक डिपू|नमां ठेका|मेरा गोदाम|पप्पू गैराज|लक्ष्मी भांडे|बिट्टू गड्डी बजार|रोशन बिजली|हैलो मोबाइल|प्लास्टिक कच्च फैक्टरी|कागज मिल|धातु भट्ठी|ई-कचरा प्लांट|होटल महाराजा|तुंदी फैक्टरी
+कबाड़ी राजा|दुकान थमां कबाड़ खरीदो, फैक्टरी च बेचो, ते झोले थमां ट्रक तगर पुज्जो। कुसै दुकान पर टैप करो जां तीर बटनें कन्नै चलो।|खेढ शुरू करो|अग्गें खेढो, दिन {0}|नमीं खेढ|पक्का? पुरानी खेढ मिटी जाग|भाशा
+पैसा|दिन {0}|{0} किलो|भाऽ|अवाज चालू|अवाज बंद|मेनू|अगला कम्म
+खरीदो: {0}|बेचो: {0}|खोह्लो: {0}|माल कुसै फैक्टरी च बेचो|अपना गोदाम बनाओ, {0}|गोदाम पर इक मददगार रक्खो|सारियां दुकानां ते फैक्टरियां खोह्लो|अपनी फैक्टरी बनाओ, {0}
+सड़का थमां मिलेआ: {0}|कम्म पूरा! इनाम {0}|{0} हून खुल्ला ऐ!|{0} हून तुंदा ऐ!|नमीं खेढ शुरू!|बंद करो
+पैह्लें सौदा पक्का करो, फ्ही रोज दा धंधा।|इत्थूं खरीदी सकगेओ: {0}|इत्थै बेची सकगेओ: {0}|सौदे दी रकम इक्कै बारी देनी ऐ।|सौदा करो: {0}|अजें {0} होर चाहिदे न।|सौदा {0}|खाल्ली प्लाट|थाहर: {0}|दुकान च {0}
+बद्धो-बद्ध {0}|सब {0}|सूई सैल्ले हिस्से च होऐ तां दबाओ!|हून बोल्लो!|मुल्ल-भाऽ करो (दिन च इक बारी)|कमाल दा मुल्ल-भाऽ! अज्ज 12% सस्ता।|ठीक ऐ, अज्ज 5% सस्ता।|दुकानदार नराज ऐ, अज्ज 5% मैंह्गा।
+तुंदा माल इत्थै नेईं बिकदा। {0} सब किश लैंदा ऐ।|बेचने गी किश नेईं ऐ। पैह्लें दुकान थमां माल आह्नो।|फायदा {0}|घाटा {0}|सब बेचो, {0}|इत्थै नेईं बिकग: {0}|अज्जै दे भाऽ|इक्कै माल मता बेचगेओ तां भाऽ डिग्गग। कल तगर काफी संभली जंदा ऐ।
+थाहर {0}, रफ्तार {1}x, दुकानें च माल {2}x|तुंदा ऐ|पैह्लें {0}|खरीदो
+तुंदे कोल {0}, गोदाम च {1}. सारें शा खरा भाऽ {2}|रक्खो|कड्ढो {0}|सब कड्ढो|गोदाम खाल्ली ऐ।|गोदाम बनाओ: {0}|गोदाम बड्डा करो: {0}|मददगार|गोदाम बनने परैंत मददगार रक्खी सकदे ओ।|मददगार रोज रातीं गोदाम च माल आह्नदे न। पैसे नेईं होन तां उस दिन नेईं औंदे।|{0}/दिन|रोज तकरीबन: {0}|कम्मै पर रक्खो|हटाओ
+सौगेओ तां नमां दिन शुरू होग ते भाऽ बदलङन।|कल दी अफवाह: {0}|सेई जाओ, अगला दिन|एह् आखरी मंजल ऐ। अपनी फैक्टरी सारें शा खरा भाऽ देग।
+दिन {0} दा स्हाब|बिक्री {0}|खरीद {0}|कम्मै पर चलो|अज्जै दे भाऽ दिक्खो|{0} नेईं आए, {1} मजदूरी दे पैसे नेईं हे।|{0} बेह्ले बैठे, गोदाम भरे दा ऐ।|{0} आह्नेआ: {1}. मजदूरी {2}.
+भाऽ ते रस्ता|इत्थूं खरीदो|इत्थै बेचो|बाकी थाह्रां|चलो
+खेढ अपने आप सेव होंदी रौंह्दी ऐ।|कुल फायदा {0}, कुल कबाड़ बेचेआ {1}|कियां खेढना|दुकान पर टैप करो, जागत आपूं उठी जाग। उंगली घसीटियै बी चलाई सकदे ओ। कीबोर्ड पर तीर जां WASD कन्नै चलो, E कन्नै खोह्लो, Esc कन्नै बंद, M कन्नै अवाज।|सड़का पर पेदा माल मुफ्त ऐ। हर फैक्टरी बक्खरे माल दा खरा भाऽ दिंदी ऐ।|खेढदे र'वो|हां, सब मटाई देओ
+तुस बनी गे कबाड़ी राजा!|झोले थमां अपनी फैक्टरी तगर।|{0} दिनें च {1} कबाड़ बेचेआ।
+अज्ज बजार शांत ऐ|सस्ता: {0}|भाऽ उप्पर: {0}|बरखा, चलना मट्ठा|फैक्टरी दे भाऽ थोह्ड़े घट्ट|आओ, के लैगेओ?|खरा माल आह्नो, खरा मुल्ल पाओ।`},
+ks:{n:'کٲشُر',f:'Noto Naskh Arabic',rtl:1,beta:1,s:`پلاسٹک بوتل|بیر کین|بیر بوتل|گتہٕ|اخبار|شیٚستٕر|پرٛٲنۍ بیٹری|ای کچرٕ|سرتَل|ترٛام
+تھیلہٕ|سایکل|ریڑٕ|ٹیمپو|ٹرک
+رامو بایہِ|سلمہ دیدی|بلونت جی
+میون گرٕ|راجو کریانہٕ|چنٹو کولڈ ڈرنک|سورُے کباڑی|گیان بک ڈپو|نوو ٹھیکہٕ|میون گودام|پپو گیراج|لکشمی بانہٕ|بٹو گاڑی بازار|روشن بجلی|ہیلو موبایل|پلاسٹک شیشہٕ کارخانہٕ|کاغذ مل|دھات بٹھۍ|ای کچرٕ پلانٹ|ہوٹل مہاراجہ|تُہنٛد کارخانہٕ
+کباڑی راجہ|دُکانہٕ پیٹھٕ ہیٚیِو کباڑ، کارخانس مَنٛز کٔنِو، تہٕ تھیلہٕ پیٹھٕ ٹرکس تام واتِو۔ کُنہِ دُکانس پیٹھ کٔرِو ٹیپ یا تیر بٹنو سٟتۍ پکِو۔|گِنٛدُن شروٗع|برٛونٛہہ گِنٛدِو، دۄہ {0}|نٔو گِنٛدُن|پزی؟ پرون گِنٛدُن مِٹہِ|زبان
+پونٛسہٕ|دۄہ {0}|{0} کلو|مۄل|آواز آن|آواز بند|مینو|برٛونٛہیُم کٲم
+ہیٚیِو: {0}|کٔنِو: {0}|کھولِو: {0}|مال کُنہِ کارخانس مَنٛز کٔنِو|پنُن گودام بناوِو، {0}|گودامس پیٹھ اکھ مددگار تھٲوِو|سٲری دُکان تہٕ کارخانہٕ کھولِو|پنُن کارخانہٕ بناوِو، {0}
+سڑکہِ پیٹھ میوٗل: {0}|کٲم مکمل! انعام {0}|{0} چھُ وۄنۍ کھُلہٕ!|{0} چھُ وۄنۍ تُہنٛد!|نٔو گِنٛدُن شروٗع!|بند کٔرِو
+گۄڈٕ سودا کٔرِو، پتہٕ پرٛتھ دۄہ کاروبار۔|یَتہِ ہیٚکِو ہیٚتھ: {0}|یَتہِ ہیٚکِو کٔنِتھ: {0}|سودُک پونٛسہٕ چھُ اَکی لٹہِ دیُن۔|سودا کٔرِو: {0}|ویٚنہِ {0} بیٚیہِ گژھن۔|سودا {0}|خٲلی زمین|جاے: {0}|دُکانس مَنٛز {0}
+زیٛادٕ کھۄتہٕ زیٛادٕ {0}|سورُے {0}|سٕژن سبز حصس مَنٛز آسہِ تیٚلہِ دبٲوِو!|وۄنۍ وَنِو!|مۄل کٔرِو (دۄہس اَکہِ لٹہِ)|زبردست! اَز 12% سۄستہٕ۔|ٹھیک چھُ، اَز 5% سۄستہٕ۔|دُکاندار چھُ ناراض، اَز 5% درٛوگ۔
+تُہنٛد مال چھُنہٕ یَتہِ کٔنان۔ {0} چھُ سورُے ہیٚوان۔|کٔننہٕ خٲطرٕ چھُنہٕ کیٚنٛہہ۔ گۄڈٕ دُکانہٕ پیٹھٕ مال اَنِو۔|فٲیدٕ {0}|نۄقصان {0}|سورُے کٔنِو، {0}|یَتہِ کٔنہِ نہٕ: {0}|اَزِکۍ مۄل|اَکُے مال زیٛادٕ کٔنِو تہٕ مۄل وَسہِ۔ پَگاہ تام چھُ واریاہ ٹھیک گژھان۔
+جاے {0}، رفتار {1}x، دُکانن مَنٛز مال {2}x|تُہنٛد چھُ|گۄڈٕ {0}|ہیٚیِو
+تۄہہِ نِش {0}، گودامس مَنٛز {1}۔ جان مۄل {2}|تھٲوِو|کٔڈِو {0}|سورُے کٔڈِو|گودام چھُ خٲلی۔|گودام بناوِو: {0}|گودام بۆڈ کٔرِو: {0}|مددگار|گودام بننہٕ پتہٕ ہیٚکِو مددگار تھٲوِتھ۔|مددگار چھِ پرٛتھ رات گودامس مَنٛز مال اَنان۔ پونٛسہٕ نہٕ آسنہٕ چھِنہٕ تَمہِ دۄہ یِوان۔|{0}/دۄہ|پرٛتھ دۄہ تقریبَن: {0}|کامہِ تھٲوِو|ہٹٲوِو
+شۄنٛگنہٕ سٟتۍ گژھِ نٔو دۄہ شروٗع تہٕ مۄل بدلن۔|پَگہُک افواہ: {0}|شۄنٛگِو، دۆیُم دۄہ|یہِ چھُ ٲخری مقصد۔ پنُن کارخانہٕ دِیہِ ساروے کھۄتہٕ جان مۄل۔
+دۄہ {0} حساب|کٔنُن {0}|ہیٚنُن {0}|کامہِ پکِو|اَزِکۍ مۄل وُچھِو|{0} آو نہٕ، {1} مزوٗری خٲطرٕ اوس نہٕ پونٛسہٕ۔|{0} بیٛوٗٹھ خٲلی، گودام چھُ برِتھ۔|{0} اوٚن: {1}۔ مزوٗری {2}۔
+مۄل تہٕ وَتھ|یَتہِ ہیٚیِو|یَتہِ کٔنِو|باقی جاے|پکِو
+گِنٛدُن چھُ پانَے محفوظ گژھان۔|کُل فٲیدٕ {0}، کُل کباڑ کوٚن {1}|کِتھہٕ پٲٹھۍ گِنٛدُن|دُکانس پیٹھ کٔرِو ٹیپ، لڑکہٕ گژھِ پانَے۔ اۄنٛگٕج لٔمِتھ تہِ ہیٚکِو پکنٲوِتھ۔ کیبورڈس پیٹھ تیر یا WASD سٟتۍ پکِو، E کھولنہٕ، Esc بند، M آواز۔|سڑکہِ پیٹھ پیوٚمُت مال چھُ مُفت۔ پرٛتھ کارخانہٕ چھُ بیٛۆن مالس جان مۄل دِوان۔|گِنٛدان روزِو|آ، سورُے مِٹٲوِو
+تۄہۍ بنیٚیِو کباڑی راجہ!|تھیلہٕ پیٹھٕ پننِس کارخانس تام۔|{0} دۄہن مَنٛز {1} کباڑ کوٚن۔
+اَز چھُ بازار ٹھیک|سۄستہٕ: {0}|مۄل ہیوٚر: {0}|روٗد، پکُن وارٕ|کارخانُک مۄل کَم|وَلِو، کیا گژھِ؟|جان مال اَنِو، جان مۄل لٔبِو۔`},
+brx:{n:'बड़ो',beta:1,s:`प्लास्टिक बटल|बियार केन|बियार बटल|कार्डबर्ड|रादाब बिलाइ|सोर|गोजाम बेटारी|इ-आबर्जना|फिथोल|थामा
+थैला|साइकेल|ठेला गारि|टेम्पो|ट्राक
+रामु आदा|सालमा आबो|बलवन्त जी
+आंनि न|राजु किराना|चिन्टु कल्ड ड्रिंक|गासै कबाडी|ज्ञान बुक डिपो|गोदान जौनि दुकान|आंनि गुदाम|पप्पु गेरेज|लक्ष्मी आइजें|बिट्टु गारि बाजार|रोशन इलेक्ट्रिक|हेल्लो मबाइल|प्लास्टिक ग्लास फेक्ट्री|लेखा मिल|धातु भट्टी|इ-आबर्जना प्लान्ट|हटेल महाराजा|नोंथांनि फेक्ट्री
+कबाडी राजा|दुकाननिफ्राय गोजाम बेसाद बाय, फेक्ट्रीआव फान, थैलानिफ्राय ट्राकसिम सौहै। दुकानाव टेप खालाम एबा एरो बुथामजों थां।|गेलेनाय जागाय|गेले, सान {0}|गोदान गेलेनाय|थार? गोजाम गेलेनाया खोमागोन|राव
+रां|सान {0}|{0} किलो|बेसेन|सोदोब अन|सोदोब अफ|मेनु|उननि खामानि
+बाय: {0}|फान: {0}|खेव: {0}|बेसादखौ जायखिजाया फेक्ट्रीआव फान|गावनि गुदाम बानाय, {0}|गुदामाव सासे मददगिरि दोन|गासै दुकान आरो फेक्ट्री खेव|गावनि फेक्ट्री बानाय, {0}
+लामायाव मोनबाय: {0}|खामानि जाफुंबाय! बान्था {0}|{0} दा खेवबाय!|दा नोंथांनि: {0}|गोदान गेलेनाय जागायबाय!|बन्द खालाम
+सिगां गोरोबथा खालाम, उनाव सानफ्रोमबो फालांगि।|बेयाव बायनो हागोन: {0}|बेयाव फाननो हागोन: {0}|गोरोबथानि रांखौ खेबसेल' होनांगौ।|गोरोबथा खालाम: {0}|आरो {0} नांगौ।|गोरोबथा {0}|लांदां जायगा|जायगा: {0}|दुकानाव {0}
+बांसिन {0}|गासै {0}|बिजिया सोमखोराव थायोब्ला नारसोम!|दा बुं!|बेसेन सावराय (सानाव खेबसे)|जोबोर मोजां! दिनै 12% गोरलै।|मोजां, दिनै 5% गोरलै।|दुकानदारा रागा जोंबाय, दिनै 5% गोब्राब।
+नोंथांनि बेसादा बेयाव फानजाया। {0} गासैखौबो बायो।|फाननो माबा गैया। सिगां दुकाननिफ्राय बेसाद लाबो।|मुलाम्फा {0}|खहा {0}|गासै फान, {0}|बेयाव फानजाया: {0}|दिनैनि बेसेन|एखे बेसादखौ बांद्राय फानोब्ला बेसेना खमायो। गाबोनसिम मोजां जायो।
+जायगा {0}, खरथाइ {1}x, दुकानाव बेसाद {2}x|नोंथांनि|सिगां {0}|बाय
+नोंथांनि लाना {0}, गुदामाव {1}. मोजांसिन बेसेन {2}|दोन|दिहुन {0}|गासै दिहुन|गुदामा लांदां।|गुदाम बानाय: {0}|गुदामखौ देरसिन खालाम: {0}|मददगिरि|गुदाम जानायनि उनाव मददगिरि दोननो हागोन।|मददगिरिया होरफ्रोमबो गुदामाव बेसाद लाबोयो। रां गैयाब्ला बे सान फैया।|{0}/सान|सानफ्रोमबो: {0}|खामानियाव दोन|बोखार
+उन्दुयोब्ला गोदान सान जागायगोन आरो बेसेन सोलायगोन।|गाबोननि रादाब: {0}|उन्दु, उननि सान|बेयो जोबथा थांखि। गावनि फेक्ट्रीया मोजांसिन बेसेन होगोन।
+सान {0} नि हिसाब|फाननाय {0}|बायनाय {0}|खामानियाव थां|दिनैनि बेसेन नाय|{0} फैयाखै, {1} मजुरीनि रां गैयामोन।|{0} जिरायदोंमोन, गुदामा बुंबाय।|{0} लाबोबाय: {1}. मजुरी {2}.
+बेसेन आरो लामा|बेयाव बाय|बेयाव फान|गुबुन जायगा|थां
+गेलेनाया गावनो सेभ जायो।|गासै मुलाम्फा {0}, गासै फाननाय {1}|माबोरै गेलेनो|दुकानाव टेप खालाम, सेंग्राया गावनो थांगोन। आसि बोनानैबो सालायनो हागोन। किबर्डआव एरो एबा WASD जों थां, E खेवनो, Esc बन्द, M सोदोब।|लामायाव थानाय बेसादा बेसेन गैयि। मोनफ्रोम फेक्ट्रीया गुबुन बेसादनि मोजां बेसेन होयो।|गेलेना था|औ, गासै खोमोर
+नोंथाङा कबाडी राजा जाबाय!|थैलानिफ्राय गावनि फेक्ट्रीसिम।|{0} सानाव {1} बेसाद फानबाय।
+दिनै बाजारा गोजोन|गोरलै: {0}|बेसेन बांबाय: {0}|अखा, थांनाय लासै|फेक्ट्रीनि बेसेन इसे खम|फै, मा नांगौ?|मोजां बेसाद लाबो, मोजां बेसेन मोन।`},
+sat:{n:'ᱥᱟᱱᱛᱟᱲᱤ',f:'Noto Sans Ol Chiki',beta:1,s:`ᱯᱞᱟᱥᱴᱤᱠ ᱵᱚᱛᱚᱞ|ᱵᱤᱭᱟᱨ ᱠᱮᱱ|ᱵᱤᱭᱟᱨ ᱵᱚᱛᱚᱞ|ᱠᱟᱨᱰ ᱵᱚᱨᱰ|ᱠᱷᱚᱵᱚᱨ ᱠᱟᱜᱚᱡᱽ|ᱢᱮᱬᱦᱮᱫ|ᱢᱟᱨᱮ ᱵᱮᱴᱟᱨᱤ|ᱤ-ᱠᱚᱪᱨᱟ|ᱯᱤᱛᱚᱞ|ᱛᱟᱢᱵᱟ
+ᱛᱷᱮᱞᱟ|ᱥᱟᱭᱠᱮᱞ|ᱴᱷᱮᱞᱟ|ᱴᱮᱢᱯᱳ|ᱴᱨᱟᱠ
+ᱨᱟᱢᱩ ᱫᱟᱫᱟ|ᱥᱟᱞᱢᱟ ᱫᱤᱫᱤ|ᱵᱟᱞᱣᱟᱱᱛ ᱡᱤ
+ᱤᱧᱟᱜ ᱚᱲᱟᱜ|ᱨᱟᱡᱩ ᱠᱤᱨᱟᱱᱟ|ᱪᱤᱱᱴᱩ ᱠᱚᱞᱰ ᱰᱨᱤᱝᱠ|ᱡᱚᱛᱚ ᱠᱚᱵᱟᱰᱤ|ᱜᱭᱟᱱ ᱵᱩᱠ ᱰᱤᱯᱳ|ᱱᱟᱶᱟ ᱯᱟᱹᱣᱨᱟᱹ ᱫᱚᱠᱟᱱ|ᱤᱧᱟᱜ ᱜᱩᱫᱟᱢ|ᱯᱟᱯᱯᱩ ᱜᱮᱨᱮᱡᱽ|ᱞᱚᱠᱥᱢᱤ ᱵᱟᱥᱚᱱ|ᱵᱤᱴᱴᱩ ᱜᱟᱹᱰᱤ ᱵᱟᱡᱟᱨ|ᱨᱳᱥᱚᱱ ᱵᱤᱡᱞᱤ|ᱦᱮᱞᱳ ᱢᱳᱵᱟᱭᱤᱞ|ᱯᱞᱟᱥᱴᱤᱠ ᱠᱟᱸᱪ ᱠᱟᱨᱠᱷᱟᱱᱟ|ᱠᱟᱜᱚᱡᱽ ᱢᱤᱞ|ᱫᱷᱟᱛᱩ ᱵᱷᱟᱴᱷᱤ|ᱤ-ᱠᱚᱪᱨᱟ ᱯᱞᱟᱱᱴ|ᱦᱳᱴᱮᱞ ᱢᱚᱦᱟᱨᱟᱡᱟ|ᱟᱢᱟᱜ ᱠᱟᱨᱠᱷᱟᱱᱟ
+ᱠᱚᱵᱟᱰᱤ ᱨᱟᱡᱟ|ᱫᱚᱠᱟᱱ ᱠᱷᱚᱱ ᱢᱟᱨᱮ ᱡᱤᱱᱤᱥ ᱠᱤᱨᱤᱧ ᱢᱮ, ᱠᱟᱨᱠᱷᱟᱱᱟ ᱨᱮ ᱟᱹᱠᱷᱨᱤᱧ ᱢᱮ, ᱛᱷᱮᱞᱟ ᱠᱷᱚᱱ ᱴᱨᱟᱠ ᱦᱟᱹᱵᱤᱡ ᱪᱟᱞᱟᱜ ᱢᱮ᱾ ᱫᱚᱠᱟᱱ ᱨᱮ ᱚᱛᱟᱭ ᱢᱮ ᱟᱨᱵᱟᱝ ᱥᱟᱨ ᱵᱩᱛᱟᱹᱢ ᱛᱮ ᱛᱟᱲᱟᱢ ᱢᱮ᱾|ᱮᱱᱮᱡ ᱮᱛᱦᱚᱵ ᱢᱮ|ᱞᱟᱦᱟ ᱮᱱᱮᱡ ᱢᱮ, ᱢᱟᱦᱟᱸ {0}|ᱱᱟᱶᱟ ᱮᱱᱮᱡ|ᱴᱷᱤᱠ ᱜᱮᱭᱟ? ᱢᱟᱨᱮ ᱮᱱᱮᱡ ᱢᱮᱴᱟᱣᱜᱼᱟ|ᱯᱟᱹᱨᱥᱤ
+ᱴᱟᱠᱟ|ᱢᱟᱦᱟᱸ {0}|{0} ᱠᱤᱞᱳ|ᱫᱟᱢ|ᱥᱟᱰᱮ ᱪᱟᱹᱞᱩ|ᱥᱟᱰᱮ ᱵᱚᱸᱫᱽ|ᱢᱮᱱᱩ|ᱤᱱᱟᱹ ᱛᱟᱭᱚᱢ ᱠᱟᱹᱢᱤ
+ᱠᱤᱨᱤᱧ: {0}|ᱟᱹᱠᱷᱨᱤᱧ: {0}|ᱡᱷᱤᱡ: {0}|ᱡᱤᱱᱤᱥ ᱡᱟᱦᱟᱸ ᱠᱟᱨᱠᱷᱟᱱᱟ ᱨᱮ ᱟᱹᱠᱷᱨᱤᱧ ᱢᱮ|ᱟᱯᱱᱟᱨ ᱜᱩᱫᱟᱢ ᱵᱮᱱᱟᱣ ᱢᱮ, {0}|ᱜᱩᱫᱟᱢ ᱨᱮ ᱢᱤᱫ ᱜᱚᱲᱚᱤᱡ ᱫᱚᱦᱚᱭ ᱢᱮ|ᱡᱚᱛᱚ ᱫᱚᱠᱟᱱ ᱟᱨ ᱠᱟᱨᱠᱷᱟᱱᱟ ᱡᱷᱤᱡ ᱢᱮ|ᱟᱯᱱᱟᱨ ᱠᱟᱨᱠᱷᱟᱱᱟ ᱵᱮᱱᱟᱣ ᱢᱮ, {0}
+ᱰᱟᱦᱟᱨ ᱨᱮ ᱧᱟᱢ ᱮᱱᱟ: {0}|ᱠᱟᱹᱢᱤ ᱪᱟᱵᱟ ᱮᱱᱟ! ᱤᱱᱟᱢ {0}|{0} ᱱᱤᱛ ᱡᱷᱤᱡ ᱮᱱᱟ!|ᱱᱤᱛ ᱟᱢᱟᱜ: {0}|ᱱᱟᱶᱟ ᱮᱱᱮᱡ ᱮᱛᱦᱚᱵ ᱮᱱᱟ!|ᱵᱚᱸᱫᱽ ᱢᱮ
+ᱯᱟᱹᱦᱤᱞ ᱥᱟᱹᱣᱫᱟᱹ, ᱤᱱᱟᱹ ᱛᱟᱭᱚᱢ ᱫᱤᱱᱟᱹᱢ ᱵᱮᱯᱟᱨ᱾|ᱱᱚᱸᱰᱮ ᱠᱤᱨᱤᱧ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱢ: {0}|ᱱᱚᱸᱰᱮ ᱟᱹᱠᱷᱨᱤᱧ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱢ: {0}|ᱥᱟᱹᱣᱫᱟᱹ ᱴᱟᱠᱟ ᱢᱤᱫ ᱫᱷᱟᱣ ᱜᱮ ᱮᱢ ᱦᱩᱭᱩᱜᱼᱟ᱾|ᱥᱟᱹᱣᱫᱟᱹ ᱢᱮ: {0}|ᱟᱨᱦᱚᱸ {0} ᱞᱟᱹᱠᱛᱤᱭᱟ᱾|ᱥᱟᱹᱣᱫᱟᱹ {0}|ᱠᱷᱟᱹᱞᱤ ᱡᱟᱭᱜᱟ|ᱡᱟᱭᱜᱟ: {0}|ᱫᱚᱠᱟᱱ ᱨᱮ {0}
+ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱰᱷᱮᱨ {0}|ᱡᱚᱛᱚ {0}|ᱥᱩᱭ ᱦᱟᱹᱨᱤᱭᱟᱹᱲ ᱨᱮ ᱛᱟᱦᱮᱸᱱ ᱡᱷᱚᱜ ᱚᱛᱟᱭ ᱢᱮ!|ᱱᱤᱛ ᱢᱮᱱ ᱢᱮ!|ᱫᱟᱢ ᱫᱚᱨ ᱢᱮ (ᱢᱟᱦᱟᱸ ᱨᱮ ᱢᱤᱫ ᱫᱷᱟᱣ)|ᱟᱹᱰᱤ ᱵᱷᱟᱜᱮ! ᱛᱮᱦᱮᱧ 12% ᱥᱚᱥᱛᱟ᱾|ᱴᱷᱤᱠ, ᱛᱮᱦᱮᱧ 5% ᱥᱚᱥᱛᱟ᱾|ᱫᱚᱠᱟᱱᱤᱭᱟᱹ ᱨᱟᱝᱜᱟᱣ ᱟᱠᱟᱱᱟᱭ, ᱛᱮᱦᱮᱧ 5% ᱢᱟᱦᱟᱸᱜᱟ᱾
+ᱟᱢᱟᱜ ᱡᱤᱱᱤᱥ ᱱᱚᱸᱰᱮ ᱵᱟᱝ ᱟᱹᱠᱷᱨᱤᱧᱚᱜᱼᱟ᱾ {0} ᱡᱚᱛᱚ ᱠᱤᱨᱤᱧᱟ᱾|ᱟᱹᱠᱷᱨᱤᱧ ᱞᱟᱹᱜᱤᱫ ᱪᱮᱫ ᱦᱚᱸ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾ ᱯᱟᱹᱦᱤᱞ ᱫᱚᱠᱟᱱ ᱠᱷᱚᱱ ᱡᱤᱱᱤᱥ ᱟᱹᱜᱩᱭ ᱢᱮ᱾|ᱞᱟᱵᱷ {0}|ᱞᱳᱠᱥᱟᱱ {0}|ᱡᱚᱛᱚ ᱟᱹᱠᱷᱨᱤᱧ, {0}|ᱱᱚᱸᱰᱮ ᱵᱟᱝ ᱟᱹᱠᱷᱨᱤᱧᱚᱜᱼᱟ: {0}|ᱛᱮᱦᱮᱧᱟᱜ ᱫᱟᱢ|ᱢᱤᱫ ᱜᱮ ᱡᱤᱱᱤᱥ ᱰᱷᱮᱨ ᱟᱹᱠᱷᱨᱤᱧ ᱞᱮᱠᱷᱟᱱ ᱫᱟᱢ ᱠᱚᱢᱚᱜᱼᱟ᱾ ᱜᱟᱯᱟ ᱦᱟᱹᱵᱤᱡ ᱴᱷᱤᱠᱚᱜᱼᱟ᱾
+ᱡᱟᱭᱜᱟ {0}, ᱫᱟᱹᱲ {1}x, ᱫᱚᱠᱟᱱ ᱨᱮ ᱡᱤᱱᱤᱥ {2}x|ᱟᱢᱟᱜ|ᱯᱟᱹᱦᱤᱞ {0}|ᱠᱤᱨᱤᱧ
+ᱟᱢ ᱴᱷᱮᱱ {0}, ᱜᱩᱫᱟᱢ ᱨᱮ {1}. ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱵᱷᱟᱜᱮ ᱫᱟᱢ {2}|ᱫᱚᱦᱚ|ᱚᱰᱚᱠ {0}|ᱡᱚᱛᱚ ᱚᱰᱚᱠ|ᱜᱩᱫᱟᱢ ᱠᱷᱟᱹᱞᱤ ᱜᱮᱭᱟ᱾|ᱜᱩᱫᱟᱢ ᱵᱮᱱᱟᱣ: {0}|ᱜᱩᱫᱟᱢ ᱢᱟᱨᱟᱝ ᱢᱮ: {0}|ᱜᱚᱲᱚᱤᱡ|ᱜᱩᱫᱟᱢ ᱵᱮᱱᱟᱣ ᱛᱟᱭᱚᱢ ᱜᱚᱲᱚᱤᱡ ᱫᱚᱦᱚ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱢ᱾|ᱜᱚᱲᱚᱤᱡ ᱫᱤᱱᱟᱹᱢ ᱧᱤᱫᱟᱹ ᱜᱩᱫᱟᱢ ᱨᱮ ᱡᱤᱱᱤᱥ ᱠᱚ ᱟᱹᱜᱩᱭᱟ᱾ ᱴᱟᱠᱟ ᱵᱟᱹᱱᱩᱜ ᱠᱷᱟᱱ ᱚᱱᱟ ᱢᱟᱦᱟᱸ ᱵᱟᱠᱚ ᱦᱤᱡᱩᱜᱼᱟ᱾|{0}/ᱢᱟᱦᱟᱸ|ᱫᱤᱱᱟᱹᱢ ᱡᱷᱚᱛᱚ: {0}|ᱠᱟᱹᱢᱤ ᱨᱮ ᱫᱚᱦᱚ|ᱚᱪᱚᱜ
+ᱡᱟᱹᱯᱤᱫ ᱞᱮᱠᱷᱟᱱ ᱱᱟᱶᱟ ᱢᱟᱦᱟᱸ ᱮᱛᱦᱚᱵᱚᱜᱼᱟ ᱟᱨ ᱫᱟᱢ ᱵᱚᱫᱚᱞᱚᱜᱼᱟ᱾|ᱜᱟᱯᱟ ᱨᱮᱱᱟᱜ ᱠᱷᱚᱵᱚᱨ: {0}|ᱡᱟᱹᱯᱤᱫ ᱢᱮ, ᱫᱚᱥᱟᱨ ᱢᱟᱦᱟᱸ|ᱱᱚᱣᱟ ᱫᱚ ᱢᱩᱪᱟᱹᱫ ᱡᱚᱥ᱾ ᱟᱯᱱᱟᱨ ᱠᱟᱨᱠᱷᱟᱱᱟ ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱵᱷᱟᱜᱮ ᱫᱟᱢ ᱮᱢᱟ᱾
+ᱢᱟᱦᱟᱸ {0} ᱨᱮᱱᱟᱜ ᱦᱤᱥᱟᱹᱵ|ᱟᱹᱠᱷᱨᱤᱧ {0}|ᱠᱤᱨᱤᱧ {0}|ᱠᱟᱹᱢᱤ ᱛᱮ ᱪᱟᱞᱟᱜ|ᱛᱮᱦᱮᱧᱟᱜ ᱫᱟᱢ ᱧᱮᱞ|{0} ᱵᱟᱭ ᱦᱮᱡ ᱞᱮᱱᱟ, {1} ᱢᱚᱡᱩᱨᱤ ᱴᱟᱠᱟ ᱵᱟᱝ ᱛᱟᱦᱮᱸ ᱠᱟᱱᱟ᱾|{0} ᱫᱩᱲᱩᱵ ᱛᱟᱦᱮᱸ ᱱᱟᱭ, ᱜᱩᱫᱟᱢ ᱯᱮᱨᱮᱡ ᱜᱮᱭᱟ᱾|{0} ᱟᱹᱜᱩ ᱠᱮᱫᱟᱭ: {1}. ᱢᱚᱡᱩᱨᱤ {2}.
+ᱫᱟᱢ ᱟᱨ ᱦᱚᱨ|ᱱᱚᱸᱰᱮ ᱠᱤᱨᱤᱧ|ᱱᱚᱸᱰᱮ ᱟᱹᱠᱷᱨᱤᱧ|ᱮᱴᱟᱜ ᱡᱟᱭᱜᱟ|ᱪᱟᱞᱟᱜ
+ᱮᱱᱮᱡ ᱟᱡ ᱛᱮ ᱥᱮᱵᱽ ᱦᱩᱭᱩᱜᱼᱟ᱾|ᱡᱚᱛᱚ ᱞᱟᱵᱷ {0}, ᱡᱚᱛᱚ ᱟᱹᱠᱷᱨᱤᱧ {1}|ᱪᱮᱫ ᱞᱮᱠᱟ ᱮᱱᱮᱡᱚᱜᱼᱟ|ᱫᱚᱠᱟᱱ ᱨᱮ ᱚᱛᱟᱭ ᱢᱮ, ᱠᱚᱲᱟ ᱟᱡ ᱛᱮ ᱪᱟᱞᱟᱜᱼᱟᱭ᱾ ᱠᱟᱹᱴᱩᱵ ᱚᱨ ᱠᱟᱛᱮ ᱦᱚᱸ ᱪᱟᱞᱟᱣ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱢ᱾ ᱠᱤᱵᱚᱨᱰ ᱨᱮ ᱥᱟᱨ ᱟᱨᱵᱟᱝ WASD ᱛᱮ ᱛᱟᱲᱟᱢ, E ᱡᱷᱤᱡ, Esc ᱵᱚᱸᱫᱽ, M ᱥᱟᱰᱮ᱾|ᱰᱟᱦᱟᱨ ᱨᱮ ᱧᱩᱨ ᱟᱠᱟᱱ ᱡᱤᱱᱤᱥ ᱢᱟᱹᱝᱱᱤ ᱜᱮᱭᱟ᱾ ᱡᱚᱛᱚ ᱠᱟᱨᱠᱷᱟᱱᱟ ᱮᱴᱟᱜ ᱮᱴᱟᱜ ᱡᱤᱱᱤᱥ ᱨᱮᱱᱟᱜ ᱵᱷᱟᱜᱮ ᱫᱟᱢ ᱮᱢᱟ᱾|ᱮᱱᱮᱡ ᱛᱟᱦᱮᱸᱱ ᱢᱮ|ᱦᱮᱸ, ᱡᱚᱛᱚ ᱢᱮᱴᱟᱣ
+ᱟᱢ ᱠᱚᱵᱟᱰᱤ ᱨᱟᱡᱟᱢ ᱦᱩᱭ ᱮᱱᱟ!|ᱛᱷᱮᱞᱟ ᱠᱷᱚᱱ ᱟᱯᱱᱟᱨ ᱠᱟᱨᱠᱷᱟᱱᱟ ᱦᱟᱹᱵᱤᱡ᱾|{0} ᱢᱟᱦᱟᱸ ᱨᱮ {1} ᱟᱹᱠᱷᱨᱤᱧ ᱠᱮᱫᱟᱢ᱾
+ᱛᱮᱦᱮᱧ ᱵᱟᱡᱟᱨ ᱴᱷᱤᱠ ᱜᱮᱭᱟ|ᱥᱚᱥᱛᱟ: {0}|ᱫᱟᱢ ᱨᱟᱠᱟᱵ: {0}|ᱫᱟᱜ, ᱛᱟᱲᱟᱢ ᱵᱟᱹᱭᱵᱟᱹᱭ|ᱠᱟᱨᱠᱷᱟᱱᱟ ᱫᱟᱢ ᱛᱷᱚᱲᱟ ᱠᱚᱢ|ᱦᱤᱡᱩᱜ ᱢᱮ, ᱪᱮᱫ ᱮᱢ ᱦᱟᱛᱟᱣᱟ?|ᱵᱷᱟᱜᱮ ᱡᱤᱱᱤᱥ ᱟᱹᱜᱩᱭ ᱢᱮ, ᱵᱷᱟᱜᱮ ᱫᱟᱢ ᱧᱟᱢ ᱢᱮ᱾`},
+mni:{n:'ꯃꯩꯇꯩꯂꯣꯟ',f:'Noto Sans Meetei Mayek',beta:1,s:`ꯄ꯭ꯂꯥꯁ꯭ꯇꯤꯛ ꯕꯣꯇꯜ|ꯕꯤꯌꯔ ꯀꯦꯟ|ꯕꯤꯌꯔ ꯕꯣꯇꯜ|ꯀꯥꯔꯗꯕꯣꯔꯗ|ꯄꯥꯎꯆꯦ|ꯌꯣꯠ|ꯑꯔꯤꯕ ꯕꯦꯇꯔꯤ|ꯏ-ꯋꯦꯁ꯭ꯇ|ꯄꯤꯇꯜ|ꯀꯣꯔꯤ
+ꯈꯥꯎ|ꯁꯥꯏꯀꯜ|ꯊꯦꯂꯥ ꯒꯥꯔꯤ|ꯇꯦꯝꯄꯣ|ꯇ꯭ꯔꯛ
+ꯔꯥꯃꯨ|ꯁꯥꯂꯃꯥ|ꯕꯂꯋꯟꯠ
+ꯑꯩꯒꯤ ꯌꯨꯝ|ꯔꯥꯖꯨ ꯀꯤꯔꯥꯅꯥ|ꯆꯤꯟꯇꯨ ꯀꯣꯜꯗ ꯗ꯭ꯔꯤꯡꯛ|ꯄꯨꯝꯅꯃꯛ ꯀꯕꯥꯗꯤ|ꯒ꯭ꯌꯥꯟ ꯕꯨꯛ ꯗꯤꯄꯣ|ꯑꯅꯧꯕ ꯌꯨꯒꯤ ꯗꯨꯀꯥꯟ|ꯑꯩꯒꯤ ꯒꯣꯗꯥꯝ|ꯄꯞꯄꯨ ꯒꯦꯔꯦꯖ|ꯂꯛꯁ꯭ꯃꯤ ꯀꯣꯠ|ꯕꯤꯠꯇꯨ ꯒꯥꯔꯤ ꯀꯩꯊꯦꯜ|ꯔꯣꯁꯟ ꯏꯂꯦꯛꯇ꯭ꯔꯤꯛ|ꯍꯦꯂꯣ ꯃꯣꯕꯥꯏꯜ|ꯄ꯭ꯂꯥꯁ꯭ꯇꯤꯛ ꯒ꯭ꯂꯥꯁ ꯐꯦꯛꯇꯔꯤ|ꯆꯦ ꯃꯤꯜ|ꯙꯥꯇꯨ ꯐꯦꯛꯇꯔꯤ|ꯏ-ꯋꯦꯁ꯭ꯇ ꯄ꯭ꯂꯥꯟꯠ|ꯍꯣꯇꯦꯜ ꯃꯍꯥꯔꯥꯖꯥ|ꯅꯍꯥꯛꯀꯤ ꯐꯦꯛꯇꯔꯤ
+ꯀꯕꯥꯗꯤ ꯔꯥꯖꯥ|ꯗꯨꯀꯥꯟꯗꯒꯤ ꯑꯔꯤꯕ ꯄꯣꯠ ꯂꯩꯌꯨ, ꯐꯦꯛꯇꯔꯤꯗ ꯌꯣꯟꯌꯨ, ꯈꯥꯎꯗꯒꯤ ꯇ꯭ꯔꯛ ꯐꯥꯎꯕ ꯌꯧꯌꯨ꯫ ꯗꯨꯀꯥꯟ ꯑꯃꯗ ꯅꯝꯃꯨ ꯅꯠꯇ꯭ꯔꯒ ꯑꯦꯔꯣ ꯀꯤꯅ ꯆꯠꯂꯨ꯫|ꯁꯥꯟꯅꯕ ꯍꯧꯔꯨ|ꯃꯈꯥ ꯆꯠꯊꯧ, ꯅꯨꯃꯤꯠ {0}|ꯑꯅꯧꯕ ꯁꯥꯟꯅꯕ|ꯁꯣꯏꯗ꯭ꯔꯕ꯭ꯔꯥ? ꯑꯔꯤꯕ ꯁꯥꯟꯅꯕ ꯃꯥꯡꯒꯅꯤ|ꯂꯣꯟ
+ꯁꯦꯟ|ꯅꯨꯃꯤꯠ {0}|{0} ꯀꯤꯂꯣ|ꯃꯃꯜ|ꯈꯣꯟꯖꯦꯜ ꯑꯣꯟ|ꯈꯣꯟꯖꯦꯜ ꯑꯣꯐ|ꯃꯦꯅꯨ|ꯃꯊꯪꯒꯤ ꯊꯕꯛ
+ꯂꯩꯌꯨ: {0}|ꯌꯣꯟꯌꯨ: {0}|ꯍꯥꯡꯉꯨ: {0}|ꯄꯣꯠ ꯐꯦꯛꯇꯔꯤ ꯑꯃꯗ ꯌꯣꯟꯌꯨ|ꯏꯁꯥꯒꯤ ꯒꯣꯗꯥꯝ ꯁꯥꯎ, {0}|ꯒꯣꯗꯥꯝꯗ ꯃꯇꯦꯡ ꯄꯥꯡꯕ ꯑꯃ ꯊꯝꯃꯨ|ꯗꯨꯀꯥꯟ ꯑꯃꯁꯨꯡ ꯐꯦꯛꯇꯔꯤ ꯄꯨꯝꯅꯃꯛ ꯍꯥꯡꯉꯨ|ꯏꯁꯥꯒꯤ ꯐꯦꯛꯇꯔꯤ ꯁꯥꯎ, {0}
+ꯂꯝꯕꯤꯗ ꯐꯪꯂꯦ: {0}|ꯊꯕꯛ ꯂꯣꯏꯔꯦ! ꯃꯅꯥ {0}|{0} ꯍꯧꯖꯤꯛ ꯍꯥꯡꯉꯦ!|ꯍꯧꯖꯤꯛ ꯅꯍꯥꯛꯀꯤ: {0}|ꯑꯅꯧꯕ ꯁꯥꯟꯅꯕ ꯍꯧꯔꯦ!|ꯊꯤꯡꯉꯨ
+ꯍꯥꯟꯅ ꯗꯤꯜ ꯇꯧ, ꯃꯇꯨꯡꯗ ꯅꯨꯃꯤꯠ ꯈꯨꯗꯤꯡꯒꯤ ꯂꯜꯂꯣꯟ꯫|ꯃꯐꯝ ꯑꯁꯤꯗ ꯂꯩꯕ ꯌꯥꯒꯅꯤ: {0}|ꯃꯐꯝ ꯑꯁꯤꯗ ꯌꯣꯟꯕ ꯌꯥꯒꯅꯤ: {0}|ꯗꯤꯜꯒꯤ ꯁꯦꯟ ꯑꯃꯨꯛꯇ ꯄꯤꯒꯅꯤ꯫|ꯗꯤꯜ ꯇꯧ: {0}|ꯑꯃꯨꯛꯀ {0} ꯃꯊꯧ ꯇꯥꯏ꯫|ꯗꯤꯜ {0}|ꯑꯍꯥꯡꯕ ꯂꯝ|ꯃꯐꯝ: {0}|ꯗꯨꯀꯥꯟꯗ {0}
+ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯌꯥꯝꯕ {0}|ꯄꯨꯝꯅꯃꯛ {0}|ꯌꯦꯠꯄ ꯑꯁꯪꯕꯗ ꯂꯩꯔꯀꯄꯗ ꯅꯝꯃꯨ!|ꯍꯧꯖꯤꯛ ꯍꯥꯌꯨ!|ꯃꯃꯜ ꯌꯦꯟꯅꯧ (ꯅꯨꯃꯤꯠꯇ ꯑꯃꯨꯛ)|ꯌꯥꯝꯅ ꯐꯔꯦ! ꯉꯁꯤ 12% ꯍꯣꯡꯉꯦ꯫|ꯐꯔꯦ, ꯉꯁꯤ 5% ꯍꯣꯡꯉꯦ꯫|ꯗꯨꯀꯥꯟꯗꯥꯔ ꯁꯥꯎꯔꯦ, ꯉꯁꯤ 5% ꯇꯥꯡꯉꯦ꯫
+ꯅꯍꯥꯛꯀꯤ ꯄꯣꯠ ꯃꯐꯝ ꯑꯁꯤꯗ ꯌꯣꯟꯕ ꯌꯥꯗꯦ꯫ {0} ꯅ ꯄꯨꯝꯅꯃꯛ ꯂꯩ꯫|ꯌꯣꯟꯅꯕ ꯀꯔꯤꯁꯨ ꯂꯩꯇꯦ꯫ ꯍꯥꯟꯅ ꯗꯨꯀꯥꯟꯗꯒꯤ ꯄꯣꯠ ꯄꯨꯔꯛꯎ꯫|ꯀꯥꯟꯅꯕ {0}|ꯃꯥꯡꯖꯕ {0}|ꯄꯨꯝꯅꯃꯛ ꯌꯣꯟꯌꯨ, {0}|ꯃꯐꯝ ꯑꯁꯤꯗ ꯌꯣꯟꯕ ꯌꯥꯗꯦ: {0}|ꯉꯁꯤꯒꯤ ꯃꯃꯜ|ꯄꯣꯠ ꯑꯃꯈꯛꯇ ꯌꯥꯝꯅ ꯌꯣꯟꯂꯕꯗꯤ ꯃꯃꯜ ꯍꯟꯊꯏ꯫ ꯍꯌꯦꯡ ꯐꯥꯎꯕꯗ ꯐꯒꯠꯂꯛꯏ꯫
+ꯃꯐꯝ {0}, ꯈꯣꯡꯖꯦꯜ {1}x, ꯗꯨꯀꯥꯟꯗ ꯄꯣꯠ {2}x|ꯅꯍꯥꯛꯀꯤ|ꯍꯥꯟꯅ {0}|ꯂꯩꯌꯨ
+ꯅꯍꯥꯛꯀ {0}, ꯒꯣꯗꯥꯝꯗ {1}. ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯐꯕ ꯃꯃꯜ {2}|ꯊꯝꯃꯨ|ꯂꯧꯊꯣꯛꯎ {0}|ꯄꯨꯝꯅꯃꯛ ꯂꯧꯊꯣꯛꯎ|ꯒꯣꯗꯥꯝ ꯑꯍꯥꯡꯕꯅꯤ꯫|ꯒꯣꯗꯥꯝ ꯁꯥꯎ: {0}|ꯒꯣꯗꯥꯝ ꯆꯥꯎꯊꯣꯛꯍꯟꯂꯨ: {0}|ꯃꯇꯦꯡ ꯄꯥꯡꯕ|ꯒꯣꯗꯥꯝ ꯁꯥꯔꯕ ꯃꯇꯨꯡꯗ ꯃꯇꯦꯡ ꯄꯥꯡꯕ ꯊꯝꯕ ꯌꯥꯏ꯫|ꯃꯇꯦꯡ ꯄꯥꯡꯕꯁꯤꯡꯅ ꯅꯨꯃꯤꯗꯥꯡ ꯈꯨꯗꯤꯡ ꯒꯣꯗꯥꯝꯗ ꯄꯣꯠ ꯄꯨꯔꯛꯏ꯫ ꯁꯦꯟ ꯂꯩꯇ꯭ꯔꯕꯗꯤ ꯅꯨꯃꯤꯠ ꯑꯗꯨꯗ ꯂꯥꯛꯇꯦ꯫|{0}/ꯅꯨꯃꯤꯠ|ꯅꯨꯃꯤꯠ ꯈꯨꯗꯤꯡꯒꯤ: {0}|ꯊꯕꯛꯇ ꯊꯝꯃꯨ|ꯂꯧꯊꯣꯛꯎ
+ꯇꯨꯝꯂꯕꯗꯤ ꯑꯅꯧꯕ ꯅꯨꯃꯤꯠ ꯍꯧꯒꯅꯤ ꯑꯃꯁꯨꯡ ꯃꯃꯜ ꯍꯣꯡꯒꯅꯤ꯫|ꯍꯌꯦꯡꯒꯤ ꯄꯥꯎ: {0}|ꯇꯨꯝꯃꯨ, ꯃꯊꯪ ꯅꯨꯃꯤꯠ|ꯃꯁꯤ ꯑꯔꯣꯏꯕ ꯄꯥꯟꯗꯃꯅꯤ꯫ ꯏꯁꯥꯒꯤ ꯐꯦꯛꯇꯔꯤꯅ ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯐꯕ ꯃꯃꯜ ꯄꯤꯒꯅꯤ꯫
+ꯅꯨꯃꯤꯠ {0} ꯒꯤ ꯍꯤꯁꯥꯞ|ꯌꯣꯟꯕ {0}|ꯂꯩꯕ {0}|ꯊꯕꯛꯇ ꯆꯠꯂꯨ|ꯉꯁꯤꯒꯤ ꯃꯃꯜ ꯌꯦꯡꯉꯨ|{0} ꯂꯥꯛꯇꯦ, {1} ꯈꯨꯠꯁꯨꯃꯜ ꯄꯤꯅꯕ ꯁꯦꯟ ꯂꯩꯇꯦ꯫|{0} ꯐꯝꯂꯝꯃꯤ, ꯒꯣꯗꯥꯝ ꯊꯟꯂꯦ꯫|{0} ꯅ ꯄꯨꯔꯛꯂꯦ: {1}. ꯈꯨꯠꯁꯨꯃꯜ {2}.
+ꯃꯃꯜ ꯑꯃꯁꯨꯡ ꯂꯝꯕꯤ|ꯃꯐꯝ ꯑꯁꯤꯗ ꯂꯩꯌꯨ|ꯃꯐꯝ ꯑꯁꯤꯗ ꯌꯣꯟꯌꯨ|ꯑꯇꯩ ꯃꯐꯝ|ꯆꯠꯂꯨ
+ꯁꯥꯟꯅꯕ ꯃꯁꯥꯅ ꯁꯦꯚ ꯇꯧꯏ꯫|ꯑꯄꯨꯟꯕ ꯀꯥꯟꯅꯕ {0}, ꯑꯄꯨꯟꯕ ꯌꯣꯟꯕ {1}|ꯀꯔꯝꯅ ꯁꯥꯟꯅꯒꯅꯤ|ꯗꯨꯀꯥꯟꯗ ꯅꯝꯃꯨ, ꯅꯨꯄꯥꯃꯆꯥ ꯃꯁꯥꯅ ꯆꯠꯀꯅꯤ꯫ ꯈꯨꯗꯣꯜ ꯆꯤꯡꯗꯨꯅꯁꯨ ꯆꯠꯍꯟꯕ ꯌꯥꯏ꯫ ꯀꯤꯕꯣꯔꯗꯇ ꯑꯦꯔꯣ ꯅꯠꯇ꯭ꯔꯒ WASD ꯅ ꯆꯠꯂꯨ, E ꯍꯥꯡꯉꯨ, Esc ꯊꯤꯡꯉꯨ, M ꯈꯣꯟꯖꯦꯜ꯫|ꯂꯝꯕꯤꯗ ꯂꯩꯕ ꯄꯣꯠ ꯂꯦꯝꯅꯅꯤ꯫ ꯐꯦꯛꯇꯔꯤ ꯈꯨꯗꯤꯡꯅ ꯇꯣꯉꯥꯟꯕ ꯄꯣꯠꯀꯤ ꯐꯕ ꯃꯃꯜ ꯄꯤ꯫|ꯁꯥꯟꯅꯗꯨꯅ ꯂꯩꯌꯨ|ꯍꯣꯏ, ꯄꯨꯝꯅꯃꯛ ꯃꯨꯠꯊꯠꯂꯨ
+ꯅꯍꯥꯛ ꯀꯕꯥꯗꯤ ꯔꯥꯖꯥ ꯑꯣꯏꯔꯦ!|ꯈꯥꯎꯗꯒꯤ ꯏꯁꯥꯒꯤ ꯐꯦꯛꯇꯔꯤ ꯐꯥꯎꯕ꯫|ꯅꯨꯃꯤꯠ {0} ꯗ {1} ꯌꯣꯟꯂꯦ꯫
+ꯉꯁꯤ ꯀꯩꯊꯦꯜ ꯏꯡꯏ|ꯍꯣꯡꯕ: {0}|ꯃꯃꯜ ꯋꯥꯡꯕ: {0}|ꯅꯣꯡ, ꯆꯠꯄ ꯇꯞꯏ|ꯐꯦꯛꯇꯔꯤꯒꯤ ꯃꯃꯜ ꯈꯔ ꯅꯦꯝꯏ|ꯂꯥꯛꯎ, ꯀꯔꯤ ꯄꯥꯝꯕꯒꯦ?|ꯑꯐꯕ ꯄꯣꯠ ꯄꯨꯔꯛꯎ, ꯑꯐꯕ ꯃꯃꯜ ꯐꯪꯉꯨ꯫`}
+};
+
+/* ---------- data ---------- */
+// v: factory reference price per kg, d: kg a factory takes in a day before its price bottoms out
+const ITEMS={
+ plastic:{n:'Plastic bottle',v:20,d:60},can:{n:'Beer can',v:90,d:14},bottle:{n:'Beer bottle',v:11,d:55},
+ gatta:{n:'Gatta',v:14,d:50},akhbaar:{n:'Akhbaar',v:16,d:50},loha:{n:'Loha',v:34,d:44},
+ battery:{n:'Purani battery',v:95,d:11},ewaste:{n:'E-kachra',v:240,d:6},peetal:{n:'Peetal',v:400,d:4},tamba:{n:'Tamba',v:620,d:4}};
+const IDS=Object.keys(ITEMS);
+// sup: how much stock shops keep for you, grows with your gaadi
+const VEH=[{n:'Jhola',cap:15,sp:1,cost:0,sup:1},{n:'Cycle',cap:40,sp:1.45,cost:1200,sup:2.2},{n:'Thela',cap:120,sp:1.3,cost:6000,sup:5},{n:'Tempo',cap:450,sp:1.9,cost:26000,sup:14},{n:'Truck',cap:1600,sp:2.1,cost:110000,sup:36}];
+const GOD=[{cap:0,cost:0},{cap:150,cost:3000},{cap:800,cost:12000},{cap:4000,cost:50000}];
+const HELP=[{n:'Ramu bhaiya',w:70,b:{plastic:5,bottle:5}},{n:'Salma didi',w:75,b:{gatta:5,akhbaar:5}},{n:'Balwant ji',w:120,b:{loha:4,can:1}}];
+const X=[200,505,810,1260,1565,1870],Y=[190,690,1190];
+const P=[
+ {id:'home',k:'home',n:'Mera Ghar',c:0,r:0,wall:'#f08aa5',sign:'#0b5d63',say:'Thak gaye? So jao, kal naya bhaav milega.'},
+ {id:'kirana',k:'shop',n:'Raju Kirana',c:1,r:0,wall:'#38b6ab',sign:'#d81e5b',it:{gatta:[10,1],plastic:[7,1.03],akhbaar:[5,1.02]},say:'Aao beta! Khaali dabbe aur gatta bahut pada hai.'},
+ {id:'cold',k:'shop',n:'Chintu Cold Drink',c:2,r:0,wall:'#ffcf5c',sign:'#c2242f',it:{plastic:[11,.95],can:[2,1.05]},say:'Thanda piyo, khaali bottle le jao!'},
+ {id:'gen',k:'fact',n:'Sab Kuch Kabadi',c:3,r:0,wall:'#7f8fc9',sign:'#2b1730',buy:Object.fromEntries(IDS.map(i=>[i,.88])),say:'Yahan sab bikta hai. Bhaav thoda kam, par jhanjhat zero.'},
+ {id:'raddi',k:'shop',n:'Gyan Book Depot',c:4,r:0,wall:'#f4f0e6',sign:'#2f4bb0',it:{akhbaar:[14,.95],gatta:[7,1.03]},say:'Purane akhbaar tol ke le jao.'},
+ {id:'theka',k:'shop',n:'Naya Theka',c:5,r:0,wall:'#b57bd0',sign:'#0a7a48',it:{bottle:[15,1],can:[3,.98]},say:'Khaali bottle aur can, dono milenge.'},
+ {id:'godown',k:'godown',n:'Mera Godown',c:0,r:1,wall:'#9db7bd',sign:'#d81e5b',say:'Maal yahan rakho, bhaav badhe tab becho.'},
+ {id:'garage',k:'shop',n:'Pappu Garage',c:1,r:1,wall:'#e8743b',sign:'#2b1730',fee:1500,it:{loha:[14,1],battery:[2.6,1]},say:'Purana loha hai, bhaari hai, sambhal ke!'},
+ {id:'bartan',k:'shop',n:'Laxmi Bartan',c:2,r:1,wall:'#f7a8bd',sign:'#96400a',fee:7000,it:{peetal:[1.2,1],loha:[5,.96]},say:'Toote bartan, asli peetal!'},
+ {id:'gaadi',k:'gaadi',n:'Bittu Gaadi Bazaar',c:3,r:1,wall:'#4aa3e0',sign:'#c2242f',say:'Badi gaadi, bada dhandha. Dekho dekho!'},
+ {id:'bijli',k:'shop',n:'Roshan Bijli',c:4,r:1,wall:'#ffe07a',sign:'#5a2a86',fee:18000,it:{tamba:[1.2,1],loha:[3,1.03]},say:'Purani taar mein tamba hi tamba.'},
+ {id:'mobile',k:'shop',n:'Hello Mobile',c:5,r:1,wall:'#6fd0c0',sign:'#2f4bb0',fee:11000,it:{ewaste:[2.2,1],battery:[1.8,1.04]},say:'Dead phone, dead laptop, sab le jao.'},
+ {id:'pk',k:'fact',n:'Plastic Kaanch Factory',c:0,r:2,wall:'#58b98f',sign:'#083f45',buy:{plastic:1.12,bottle:1.18},say:'Plastic aur kaanch lao, achha daam pao.'},
+ {id:'mill',k:'fact',n:'Kagaz Mill',c:1,r:2,wall:'#e9dcc0',sign:'#96400a',buy:{gatta:1.14,akhbaar:1.12},say:'Kagaz sookha hona chahiye, bas.'},
+ {id:'dhatu',k:'fact',n:'Dhatu Bhatti',c:2,r:2,wall:'#a65b52',sign:'#2b1730',fee:2500,buy:{can:1.08,loha:1.12,peetal:1.1,tamba:1.1},say:'Dhatu pighalti hai, paisa banta hai.'},
+ {id:'eplant',k:'fact',n:'E-Kachra Plant',c:3,r:2,wall:'#7ea6e6',sign:'#0a7a48',fee:9000,buy:{ewaste:1.13,battery:1.12},say:'Battery aur circuit, seedha yahan.'},
+ {id:'hotel',k:'shop',n:'Hotel Maharaja',c:4,r:2,wall:'#d94f7c',sign:'#83580a',fee:8000,it:{plastic:[16,.97],bottle:[18,.95],gatta:[12,1],can:[3.5,1]},say:'Kal shaadi thi, kabad ka pahaad hai!'},
+ {id:'own',k:'own',n:'Aapki Factory',c:5,r:2,wall:'#ffb52e',sign:'#d81e5b',cost:500000,buy:Object.fromEntries(IDS.map(i=>[i,1.28])),say:'Yeh zameen aapka intezaar kar rahi hai.'}];
+for(const b of P){b.x=X[b.c];b.y=Y[b.r];b.w=270;b.h=200;b.dx=b.x+135;b.dy=b.y+b.h+32}
+const B=Object.fromEntries(P.map(b=>[b.id,b])),W=2340,H=1600;
+const EV=[
+ {t:'Aaj bazaar shaant hai.',h:'Kal shayad normal din rahega.',w:3},
+ {t:'Cricket match tha! Beer can aur bottle saste.',h:'Kal raat match hai, cans saste ho sakte hain.',b:{can:.76,bottle:.75}},
+ {t:'Tambe ka bhaav chadh gaya!',h:'Suna hai tamba mehenga hone wala hai.',s:{tamba:1.28,peetal:1.12}},
+ {t:'Baarish! Chalna dheema, kagaz ka maal sasta.',h:'Baadal hain, kal baarish ho sakti hai.',b:{gatta:.72,akhbaar:.72},rain:1},
+ {t:'Shaadi season: plastic aur gatta saste.',h:'Kal mohalle mein shaadi ka kachra niklega.',b:{plastic:.76,gatta:.78}},
+ {t:'Loha mandi tez hai!',h:'Loha mandi mein halchal hai, bhaav chadhega.',s:{loha:1.3,can:1.12}},
+ {t:'Diwali ki safai: akhbaar aur e-kachra saste.',h:'Kal sab ghar ki safai kar rahe hain.',b:{akhbaar:.74,ewaste:.8}},
+ {t:'Plastic factory ko bada order mila, bhaav upar!',h:'Plastic factory ko bada order milne wala hai.',s:{plastic:1.32,bottle:1.2}},
+ {t:'Kagaz Mill ko maal chahiye, bhaav upar!',h:'Kagaz Mill mein stock khatam ho raha hai.',s:{gatta:1.3,akhbaar:1.3}},
+ {t:'Factory mein chhutti jaisa mahaul, bhaav thode neeche.',h:'Kal factory wale kam bhaav de sakte hain.',s:Object.fromEntries(IDS.map(i=>[i,.88]))}];
+const GOALS=[
+ {t:()=>tr('buyAt',B.kirana.n),to:'kirana',p:()=>S.st.bought>0?1:0,r:20},
+ {t:()=>L.gSell,to:'gen',p:()=>S.st.sold>0?1:0,r:50},
+ {t:()=>tr('buyAt',VEH[1].n+', '+rs(VEH[1].cost)),to:'gaadi',p:()=>veh(1),r:100},
+ {t:()=>tr('deal',B.dhatu.n+', '+rs(B.dhatu.fee)),to:'dhatu',p:()=>fee('dhatu'),r:200},
+ {t:()=>tr('deal',B.garage.n+', '+rs(B.garage.fee)),to:'garage',p:()=>fee('garage'),r:200},
+ {t:()=>tr('buyAt',VEH[2].n+', '+rs(VEH[2].cost)),to:'gaadi',p:()=>veh(2),r:400},
+ {t:()=>tr('gGod',rs(GOD[1].cost)),to:'godown',p:()=>S.god?1:part(GOD[1].cost),r:400},
+ {t:()=>L.gHelp,to:'godown',p:()=>S.help.length?1:0,r:300},
+ {t:()=>tr('buyAt',VEH[3].n+', '+rs(VEH[3].cost)),to:'gaadi',p:()=>veh(3),r:2000},
+ {t:()=>L.gAll,p:()=>{const l=P.filter(b=>b.fee);return l.filter(isOpen).length/l.length},r:5000},
+ {t:()=>tr('buyAt',VEH[4].n+', '+rs(VEH[4].cost)),to:'gaadi',p:()=>veh(4),r:10000},
+ {t:()=>tr('gOwn',rs(B.own.cost)),to:'own',p:()=>S.own?1:part(B.own.cost),r:0}];
+// money alone never finishes a goal, only the purchase does
+const part=c=>Math.min(.99,S.money/c),veh=n=>S.tier>=n?1:part(VEH[n].cost),fee=i=>S.open.includes(i)?1:part(B[i].fee);
+
+/* ---------- economy ---------- */
+let S;
+const isOpen=b=>b.k==='own'?S.own:!b.fee||S.open.includes(b.id);
+const V=()=>VEH[S.tier],sum=o=>Object.values(o).reduce((a,b)=>a+b,0),load=()=>sum(S.cargo),room=()=>V().cap-load();
+function fresh(){S={v:1,money:400,day:0,t:0,x:B.home.dx,y:B.home.dy+20,tier:0,cargo:{},pool:{},god:0,gi:{},help:[],open:[],own:false,wave:{},stock:{},sm:{},fm:{},sold:{},hag:{},ev:0,nx:0,pick:[],goal:0,mute:S?S.mute:false,st:{bought:0,sold:0,kg:0,profit:0},td:{inn:0,out:0,profit:0}};newDay()}
+function rollEv(){const l=[];EV.forEach((e,i)=>{for(let n=e.w||1;n--;)l.push(i)});return l[Math.random()*l.length|0]}
+function restock(){for(const b of P)if(b.it){S.stock[b.id]={};for(const i in b.it)S.stock[b.id][i]=Math.max(1,Math.round(b.it[i][0]*V().sup*R(.75,1.25)))}}
+function newDay(){
+ S.day++;S.t=0;S.ev=S.day<3?0:S.nx;S.nx=S.day<2?0:rollEv();S.hag={};S.td={inn:0,out:0,profit:0};
+ for(const i of IDS)S.wave[i]=clamp(1+((S.wave[i]||1)-1)*.55+R(-.15,.15),.74,1.32);
+ for(const b of P){
+  if(b.it){S.sm[b.id]={};for(const i in b.it)S.sm[b.id][i]=R(.88,1.12)}
+  if(b.buy){S.fm[b.id]={};S.sold[b.id]=S.sold[b.id]||{};for(const i in b.buy){S.fm[b.id][i]=R(.94,1.06);S.sold[b.id][i]=(S.sold[b.id][i]||0)*.35}}}
+ restock();S.pick=[];
+ for(let n=0;n<9;n++)S.pick.push({i:['plastic','plastic','can','bottle','akhbaar','gatta'][Math.random()*6|0],x:R(120,W-120),y:[470,970,1470][Math.random()*3|0]+R(-38,38)});
+}
+const cost=(b,i)=>Math.max(1,ITEMS[i].v*.64*b.it[i][1]*S.sm[b.id][i]*(1+(S.wave[i]-1)*.4)*((EV[S.ev].b||{})[i]||1)*(S.hag[b.id]||1));
+const deep=(b,i)=>ITEMS[i].d*V().sup*(b.k==='own'?3:1);
+const rate=(b,i)=>ITEMS[i].v*b.buy[i]*S.wave[i]*S.fm[b.id][i]*((EV[S.ev].s||{})[i]||1);
+const sat=(b,i,s)=>1-.4*Math.min(1,s/deep(b,i));
+const now=(b,i)=>Math.max(1,rate(b,i)*sat(b,i,S.sold[b.id][i]||0));
+function quote(b,i,q){const D=deep(b,i),s=S.sold[b.id][i]||0,I=x=>x<D?x-.2*x*x/D:.8*D+.6*(x-D);return Math.max(q?1:0,Math.round(rate(b,i)*(I(s+q)-I(s))))}
+const best=i=>{let m=null,v=0;for(const b of P)if(b.buy&&b.buy[i]&&isOpen(b)){const r=now(b,i);if(r>v){v=r;m=b}}return{b:m,v}};
+const maxBuy=(b,i)=>{let q=Math.max(0,Math.min(S.stock[b.id][i],room(),Math.floor(S.money/cost(b,i))));while(q>0&&Math.ceil(q*cost(b,i))>S.money)q--;return q};
+const put=(o,i,q)=>{o[i]=(o[i]||0)+q;if(o[i]<=0)delete o[i]};
+const own=(i,q,c)=>{const p=S.pool[i]||(S.pool[i]={q:0,c:0});p.q+=q;p.c+=c};
+const avg=i=>{const p=S.pool[i];return p&&p.q>0?p.c/p.q:0};
+function buy(b,i,q){q=Math.min(q,maxBuy(b,i));if(q<1)return 0;const c=Math.ceil(q*cost(b,i));S.money-=c;S.td.out+=c;S.stock[b.id][i]-=q;put(S.cargo,i,q);own(i,q,c);S.st.bought+=q;return q}
+function sell(b,i,q){q=Math.min(q,S.cargo[i]||0);if(q<1)return 0;const g=quote(b,i,q),c=avg(i)*q;S.money+=g;S.td.inn+=g;S.td.profit+=g-c;S.st.profit+=g-c;own(i,-q,-c);put(S.cargo,i,-q);S.sold[b.id][i]=(S.sold[b.id][i]||0)+q;S.st.sold+=g;S.st.kg+=q;return g}
+const wage=h=>Math.round(HELP[h].w*V().sup),groom=()=>GOD[S.god].cap-sum(S.gi);
+function night(){const log=[];
+ for(const h of S.help){const w=wage(h),H=HELP[h];
+  if(S.money<w){log.push(tr('lg1',H.n,rs(w)));continue}
+  if(groom()<1){log.push(tr('lg2',H.n));continue}
+  S.money-=w;const got=[],tot=Object.keys(H.b).reduce((a,i)=>a+H.b[i]*ITEMS[i].v,0);
+  for(const i in H.b){const q=Math.min(groom(),Math.round(H.b[i]*V().sup*R(.8,1.2)));if(q>0){put(S.gi,i,q);own(i,q,w*H.b[i]*ITEMS[i].v/tot);got.push(ITEMS[i].n+' '+kg(q))}}
+  log.push(tr('lg3',H.n,got.join(', '),rs(w)))}
+ const r={log,...S.td,day:S.day};newDay();S.x=B.home.dx;S.y=B.home.dy+20;return r}
+function goalsCheck(){let g;while((g=GOALS[S.goal])&&g.p()>=1){S.goal++;S.money+=g.r;if(g.r)toast(tr('done',rs(g.r)));snd('win')}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function restore(d){let o=d;try{if(!o)o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ if(!o||o.v!==1||!(o.day>0)||!isFinite(o.money))return false;S=o;return true}
+
+/* ---------- language switching ---------- */
+const LNAME={hinglish:'Roman Hindi',hi:'Hindi',en:'English',as:'Assamese',bn:'Bengali',brx:'Bodo',doi:'Dogri',gu:'Gujarati',kn:'Kannada',ks:'Kashmiri',kok:'Konkani',mai:'Maithili',ml:'Malayalam',mni:'Manipuri',mr:'Marathi',ne:'Nepali',or:'Odia',pa:'Punjabi',sa:'Sanskrit',sat:'Santali',sd:'Sindhi',ta:'Tamil',te:'Telugu',ur:'Urdu'};
+const LKEY='kabadi-raja-lang',KEYL=KEYS.split(/\s+/),packs={},fonts={};
+let lang='hinglish',L={},FF='"Baloo 2","Nirmala UI","Trebuchet MS",sans-serif',had=false;
+const pack=c=>packs[c]||(packs[c]=LANGS[c].s.split('\n').map(l=>l.split('|').map(s=>s.trim())));
+const tr=(k,...a)=>(L[k]||k).replace(/\{(\d)\}/g,(m,i)=>a[i]);
+const rs=n=>{const s='₹'+Math.round(n).toLocaleString('en-IN');return LANGS[lang].rtl?'\u2066'+s+'\u2069':s},kg=n=>tr('kg',Math.round(n).toLocaleString('en-IN')),
+ rate1=(v,sg)=>(LANGS[lang].rtl?'\u2066':'')+(sg||'')+'₹'+v.toFixed(1)+(LANGS[lang].rtl?'\u2069':''),perKg=v=>rate1(v)+'/'+tr('kg','').trim();
+function setLang(c){if(!LANGS[c])c='hinglish';lang=c;const l=LANGS[c],p=pack(c),u=p.slice(4).flat();L=Object.fromEntries(KEYL.map((k,i)=>[k,u[i]]));
+ IDS.forEach((i,n)=>ITEMS[i].n=p[0][n]);VEH.forEach((v,n)=>v.n=p[1][n]);HELP.forEach((h,n)=>h.n=p[2][n]);const say=l.say&&l.say.split('|');
+ P.forEach((b,n)=>{b.n=p[3][n];b.say=say?say[n]:b.k==='fact'?L.sayF:b.k==='shop'||b.k==='gaadi'?L.sayS:''});
+ if(l.f&&!fonts[c]){fonts[c]=1;const e=document.createElement('link');e.rel='stylesheet';e.href='https://fonts.googleapis.com/css2?family='+l.f.replace(/ /g,'+')+':wght@'+(l.f.startsWith('Noto')?'500;700':'500;700;800')+'&display=swap';document.head.append(e)}
+ FF=(l.f?`"${l.f}",`:'')+'"Baloo 2","Nirmala UI","Noto Sans","Trebuchet MS",sans-serif';document.body.style.fontFamily=FF;SZ.clear();
+ const r=document.documentElement;r.lang=c==='hinglish'?'hi-Latn':c;r.dir=l.rtl?'rtl':'ltr';document.body.classList.toggle('ind',c!=='hinglish'&&c!=='en');
+ $('tt1').textContent=L.title.replace(' ','\n');$('tt2').textContent=L.intro;$('bPlay').textContent=had?tr('cont',S.day):L.play;$('bNew').textContent=L.newg;delete $('bNew').dataset.y;$('bLang').textContent='Language: '+l.n;
+ $('lMoney').textContent=L.money;$('lNext').textContent=L.next;$('bBhaav').textContent=L.rates;$('bMenu').textContent=L.menu;$('x').setAttribute('aria-label',L.close);cv.setAttribute('aria-label',L.intro)}
+const SZ=new Map();if(document.fonts)document.fonts.addEventListener('loadingdone',()=>SZ.clear());
+// today's market line; with h, tomorrow's rumour. Hinglish keeps its own hand-written lines.
+function evT(n,h){const e=EV[n];if(lang==='hinglish')return h?'Afwah: '+e.h:e.t;const nm=o=>Object.keys(o).map(i=>ITEMS[i].n).join(', '),a=[];
+ if(e.rain)a.push(L.eRain);if(e.b)a.push(tr('eCheap',nm(e.b)));if(e.s)a.push(Object.keys(e.s).length>9?L.eLow:tr('eUp',nm(e.s)));const t=a.join('. ')||L.e0;return h?tr('rumour',t):t}
+
+/* ---------- sound ---------- */
+let ac;
+function snd(k){if(!S||S.mute)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+ const n={buy:[[180,0,.09,'square'],[120,.07,.1,'square']],sell:[[880,0,.08],[1320,.07,.16]],win:[[523,0,.12],[659,.1,.12],[784,.2,.12],[1047,.3,.3]],bad:[[200,0,.14,'sawtooth'],[150,.12,.2,'sawtooth']],open:[[440,0,.06],[587,.05,.08]],pick:[[700,0,.05],[1000,.05,.07]],night:[[392,0,.3],[330,.25,.3],[262,.5,.5]]}[k];
+ for(const[f,t,d,w]of n){const o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime+t;o.type=w||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(w?.06:.16,a+.01);g.gain.exponentialRampToValueAtTime(.0001,a+d);o.connect(g).connect(ac.destination);o.start(a);o.stop(a+d+.02)}}catch(e){}}
+
+/* ---------- drawing helpers ---------- */
+const cv=$('cv'),cx=cv.getContext('2d');
+const F=(c,col)=>{c.fillStyle=col},rr=(c,x,y,w,h,r,col)=>{F(c,col);c.beginPath();c.roundRect(x,y,w,h,r);c.fill()},
+ ci=(c,x,y,r,col,ry)=>{F(c,col);c.beginPath();c.ellipse(x,y,r,ry||r,0,0,7);c.fill()},
+ po=(c,col,...p)=>{F(c,col);c.beginPath();for(let i=0;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.fill()},
+ ln=(c,col,w,...p)=>{c.strokeStyle=col;c.lineWidth=w;c.lineCap=c.lineJoin='round';c.beginPath();for(let i=0;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.stroke()};
+function item(c,id,x,y,s){c.save();c.translate(x,y);c.scale(s/48,s/48);
+ if(id==='plastic'){rr(c,-9,-12,18,34,6,'#7fd4ee');rr(c,-9,0,18,11,0,'#2f7fd6');rr(c,-5,-19,10,8,2,'#7fd4ee');rr(c,-6,-23,12,6,2,'#d81e5b');rr(c,-6,-9,4,28,2,'#d9f6ff')}
+ if(id==='can'){rr(c,-11,-20,22,41,5,'#c2242f');rr(c,-11,-6,22,13,0,'#ffcf33');rr(c,-10,-21,20,5,2,'#d6dde2');rr(c,-10,17,20,5,2,'#aab6bd');rr(c,-8,-15,4,31,2,'#ffffff70')}
+ if(id==='bottle'){rr(c,-9,-6,18,29,5,'#7a4312');po(c,'#7a4312',-9,-3,-4,-12,4,-12,9,-3);rr(c,-4,-22,8,14,1,'#7a4312');rr(c,-5,-24,10,4,1,'#ffcf33');rr(c,-9,3,18,11,0,'#f4f0e6');rr(c,-7,-4,3,24,1,'#c98a4a')}
+ if(id==='gatta'){po(c,'#c98f52',-20,-8,0,-16,20,-8,0,0);po(c,'#a56f38',-20,-8,0,0,0,21,-20,12);po(c,'#b87f45',20,-8,0,0,0,21,20,12);po(c,'#e6c08d',-11,-12,9,-4,9,4,4,2,4,-2,-15,-10)}
+ if(id==='akhbaar'){for(let k=0;k<4;k++){rr(c,-20,8-k*7,40,8,2,k%2?'#eceae4':'#b3aea6')}rr(c,-20,-20,40,9,2,'#eceae4');rr(c,-16,-18,18,3,0,'#2b1730');rr(c,-16,-14,30,1.5,0,'#777');ln(c,'#d81e5b',3,0,-20,0,16)}
+ if(id==='loha'){rr(c,-20,4,40,7,1,'#5f6c78');rr(c,-20,16,40,6,1,'#5f6c78');rr(c,-4,8,8,10,0,'#4a5560');c.lineWidth=7;c.strokeStyle='#8694a1';c.beginPath();c.arc(2,-8,10,0,7);c.stroke();for(let k=0;k<6;k++){c.save();c.translate(2,-8);c.rotate(k*1.047);rr(c,-3,-17,6,6,1,'#8694a1');c.restore()}}
+ if(id==='battery'){rr(c,-20,-10,40,30,3,'#2b2f45');rr(c,-20,-10,40,8,3,'#0a7a48');rr(c,-15,-17,8,8,1,'#c2242f');rr(c,7,-17,8,8,1,'#9aa4ad');po(c,'#ffcf33',2,-1,-7,10,-1,10,-3,18,7,6,1,6)}
+ if(id==='ewaste'){rr(c,-20,-15,40,30,3,'#0a7a48');rr(c,-7,-7,14,14,1,'#2b1730');ln(c,'#ffcf33',2,-16,-10,-10,-10,-10,-3);ln(c,'#ffcf33',2,16,10,11,10,11,3);ln(c,'#ffcf33',2,-16,9,-8,9);ci(c,14,-9,3,'#d6dde2');for(let k=-14;k<16;k+=6)rr(c,k,15,3,5,0,'#ffcf33')}
+ if(id==='peetal'){ci(c,0,6,17,'#d79a1e',14);rr(c,-9,-14,18,10,0,'#d79a1e');ci(c,0,-15,13,'#f5c64a',4);ci(c,0,-15,9,'#83580a',2.4);ci(c,-6,3,4,'#ffe08a',7)}
+ if(id==='tamba'){c.lineWidth=5;for(const[r,k]of[[18,'#a8481a'],[12,'#dd7434'],[6,'#f2a066']]){c.strokeStyle=k;c.beginPath();c.ellipse(0,0,r,r*.9,0,0,7);c.stroke()}ln(c,'#dd7434',4,14,10,21,20)}
+ c.restore()}
+const ICON={};for(const i of IDS){const c=document.createElement('canvas');c.width=c.height=112;item(c.getContext('2d'),i,56,56,104);ICON[i]=c.toDataURL()}
+function face(b){const c=$('face').getContext('2d'),n=P.indexOf(b);c.clearRect(0,0,124,124);const sk=['#c98a5b','#a9693d','#dba274'][n%3];
+ ci(c,62,122,46,b.wall,34);rr(c,51,78,22,24,8,sk);ci(c,62,56,29,sk,32);const w=['bartan','raddi','hotel'].includes(b.id);
+ if(w){F(c,'#2b1730');c.beginPath();c.arc(62,50,32,Math.PI,0);c.quadraticCurveTo(80,34,62,32);c.quadraticCurveTo(44,34,30,50);c.fill();ci(c,62,40,3.5,'#d81e5b')}
+ else if(n%4===1){po(c,'#d81e5b',30,46,34,22,62,12,90,22,94,46,62,34);ln(c,'#ffcf33',4,34,36,62,24,90,36)}
+ else{F(c,'#2b1730');c.beginPath();c.arc(62,46,31,Math.PI,0);c.lineTo(86,40);c.lineTo(38,38);c.fill()}
+ ci(c,51,56,3.6,'#2b1730');ci(c,73,56,3.6,'#2b1730');if(!w){c.lineWidth=6;c.strokeStyle=n%3===2?'#eee':'#2b1730';c.lineCap='round';c.beginPath();c.moveTo(48,72);c.quadraticCurveTo(56,64,62,70);c.quadraticCurveTo(68,64,76,72);c.stroke()}
+ c.lineWidth=3;c.strokeStyle='#7c2f22';c.beginPath();c.arc(62,74,9,.3,2.84);c.stroke()}
+
+/* ---------- world drawing ---------- */
+let T=0,cam={x:0,y:0,z:1},dark=0;
+const seed=n=>{const v=Math.sin(n*127.1)*43758.5;return v-Math.floor(v)};
+const TREES=[];for(let k=0;k<44;k++){const r=k%4;TREES.push({x:20+seed(k+1)*(W-40),y:[120,600,1100,1570][r]+seed(k+50)*50,s:.7+seed(k+90)*.5})}
+const HOUSES=[];for(let r=0;r<3;r++)for(let k=0;k<13;k++)HOUSES.push({x:190+k*158+seed(k+r*20)*30,y:[96,612,1112][r],w:96+seed(k+r*9)*36,h:52+seed(k*3+r)*24,c:['#e7a6b4','#8fcfc6','#f3cf7a','#a7b6e2','#eed9bd'][(k*3+r)%5]});
+const LIFE=[];for(let k=0;k<6;k++)LIFE.push({k:'auto',x:R(0,W),y:[444,496,944,996,1444,1496][k],v:(k%2?-1:1)*R(90,140),c:['#0a7a48','#ffcf33'][k%2]});
+for(let k=0;k<9;k++)LIFE.push({k:'log',x:R(200,W-200),y:[414,524,914,1024,1414,1524][k%6],v:(k%2?-1:1)*R(28,46),c:['#2f7fd6','#f4f0e6','#d81e5b','#5a2a86','#ff8c42'][k%5]});
+LIFE.push({k:'cow',x:900,y:526,v:9},{k:'cow',x:1500,y:1026,v:-8});
+function tree(c,t){const x=t.x,y=t.y,s=t.s;ci(c,x+16*s,y,34*s,'#2b173030',10*s);rr(c,x-5*s,y-34*s,10*s,36*s,3,'#74452b');ci(c,x+6*s,y-54*s,33*s,'#1f7f52',29*s);ci(c,x-10*s,y-60*s,28*s,'#2f9d60',25*s);ci(c,x-16*s,y-68*s,14*s,'#64c27c',11*s)}
+function person(c,x,y,d,ph,o){c.save();c.translate(x,y);c.scale(d,1);const a=Math.sin(ph)*7;ci(c,4,1,14,'#2b173038',5);
+ if(o.sit){ln(c,o.pant,6,-2,-24,10,-16,8+a*.5,-3)}else{ln(c,o.pant,6,-3,-20,-3-a,-2);ln(c,o.pant,6,3,-20,3+a,-2);ci(c,-2-a,-1,4.5,'#5b2a1a',2.5);ci(c,5+a,-1,4.5,'#5b2a1a',2.5)}
+ rr(c,-9,-42,18,24,6,o.c);rr(c,-9,-42,6,24,4,'#0002');if(o.arm)ln(c,'#b9794a',5,2,-36,o.arm[0],o.arm[1]);else ln(c,'#b9794a',5,0,-36,-a*.8+2,-23);
+ ci(c,1,-51,10,'#b9794a',10.5);F(c,'#2b1730');c.beginPath();c.arc(0,-54,10.5,Math.PI*.92,Math.PI*1.98);c.lineTo(8,-52);c.lineTo(-4,-53);c.fill();ci(c,6,-50,1.5,'#2b1730');if(o.cap){rr(c,-10,-65,19,8,4,o.cap);rr(c,4,-60,13,4,2,o.cap)}c.restore()}
+function wheel(c,x,y,r,a){ci(c,x,y,r,'#2b1730');ci(c,x,y,r*.68,'#c9d2d8');c.save();c.translate(x,y);c.rotate(a);for(let k=0;k<3;k++){c.rotate(1.047);ln(c,'#7b8790',1.5,-r*.6,0,r*.6,0)}c.restore()}
+function sack(c,x,y,s,col){ci(c,x,y-9*s,12*s,col||'#d3a466',11*s);po(c,'#a97c43',x-4*s,y-18*s,x+4*s,y-18*s,x+7*s,y-24*s,x-7*s,y-24*s);ci(c,x-4*s,y-11*s,3*s,'#eccb98',5*s)}
+function auto(c,l){c.save();c.translate(l.x,l.y);c.scale(l.v>0?1:-1,1);ci(c,4,2,42,'#2b173038',8);rr(c,-36,-34,66,28,6,l.c);po(c,'#2b1730',-34,-34,-30,-56,14,-56,28,-34);po(c,'#c9eef2',2,-36,2,-51,12,-51,22,-36);po(c,'#c9eef2',-26,-36,-24,-51,-4,-51,-4,-36);rr(c,-36,-20,66,5,0,'#0002');wheel(c,-22,-5,9,T*9);wheel(c,20,-5,9,T*9);ci(c,30,-20,3,'#fff6c0');c.restore()}
+function cow(c,l){c.save();c.translate(l.x,l.y);c.scale(l.v>0?1:-1,1);ci(c,0,1,30,'#2b173038',6);const a=Math.sin(T*3)*3;for(const k of[-18,-11,12,19])ln(c,'#dcd3cb',5,k,-14,k+(k%2?a:-a),-1);ci(c,0,-24,27,'#f8f3ee',13);ci(c,-8,-27,9,'#8a5a3c',7);ci(c,12,-32,8,'#f8f3ee',8);ci(c,31,-34,10,'#f8f3ee',7.5);ci(c,39,-32,4,'#e8a9a0',4);ln(c,'#74452b',3,27,-40,24,-48);ln(c,'#74452b',3,31,-41,33,-49);ci(c,33,-36,1.6,'#2b1730');ln(c,'#dcd3cb',2.5,-26,-28,-32,-14+a);c.restore()}
+function hero(c,x,y,d,mv,tier,f){const ph=mv?T*13:0,o={c:'#d81e5b',pant:'#22408f',cap:'#ffcf33'},a=mv?T*9:0;
+ if(tier===0){person(c,x,y,d,ph,{...o,arm:[-7,-42]});sack(c,x-13*d,y-22,.7+f*.5)}
+ else{c.save();c.translate(x,y);c.scale(d,1);
+ if(tier===1){ci(c,2,2,36,'#2b173038',6);for(let k=0;k<Math.ceil(f*3);k++)sack(c,-30+k*7,-22-k%2*8,.75);wheel(c,-22,-11,12,a);wheel(c,22,-11,12,a);ln(c,'#0b5d63',4,-22,-11,-6,-28,14,-28,2,-11,-22,-11);ln(c,'#0b5d63',4,2,-11,-6,-28);ln(c,'#0b5d63',4,22,-11,14,-34,20,-38);rr(c,-14,-33,14,4,2,'#2b1730');rr(c,-36,-26,22,4,1,'#5f6c78')}
+ if(tier===2){ci(c,34,2,48,'#2b173038',7);for(let k=0;k<Math.ceil(f*7);k++)sack(c,14+(k%4)*15+(k>3?7:0),-27-(k>3?15:0),.85,k%3?'#d3a466':'#7fd4ee');rr(c,2,-30,70,8,2,'#2f7fd6');rr(c,2,-24,70,3,0,'#ffcf33');ln(c,'#74452b',4,2,-28,-8,-34);wheel(c,18,-10,12,a);wheel(c,56,-10,12,a)}
+ if(tier===3){ci(c,4,2,60,'#2b173038',9);for(let k=0;k<Math.ceil(f*8);k++)sack(c,-44+(k%4)*16+(k>3?7:0),-34-(k>3?15:0),.95,k%3?'#d3a466':'#c98f52');rr(c,-54,-38,68,26,3,'#ffcf33');rr(c,-54,-27,68,4,0,'#d81e5b');rr(c,14,-58,36,46,8,'#0b8a7f');po(c,'#c9eef2',24,-52,40,-52,47,-34,24,-34);ci(c,33,-41,6,'#b9794a');rr(c,27,-50,12,5,2,'#ffcf33');rr(c,-54,-14,104,5,2,'#2b1730');wheel(c,-34,-8,11,a);wheel(c,34,-8,11,a);ci(c,50,-22,3.5,'#fff6c0')}
+ if(tier===4){ci(c,0,2,86,'#2b173038',11);for(let k=0;k<Math.ceil(f*12);k++)sack(c,-72+(k%6)*17+(k>5?8:0),-52-(k>5?16:0),1.05,k%3?'#d3a466':'#c98f52');rr(c,-84,-58,112,44,3,'#e8502f');for(let k=0;k<5;k++){po(c,'#ffcf33',-80+k*22,-36,-71+k*22,-50,-62+k*22,-36,-71+k*22,-22)}rr(c,-84,-60,112,5,1,'#0b8a7f');rr(c,-84,-18,112,5,1,'#0b8a7f');rr(c,30,-82,46,68,7,'#2f4bb0');rr(c,28,-90,50,12,4,'#ffcf33');po(c,'#c9eef2',42,-73,64,-73,72,-48,42,-48);ci(c,54,-56,7,'#b9794a');rr(c,47,-66,14,5,2,'#d81e5b');rr(c,30,-40,46,5,0,'#d81e5b');rr(c,-84,-15,160,6,2,'#2b1730');wheel(c,-62,-9,13,a);wheel(c,-32,-9,13,a);wheel(c,54,-9,13,a);ci(c,76,-26,4,'#fff6c0')}
+ c.restore();if(tier===1)person(c,x-4*d,y-8,d,ph,{...o,sit:1,arm:[17,-31]});if(tier===2)person(c,x-14*d,y,d,ph,{...o,arm:[8,-33]})}}
+const shade=(h,f)=>{const n=parseInt(h.slice(1),16),g=k=>Math.round(clamp((n>>k&255)*f,0,255));return`rgb(${g(16)},${g(8)},${g(0)})`};
+function sign(c,t,x,y,w,h,col){rr(c,x+3,y+4,w,h,5,'#2b173055');rr(c,x,y,w,h,5,col);c.strokeStyle='#ffffffb0';c.lineWidth=2;c.beginPath();c.roundRect(x+4,y+4,w-8,h-8,3);c.stroke();F(c,'#fff');c.textAlign='center';c.textBaseline='middle';let s=SZ.get(t+w);if(!s){s=28;do c.font=`800 ${--s}px ${FF}`;while(s>13&&c.measureText(t).width>w-20);SZ.set(t+w,s)}c.font=`800 ${s}px ${FF}`;c.fillText(t,x+w/2,y+h/2+2,w-16)}
+function building(c,b){const{x,y,w,h}=b,op=isOpen(b),fac=b.k==='fact'||b.k==='own',lit=dark>.25;
+ if((b.k==='own'&&!S.own)||(b.k==='godown'&&!S.god)){ // empty plot
+  po(c,'#b98a5c',x,y+70,x+w,y+70,x+w,y+h,x,y+h);for(let k=0;k<=9;k++)rr(c,x+k*29,y+h-46,6,46,2,'#74452b');rr(c,x,y+h-38,w,5,2,'#8f5a38');rr(c,x,y+h-20,w,5,2,'#8f5a38');rr(c,x+58,y+90,8,100,0,'#74452b');rr(c,x+w-66,y+90,8,100,0,'#74452b');sign(c,b.n,x+22,y+64,w-44,46,b.sign);
+  F(c,'#2b1730');c.font='700 20px '+FF;c.fillText(L.plot,x+w/2,y+132,130);return}
+ po(c,'#2b173030',x+w,y+30,x+w+26,y+56,x+w+26,y+h+8,x+20,y+h+8,x,y+h,x+w,y+h);
+ if(fac){const g=shade(b.wall,.72);for(let k=0;k<3;k++)po(c,k%2?g:shade(b.wall,.8),x+k*90,y+34,x+k*90,y-4,x+k*90+90,y+34);rr(c,x+w-52,y-70,24,106,2,'#a34a3c');rr(c,x+w-52,y-56,24,8,0,'#f4f0e6');rr(c,x+w-52,y-34,24,8,0,'#f4f0e6');rr(c,x+w-34,y-70,6,106,0,'#0002');
+  if(op)for(let k=0;k<4;k++){const p=(T*.25+k/4)%1;c.globalAlpha=(1-p)*.5;ci(c,x+w-40+p*36,y-76-p*70,8+p*20,'#fff');c.globalAlpha=1}}
+ rr(c,x,y+20,w,h-20,3,b.wall);rr(c,x+w-26,y+20,26,h-20,3,'#0000001c');rr(c,x-5,y+14,w+10,14,3,shade(b.wall,.75));rr(c,x-5,y+14,w+10,4,2,'#ffffff60');rr(c,x,y+h-16,w,16,0,shade(b.wall,.62));
+ if(!fac&&b.k!=='home'){rr(c,x+24,y-8,40,24,3,'#2b1730');rr(c,x+27,y-14,34,8,3,'#4a3a52')}
+ sign(c,b.n,x+12,y+34,w-24,44,op?b.sign:'#7a7280');
+ const dw=fac||b.k==='godown'||b.k==='gaadi'?120:92,dx=x+w/2-dw/2,dy=y+98,dh=h-98;
+ if(op){rr(c,dx,dy,dw,dh,3,lit?'#ffdf85':'#3b2742');if(lit)rr(c,dx+8,dy+8,dw-16,dh-8,0,'#ffefb8');for(let k=0;k<3;k++)rr(c,dx+6,dy+28+k*24,dw-12,3,0,lit?'#c98f52':'#74566f');
+  const it=Object.keys(b.it||b.buy||{});if(it.length)for(let k=0;k<6;k++)item(c,it[k%it.length],dx+dw*(.2+.3*(k%3)),dy+18+(k/3|0)*26,20);
+  if(b.k==='gaadi'){wheel(c,dx+30,y+h-20,15,0);wheel(c,dx+88,y+h-20,15,0);ln(c,'#d81e5b',4,dx+30,y+h-20,dx+50,y+h-44,dx+78,y+h-44,dx+88,y+h-20)}
+  if(b.k==='home'){rr(c,dx+18,dy+6,dw-36,dh-6,2,'#8f3b1c');ci(c,dx+dw-26,dy+56,3,'#ffcf33')}
+  if(!fac&&b.k!=='home'){const n=8,s=(dw+44)/n;for(let k=0;k<n;k++){const u=dx-22+k*s;po(c,k%2?'#fff':b.sign,u+3,dy-10,u+s+3*(k<n-1),dy-10,u+s,dy+14,u,dy+14);ci(c,u+s/2,dy+14,s/2,k%2?'#fff':b.sign,5)}}
+ }else{rr(c,dx,dy,dw,dh,3,'#9aa4ad');for(let k=0;k<9;k++)rr(c,dx,dy+6+k*11,dw,3,0,'#76828c');rr(c,dx+dw/2-13,dy+50,26,22,4,'#ffcf33');c.strokeStyle='#5b4560';c.lineWidth=5;c.beginPath();c.arc(dx+dw/2,dy+50,9,Math.PI,0);c.stroke()}
+ for(const wx of[x+16,x+w-60]){if(dw>100&&fac){rr(c,wx-2,dy+6,46,34,2,shade(b.wall,.6));rr(c,wx+2,dy+10,38,26,1,lit?'#ffe28a':'#bfe6ea')}else{rr(c,wx,dy+16,42,42,3,shade(b.wall,.6));rr(c,wx+4,dy+20,34,34,1,lit?'#ffe28a':'#bfe6ea');rr(c,wx+19,dy+20,4,34,0,shade(b.wall,.6))}}
+ const it=Object.keys(b.it||b.buy||{});if(op&&it.length)for(let k=0;k<5;k++)item(c,it[k%it.length],x+22+k*13+(k>2?150:0),y+h-6-(k%2)*8,30);
+ if(!op){c.font='800 19px '+FF;rr(c,x+w/2-72,y+h-36,144,30,6,'#ffcf33');F(c,'#2b1730');c.textAlign='center';c.fillText(tr('dealTag',rs(b.fee)),x+w/2,y+h-20,134)}}
+function render(){
+ const dpr=Math.min(2,window.devicePixelRatio||1),vw=innerWidth,vh=innerHeight;if(cv.width!==Math.round(vw*dpr)||cv.height!==Math.round(vh*dpr)){cv.width=Math.round(vw*dpr);cv.height=Math.round(vh*dpr)}
+ const c=cx,z=cam.z=clamp(Math.min(vw/900,vh/720),.6,1.4),W2=vw/z,H2=vh/z,ti=!$('title').hidden;
+ const tx=S.x-W2/2,ty=S.y-H2*(ti?.34:.56);cam.x=W2>W?(W-W2)/2:clamp(tx,0,W-W2);cam.y=H2>H+120?(H-H2)/2:clamp(ty,-130,H-H2);
+ c.setTransform(dpr*z,0,0,dpr*z,-cam.x*dpr*z,-cam.y*dpr*z);
+ const vis=(x,y,w,h)=>x+w>cam.x&&x<cam.x+W2&&y+h>cam.y&&y<cam.y+H2;
+ rr(c,cam.x-5,cam.y-5,W2+10,H2+10,0,'#dcb083');
+ for(const y of[-140,528,1028,1528])rr(c,-900,y,W+1800,y<0?230:104,0,'#8fc07a');
+ for(let k=0;k<70;k++){const x=seed(k+7)*W,y=[60,560,1060,1560][k%4]+seed(k+300)*40;ln(c,'#5f9f58',2.5,x-5,y,x-2,y-8);ln(c,'#5f9f58',2.5,x+1,y,x+4,y-9)}
+ for(const y of[420,920,1420]){rr(c,-900,y-12,W+1800,124,0,'#c9c0c4');rr(c,-900,y,W+1800,100,0,'#6b6378')}
+ for(const x of[60,1120,2180]){rr(c,x-10,408,120,1124,0,'#c9c0c4');rr(c,x,420,100,1100,0,'#6b6378');}
+ for(const y of[420,920,1420])for(let x=-880;x<W+900;x+=70)if(!(x>30&&x<170)&&!(x>1080&&x<1230)&&!(x>2140&&x<2290))rr(c,x,y+48,36,4,1,'#f0dfa0');
+ for(const x of[60,1120,2180])for(const y of[545,680,1045,1180])for(let k=0;k<4;k++)rr(c,x+48,y+k*32,4,18,1,'#f0dfa0');
+ for(const x of[1120])for(const y of[420,920,1420])for(let k=0;k<6;k++)rr(c,x-34,y+6+k*16,24,9,1,'#efe9ee');
+ for(const h of HOUSES)if(vis(h.x-10,h.y-h.h-30,h.w+30,h.h+40)&&!(h.x+h.w>1105&&h.x<1235)){po(c,'#2b173026',h.x+h.w,h.y-h.h+10,h.x+h.w+14,h.y-h.h+24,h.x+h.w+14,h.y+4,h.x+8,h.y+4,h.x,h.y);rr(c,h.x,h.y-h.h,h.w,h.h,2,h.c);rr(c,h.x-3,h.y-h.h-5,h.w+6,8,2,shade2(h.c));for(let k=0;k<3;k++)rr(c,h.x+12+k*(h.w-34)/2,h.y-h.h+16,12,16,1,dark>.25?'#ffe28a':'#ffffff90')}
+ for(const p of S.pick){if(!vis(p.x-20,p.y-20,40,40))continue;ci(c,p.x+3,p.y+13,14,'#2b173040',4);item(c,p.i,p.x,p.y+Math.sin(T*3+p.x)*2-2,30)}
+ const L=[];for(const b of P)if(vis(b.x-10,b.y-160,b.w+50,b.h+180))L.push([b.y+b.h-1,()=>building(c,b)]);
+ for(const t of TREES)if(vis(t.x-50,t.y-110,100,120)&&!(t.x>1080&&t.x<1260)&&!(t.x>40&&t.x<180)&&!(t.x>2160&&t.x<2300))L.push([t.y,()=>tree(c,t)]);
+ for(const l of LIFE)if(vis(l.x-60,l.y-70,120,80))L.push([l.y,()=>l.k==='auto'?auto(c,l):l.k==='cow'?cow(c,l):person(c,l.x,l.y,l.v>0?1:-1,T*7+l.y,{c:l.c,pant:'#4a3a52'})]);
+ L.push([S.y,()=>hero(c,S.x,S.y,dir,moving,S.tier,Math.min(1,load()/V().cap))]);
+ L.sort((a,b)=>a[0]-b[0]);for(const l of L)l[1]();
+ if(path&&path.length){const p=path[path.length-1];c.lineWidth=4;c.strokeStyle='#ffcf33';c.beginPath();c.ellipse(p.x,p.y,18+Math.sin(T*6)*3,9,0,0,7);c.stroke()}
+ const g=GOALS[S.goal],gt=g&&g.to&&!ti&&(g.p()>=.99||S.goal<2)?B[g.to]:null;
+ const near=nearest();if(near&&!ti)mark(c,near.dx,near.y-14,'#ffcf33');if(gt&&gt!==near)mark(c,gt.dx,gt.y-24,'#d81e5b');
+ // evening tint and rain in screen space
+ c.setTransform(dpr,0,0,dpr,0,0);if(dark>0){c.fillStyle=`rgba(40,16,80,${dark*.5})`;c.fillRect(0,0,vw,vh)}
+ if(EV[S.ev].rain){c.fillStyle='#23406030';c.fillRect(0,0,vw,vh);c.strokeStyle='#d5ecff90';c.lineWidth=1.5;c.beginPath();for(let k=0;k<90;k++){const x=(seed(k)*vw*1.2+T*-90)%vw,y=(seed(k+400)*vh+T*700)%vh;const q=(x+vw)%vw;c.moveTo(q,y);c.lineTo(q-3,y+16)}c.stroke()}
+ if(gt){const X0=(gt.dx-cam.x)*z,Y0=(gt.y+100-cam.y)*z;if(X0<0||X0>vw||Y0<60||Y0>vh){const a=Math.atan2(Y0-vh/2,X0-vw/2),px=clamp(vw/2+Math.cos(a)*vw,34,vw-34),py=clamp(vh/2+Math.sin(a)*vh,190,vh-100);c.save();c.translate(px,py);c.rotate(a);ci(c,0,0,22,'#d81e5b');po(c,'#fff',13,0,-7,-10,-7,10);c.restore()}}
+ if(joy){ci(c,joy.x,joy.y,52,'#ffffff50');ci(c,joy.x+joy.dx*36,joy.y+joy.dy*36,24,'#ffffffc0')}
+}
+const shade2=h=>shade(h,.8);
+function mark(c,x,y,col){const o=Math.sin(T*5)*5;po(c,'#2b1730',x-17,y-33+o,x+17,y-33+o,x,y-3+o);po(c,col,x-12,y-30+o,x+12,y-30+o,x,y-9+o)}
+
+/* ---------- movement ---------- */
+let path=null,want=null,joy=null,dir=1,moving=false,keys={},playing=false,open=null;
+const hit=(x,y)=>x<16||y<30||x>W-16||y>H-12||P.some(b=>x>b.x-14&&x<b.x+b.w+14&&y>b.y-8&&y<b.y+b.h+12);
+const nearest=()=>{let m=null,d=82;for(const b of P){const q=Math.hypot(S.x-b.dx,(S.y-b.dy)*.9);if(q<d){d=q;m=b}}return m};
+function route(tx,ty){const G=40,cw=W/G|0,ch=H/G|0,id=(a,b)=>b*cw+a,at=n=>({x:(n%cw)*G+20,y:(n/cw|0)*G+20});
+ const free=n=>{const p=at(n);return!hit(p.x,p.y)},snap=(x,y)=>{let m=-1,d=1e9;for(let n=0;n<cw*ch;n++){const p=at(n),q=Math.hypot(p.x-x,p.y-y);if(q<d&&free(n)){d=q;m=n}}return m};
+ const s=snap(S.x,S.y),e=snap(tx,ty),D=new Map([[s,0]]),from=new Map(),Q=new Set([s]),E=at(e);
+ while(Q.size){let u=-1,bf=1e9;for(const n of Q){const p=at(n),f=D.get(n)+Math.hypot(p.x-E.x,p.y-E.y);if(f<bf){bf=f;u=n}}
+  if(u===e)break;Q.delete(u);const ux=u%cw,uy=u/cw|0;
+  for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){if(!i&&!j)continue;const a=ux+i,b=uy+j;if(a<0||b<0||a>=cw||b>=ch)continue;const n=id(a,b);if(!free(n)||(i&&j&&(!free(id(ux,b))||!free(id(a,uy)))))continue;const g=D.get(u)+Math.hypot(i,j)*G;if(g<(D.has(n)?D.get(n):1e9)){D.set(n,g);from.set(n,u);Q.add(n)}}}
+ const r=[];for(let n=e;n!==undefined&&n!==s;n=from.get(n))r.unshift(at(n));if(!hit(tx,ty))r.push({x:tx,y:ty});return r}
+function goTo(b){want=b;path=route(b.dx,b.dy)}
+function step(dt){T+=dt;
+ for(const l of LIFE){l.x+=l.v*dt;if(l.k==='auto'){if(l.x>W+300)l.x=-300;if(l.x<-300)l.x=W+300}else if(l.x<120||l.x>W-120)l.v*=-1;}
+ if(!playing||open){moving=false;return}
+ S.t+=dt;dark=clamp((S.t/DAY-.72)/.28,0,1);
+ let vx=(keys.r?1:0)-(keys.l?1:0),vy=(keys.d?1:0)-(keys.u?1:0);if(joy&&joy.on){vx=joy.dx;vy=joy.dy}
+ const sp=215*V().sp*(EV[S.ev].rain?.85:1);let mx=0,my=0;
+ if(vx||vy){path=want=null;const m=Math.max(1,Math.hypot(vx,vy));mx=vx/m*sp*dt;my=vy/m*sp*dt}
+ else if(path){let l=sp*dt;let x=S.x,y=S.y;while(l>0&&path.length){const p=path[0],d=Math.hypot(p.x-x,p.y-y);if(d<=l){x=p.x;y=p.y;l-=d;path.shift()}else{x+=(p.x-x)/d*l;y+=(p.y-y)/d*l;l=0}}mx=x-S.x;my=y-S.y;S.x=x;S.y=y;if(!path.length){path=null;if(want){const b=want;want=null;moving=false;show(b);return}}}
+ moving=!!(mx||my);if(Math.abs(mx)>.2)dir=mx>0?1:-1;
+ if(vx||vy){const n=Math.ceil(Math.hypot(mx,my)/10);for(let k=0;k<n;k++){if(!hit(S.x+mx/n,S.y))S.x+=mx/n;if(!hit(S.x,S.y+my/n))S.y+=my/n}}
+ for(let k=S.pick.length;k--;){const p=S.pick[k];if(Math.hypot(p.x-S.x,p.y-S.y)<34){const q=Math.min(room(),Math.max(1,Math.round(V().sup/2)));if(q>0){put(S.cargo,p.i,q);own(p.i,q,0);S.pick.splice(k,1);toast(tr('found',ITEMS[p.i].n+' '+kg(q)));snd('pick')}}}
+ if(S.t>=DAY)sleep();
+}
+function sleep(){const r=night();goalsCheck();dark=0;path=want=joy=null;keys={};snd('night');save();show({...B.home,k:'morning',res:r})}
+
+/* ---------- interface ---------- */
+let tt;function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1700)}
+const txt=(i,v)=>{const e=$(i);if(e.textContent!==v)e.textContent=v};
+function hud(){const m=8*60+Math.min(1,S.t/DAY)*720,h=m/60|0,mm=String((m%60)/10|0)+'0';
+ txt('money',rs(S.money));txt('day',tr('day',S.day));txt('clock',lang==='hinglish'||lang==='en'?((h+11)%12+1)+':'+mm+' '+(h<12?'am':'pm'):h+':'+mm);$('dayb').style.width=S.t/DAY*100+'%';
+ txt('veh',V().n);txt('load',tr('kg',load().toLocaleString('en-IN')+'/'+V().cap.toLocaleString('en-IN')));$('loadb').style.width=load()/V().cap*100+'%';txt('bSnd',S.mute?L.sndoff:L.sndon);
+ const g=GOALS[S.goal];$('goal').hidden=!playing||!g;if(g){txt('gt',g.t());$('gb').style.width=clamp(g.p(),0,1)*100+'%'}
+ const n=playing&&!open&&nearest();$('act').hidden=!n;if(n)txt('act',tr(n.k==='fact'||(n.k==='own'&&S.own)?'sellAt':n.k==='shop'?'buyAt':'openAt',n.n))}
+const STEP=[[1,5],[1,5],[5,25],[25,100],[100,500]];
+const row=(i,l,s,b)=>`<div class="r t"><img src="${ICON[i]}" alt=""><div><b>${l}</b><small>${s}</small></div><div class="q">${b}</div></div>`;
+const btn=(a,l,off,c)=>`<button data-a="${a}" class="${c||''}" ${off?'disabled':''}>${l}</button>`;
+const qty=(a,mx,l)=>STEP[S.tier].map(n=>btn(`${a} ${n}`,n,mx<n)).join('')+btn(`${a} ${mx}`,tr(l,mx.toLocaleString('en-IN')),mx<1,'go');
+let hg=null,ask=false;
+function show(b){open=b;hg=null;ask=false;path=want=null;keys={};joy=null;$('veil').hidden=false;snd('open');draw();$('in').scrollTop=0;($('in').querySelector('button:not(:disabled)')||$('x')).focus({preventScroll:true})}
+function close(){open=null;hg=null;$('veil').hidden=true;if(playing)save();cv.focus&&document.activeElement.blur()}
+function draw(){const b=open;if(!b)return;const f=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.a:null;
+ let h='',t=b.n,p=b.say||'';const N=i=>ITEMS[i].n,bar=`<div class="sum"><span>${L.money}: ${rs(S.money)}</span><span>${V().n}. ${tr('space',kg(room()))}</span></div>`,rum=`<p class="note">${evT(S.nx,1)}</p>`,
+  gain=d=>`<span class="${d>=0?'up':'dn'}">(${tr(d>=0?'profit':'loss',rs(Math.abs(d)))})</span>`,need=c=>S.money<c?`<p>${tr('need',rs(c-S.money))}</p>`:'';
+ $('dhead').style.background=b.sign||'#0b5d63';$('face').hidden=['bhaav','menu','win','lang'].includes(b.k);if(!$('face').hidden)face(B[b.id]);
+ if(b.fee&&!isOpen(b)){p=L.dealP;h=bar+`<p>${tr(b.it?'dealB':'dealS','<b>'+Object.keys(b.it||b.buy).map(N).join(', ')+'</b>')}</p><p>${L.once}</p><div class="foot">${btn('fee',tr('deal',rs(b.fee)),S.money<b.fee,'go')}</div>${need(b.fee)}`}
+ else if(b.k==='shop'){
+  h=bar+Object.keys(b.it).map(i=>{const c=cost(b,i),m=best(i),d=m.v-c;return row(i,`${N(i)}, ${perKg(c)}`,`${tr('stock',kg(S.stock[b.id][i]))}. ${m.b.n}: ${rate1(m.v)} <span class="${d>0?'up':'dn'}">(${rate1(Math.abs(d),d>0?'+':'−')})</span>`,qty('buy '+i,maxBuy(b,i),'max'))}).join('');
+  if(hg)h+=`<h3>${L.hagT}</h3><div id="hg"><i id="nd"></i></div><div class="foot">${btn('hit',L.hagB,0,'hot')}</div>`;
+  else{const m=S.hag[b.id];h+=m?`<p class="note">${m<.9?L.hag1:m<1?L.hag2:L.hag3}</p>`:`<div class="foot">${btn('hag',L.hagGo,0,'hot')}</div>`}}
+ else if(b.k==='fact'||(b.k==='own'&&S.own)){const mine=Object.keys(S.cargo).filter(i=>b.buy[i]),no=Object.keys(S.cargo).filter(i=>!b.buy[i]),tot=mine.reduce((a,i)=>a+quote(b,i,S.cargo[i]),0);
+  h=bar;if(!mine.length)h+=`<p class="note">${no.length?tr('notHere',B.gen.n):L.empty}</p>`;
+  else{h+=mine.map(i=>{const q=S.cargo[i],g=quote(b,i,q);return row(i,`${N(i)}, ${perKg(now(b,i))}`,`${kg(q)} = ${rs(g)} ${gain(g-avg(i)*q)}`,qty('sell '+i,q,'all'))}).join('');
+   h+=`<div class="foot">${btn('all',tr('sellAll',rs(tot)),0,'go')}</div>`;if(no.length)h+=`<p>${tr('wont',no.map(N).join(', '))}</p>`}
+  h+=`<h3>${L.today}</h3><p>${Object.keys(b.buy).map(i=>`${N(i)} ${rate1(now(b,i))}`).join(' · ')}</p><p>${L.fall}</p>`}
+ else if(b.k==='gaadi')h=bar+VEH.map((v,n)=>n?`<div class="pl"><div><b>${v.n}, ${rs(v.cost)}</b><br><small>${tr('vehI',kg(v.cap),v.sp,v.sup)}</small></div>${S.tier>=n?`<span class="up">${L.owned}</span>`:n===S.tier+1?btn('veh '+n,L.buy,S.money<v.cost,'go'):`<small>${tr('first',VEH[n-1].n)}</small>`}</div>`:'').join('');
+ else if(b.k==='godown'){const n=GOD[S.god+1],s5=STEP[S.tier][1];h=bar;
+  if(S.god){h+=`<p><b>${b.n}: ${tr('kg',sum(S.gi).toLocaleString('en-IN')+'/'+GOD[S.god].cap.toLocaleString('en-IN'))}</b></p>`;const l=IDS.filter(i=>S.cargo[i]||S.gi[i]);
+   h+=l.map(i=>row(i,N(i),tr('gI',kg(S.cargo[i]||0),kg(S.gi[i]||0),rate1(best(i).v)),btn(`in ${i}`,L.put,!S.cargo[i]||groom()<1)+btn(`out ${i} ${s5}`,tr('take',s5),(S.gi[i]||0)<s5||room()<s5)+btn(`out ${i} 99999`,L.takeall,!S.gi[i]||room()<1,'go'))).join('')||`<p>${L.gempty}</p>`}
+  if(n)h+=`<div class="foot">${btn('god',tr(S.god?'grow':'build',kg(n.cap)+', '+rs(n.cost)),S.money<n.cost,'go')}</div>`;
+  h+=`<h3>${L.helper}</h3><p>${S.god?L.hInfo:L.hNo}</p>`;
+  if(S.god)h+=HELP.map((e,k)=>`<div class="pl"><div><b>${e.n}, ${tr('perday',rs(wage(k)))}</b><br><small>${tr('hI',Object.keys(e.b).map(i=>N(i)+' '+kg(e.b[i]*V().sup)).join(', '))}</small></div>${btn('help '+k,S.help.includes(k)?L.fire:L.hire,0,S.help.includes(k)?'':'go')}</div>`).join('')}
+ else if(b.k==='home')h=bar+`<p>${L.homeP}</p>${rum}<div class="foot">${btn('sleep',L.sleep,0,'go')}</div>`;
+ else if(b.k==='own')h=bar+`<p>${L.ownP}</p><div class="foot">${btn('own',tr('gOwn',rs(b.cost)),S.money<b.cost,'go')}</div>${need(b.cost)}`;
+ else if(b.k==='morning'){const r=b.res;t=tr('day',S.day);p=evT(S.ev);h=`<h3>${tr('acct',r.day)}</h3><p>${tr('sold',rs(r.inn))}, ${tr('bought',rs(r.out))}. ${gain(r.profit)}</p>${r.log.map(l=>`<p>${l}</p>`).join('')}${rum}<div class="foot">${btn('x',L.work,0,'go')}${btn('bhaav',L.seeR)}</div>`}
+ else if(b.k==='bhaav'){t=L.rt;p=evT(S.ev);const Q=(q,f)=>P.filter(b=>q(b)).map(b=>`<div class="pl"><div><b>${b.n}</b><br><small>${f(b)}</small></div>${btn('go '+b.id,L.go)}</div>`).join('');
+  h=`${rum}<h3>${L.bHere}</h3>`+Q(b=>b.it&&isOpen(b),b=>Object.keys(b.it).map(i=>`${N(i)} ${rate1(cost(b,i))} (${kg(S.stock[b.id][i])})`).join(' · '))+`<h3>${L.sHere}</h3>`+Q(b=>b.buy&&isOpen(b),b=>Object.keys(b.buy).map(i=>`${N(i)} ${rate1(now(b,i))}`).join(' · '))+`<h3>${L.other}</h3>`+Q(b=>!(b.it||b.buy)||!isOpen(b),b=>b.fee?tr('dealTag',rs(b.fee))+': '+Object.keys(b.it||b.buy).map(N).join(', '):b.k==='own'?tr('gOwn',rs(b.cost)):{home:L.sleep,godown:L.put+', '+L.helper,gaadi:VEH.slice(1).map(v=>v.n).join(', ')}[b.k])}
+ else if(b.k==='lang'){t='Language';p='';h='<div class="lg">'+Object.keys(LNAME).map(c=>btn('lang '+c,`<span lang="${c==='hinglish'?'hi-Latn':c}" dir="auto">${LANGS[c].n}</span><small>${LNAME[c]}${LANGS[c].beta?', beta':''}</small>`,0,c===lang?'go':'')).join('')+'</div>'}
+ else if(b.k==='menu'){t=L.menu;p=L.auto;h=`<p>${tr('day',S.day)}. ${tr('stat',rs(S.st.profit),kg(S.st.kg))}</p><h3>${L.how}</h3><p>${L.h1}</p><p>${L.h2}</p><div class="foot">${btn('x',L.keep,0,'go')}${btn('langs','Language: '+LANGS[lang].n)}${ask?btn('wipe',L.yes,0,'hot'):btn('ask',L.newg)}</div>${ask?`<p class="dn">${L.sure}</p>`:''}`}
+ else if(b.k==='win'){t=L.win;p=L.winP;h=`<p>${tr('winI',S.day,kg(S.st.kg))} ${tr('profit',rs(S.st.profit))}.</p><div class="foot">${btn('x',L.keep,0,'go')}</div>`}
+ txt('dh',t);txt('dp',p);$('in').innerHTML=h;
+ if(f){const k=f.split(' ').slice(0,2).join(' '),l=[...$('in').querySelectorAll('button:not(:disabled)')];const e=l.find(e=>e.dataset.a===f)||l.find(e=>e.dataset.a.startsWith(k))||l[0]||$('x');e.focus({preventScroll:true})}}
+const needle=()=>{const p=(performance.now()-hg)/1100%2;return(p>1?2-p:p)*100};
+function act(a){const[k,i,n]=a.split(' '),b=open;let s='open';
+ if(k==='buy'){if(buy(b,i,+n))s='buy'}
+ else if(k==='sell'){const g=sell(b,i,+n);if(g){s='sell';toast('+'+rs(g))}}
+ else if(k==='all'){let g=0;for(const i of Object.keys(S.cargo))if(b.buy[i])g+=sell(b,i,S.cargo[i]);s='sell';toast('+'+rs(g))}
+ else if(k==='fee'&&S.money>=b.fee&&!isOpen(b)){S.money-=b.fee;S.open.push(b.id);s='win';toast(tr('opened',b.n))}
+ else if(k==='veh'&&+i===S.tier+1&&S.money>=VEH[i].cost){S.money-=VEH[i].cost;S.tier=+i;restock();s='win';toast(tr('got',V().n))}
+ else if(k==='god'&&GOD[S.god+1]&&S.money>=GOD[S.god+1].cost){S.god++;S.money-=GOD[S.god].cost;s='win'}
+ else if(k==='in'){const q=Math.min(S.cargo[i]||0,groom());put(S.cargo,i,-q);put(S.gi,i,q);s='buy'}
+ else if(k==='out'){const q=Math.min(S.gi[i]||0,room(),+n);put(S.gi,i,-q);put(S.cargo,i,q);s='buy'}
+ else if(k==='help'){const x=S.help.indexOf(+i);x<0?S.help.push(+i):S.help.splice(x,1)}
+ else if(k==='own'&&!S.own&&S.money>=b.cost){S.money-=b.cost;S.own=true;goalsCheck();save();show({k:'win',sign:'#d81e5b'});return}
+ else if(k==='hag'){hg=performance.now()}
+ else if(k==='hit'&&hg){const d=Math.abs(needle()-50);S.hag[b.id]=d<7?.88:d<20?.95:1.05;s=d<20?'win':'bad';hg=null}
+ else if(k==='sleep'){sleep();return}
+ else if(k==='x'){close();return}
+ else if(k==='bhaav'){show({k:'bhaav'});return}
+ else if(k==='go'){close();goTo(B[i]);return}
+ else if(k==='ask')ask=true;
+ else if(k==='langs'){show({k:'lang'});return}
+ else if(k==='lang'){setLang(i);try{localStorage.setItem(LKEY,i)}catch(e){}hud();close();return}
+ else if(k==='wipe'){fresh();dark=0;close();toast(L.newdone);return}
+ snd(s);if(playing){goalsCheck();save()}draw();hud()}
+$('in').onclick=e=>{const t=e.target.closest('button');if(t&&!t.disabled)act(t.dataset.a)};
+$('x').onclick=close;$('veil').onclick=e=>{if(e.target===$('veil'))close()};
+$('bBhaav').onclick=()=>show({k:'bhaav'});$('bMenu').onclick=()=>show({k:'menu'});$('bLang').onclick=()=>show({k:'lang'});
+const mute=()=>{S.mute=!S.mute;save();hud();snd('open')};$('bSnd').onclick=e=>{mute();e.currentTarget.blur()};
+$('act').onclick=()=>{const n=nearest();if(n)show(n)};
+function begin(){$('title').hidden=true;$('hud').hidden=false;playing=true;dark=clamp((S.t/DAY-.72)/.28,0,1);snd('win');hud();document.activeElement.blur()}
+$('bPlay').onclick=begin;$('bNew').onclick=e=>{const t=e.currentTarget;if(!t.dataset.y){t.dataset.y=1;t.textContent=L.sure;return}fresh();save();begin()};
+const KM={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',KeyA:'l',KeyD:'r',KeyW:'u',KeyS:'d'};
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.code==='KeyM'&&!e.repeat&&playing)return mute();
+ if(e.key==='Tab'&&open){const l=[$('x'),...$('in').querySelectorAll('button:not(:disabled)')],i=l.indexOf(document.activeElement);e.preventDefault();l[(i+(e.shiftKey?-1:1)+l.length)%l.length].focus();return}
+ if(e.key==='Escape'&&open)return close();if(!playing||open)return;
+ if(KM[e.code]){keys[KM[e.code]]=1;e.preventDefault()}
+ else if(['KeyE','Enter','Space'].includes(e.code)&&!e.repeat&&!(document.activeElement&&document.activeElement.closest('button'))){const n=nearest();if(n){e.preventDefault();show(n)}}});
+addEventListener('keyup',e=>{if(KM[e.code])delete keys[KM[e.code]]});addEventListener('blur',()=>{keys={};joy=null});
+cv.onpointerdown=e=>{if(!playing||open)return;joy={x:e.clientX,y:e.clientY,dx:0,dy:0,on:false,id:e.pointerId};try{cv.setPointerCapture(e.pointerId)}catch(_){}};
+cv.onpointermove=e=>{if(!joy||joy.id!==e.pointerId)return;const x=e.clientX-joy.x,y=e.clientY-joy.y,d=Math.hypot(x,y);if(d>14)joy.on=true;if(joy.on){const m=Math.max(36,d);joy.dx=x/m;joy.dy=y/m}};
+cv.onpointerup=e=>{if(!joy||joy.id!==e.pointerId)return;const j=joy;joy=null;if(j.on)return;const x=j.x/cam.z+cam.x,y=j.y/cam.z+cam.y,b=P.find(b=>x>b.x&&x<b.x+b.w&&y>b.y-20&&y<b.y+b.h+14);if(b)goTo(b);else{want=null;path=route(clamp(x,20,W-20),clamp(y,40,H-20))}};
+cv.onpointercancel=()=>{joy=null};
+addEventListener('pagehide',()=>S&&playing&&save());document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)save()});
+const hudRO=new ResizeObserver(()=>document.body.style.setProperty('--hh',$('hud').offsetHeight+'px'));hudRO.observe($('hud'));
+let last=0,sv=0;
+function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;step(dt);if(hg&&$('nd'))$('nd').style.left=needle()+'%';render();hud();if(playing&&!open&&(sv+=dt)>4){sv=0;save()}requestAnimationFrame(loop)}
+const hot=window.claude&&window.claude.hot;
+function start(d){if(S)return;had=restore(d&&d.S);if(!had)fresh();$('bNew').hidden=!had;let l;try{l=localStorage.getItem(LKEY)}catch(e){}setLang(l);$('bPlay').focus({preventScroll:true});requestAnimationFrame(loop)}
+if(hot&&hot.snapshot)hot.snapshot(()=>({S}));
+if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
+window.KABADI={get S(){return S},LANGS,LNAME,KEYL,pack,setLang,P,B,ITEMS,VEH,GOD,HELP,GOALS,EV,step,render,hud,show,close,act,goTo,route,buy,sell,quote,cost,now,best,maxBuy,isOpen,load,room,night,goalsCheck,fresh,save,put,DAY,W,H,V,nearest,get open(){return open},toast};
+}
+</script>
+</body>
+</html>
