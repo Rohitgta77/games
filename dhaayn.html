@@ -93,11 +93,11 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem('dhaayn-'+k))??
 /* ---------- Levels and guns ---------- */
 // aim: seconds a goon aims before firing. at: goons on screen together. n: goons before the boss
 const LV=[
- {n:'Bazaar',say:'Sabzi mandi mein hungama',n1:20,at:2,aim:2.1,gap:.95,tough:0,run:.12,bomb:0,civ:.16,boss:'Mirchi Bhai',hp:14,sky:['#ff9e5e','#ffe0a3'],wall:['#e9a15b','#d78247','#c56b4b'],floor:'#c99a6b',look:'#d62839'},
- {n:'Railway yard',say:'Maal gaadi mein maal hai',n1:26,at:3,aim:1.9,gap:.85,tough:.12,run:.2,bomb:0,civ:.16,boss:'Tatkal Bhai',hp:26,sky:['#5f9fc4','#d5e6d4'],wall:['#a8433a','#8d352f','#5d6f86'],floor:'#8c8478',look:'#2a6f97'},
- {n:'Purani haveli',say:'Raat ko kaun aaya?',n1:38,at:4,aim:1.6,gap:.68,tough:.3,run:.15,bomb:.1,civ:.15,boss:'Moochh Bhai',hp:32,night:1,sky:['#1c1f4a','#6b4a86'],wall:['#8b6a8f','#755479','#5d4166'],floor:'#4e3f5c',look:'#7b2cbf'},
- {n:'Godown',say:'Boron ke peeche chhupe hain',n1:38,at:4,aim:1.5,gap:.66,tough:.25,run:.2,bomb:.16,civ:.14,boss:'Cargo Bhai',hp:48,sky:['#3d5a5b','#8fae97'],wall:['#5e7f7c','#4a6966','#3b5654'],floor:'#6d6a5c',look:'#e07a1f'},
- {n:'Bada Bhai ka adda',say:'Aakhri hisaab',n1:44,at:4,aim:1.4,gap:.6,tough:.3,run:.18,bomb:.2,civ:.12,boss:'Bada Bhai',hp:75,night:1,sky:['#2a0f2e','#a33a4c'],wall:['#7a2740','#611c35','#48142b'],floor:'#3c2233',look:'#111827'}
+ {n:'Bazaar',say:'Sabzi mandi mein hungama',n1:12,at:2,aim:2.9,gap:.9,tough:0,run:.12,bomb:0,civ:.12,boss:'Mirchi Bhai',hp:9,sky:['#ff9e5e','#ffe0a3'],wall:['#e9a15b','#d78247','#c56b4b'],floor:'#c99a6b',look:'#d62839'},
+ {n:'Railway yard',say:'Maal gaadi mein maal hai',n1:14,at:2,aim:3,gap:.9,tough:.05,run:.14,bomb:0,civ:.12,boss:'Tatkal Bhai',hp:14,sky:['#5f9fc4','#d5e6d4'],wall:['#a8433a','#8d352f','#5d6f86'],floor:'#8c8478',look:'#2a6f97'},
+ {n:'Purani haveli',say:'Raat ko kaun aaya?',n1:16,at:2,aim:3,gap:.85,tough:.08,run:.12,bomb:.05,civ:.12,boss:'Moochh Bhai',hp:15,night:1,sky:['#1c1f4a','#6b4a86'],wall:['#8b6a8f','#755479','#5d4166'],floor:'#4e3f5c',look:'#7b2cbf'},
+ {n:'Godown',say:'Boron ke peeche chhupe hain',n1:18,at:3,aim:3,gap:.9,tough:.12,run:.14,bomb:.08,civ:.11,boss:'Cargo Bhai',hp:24,sky:['#3d5a5b','#8fae97'],wall:['#5e7f7c','#4a6966','#3b5654'],floor:'#6d6a5c',look:'#e07a1f'},
+ {n:'Bada Bhai ka adda',say:'Aakhri hisaab',n1:20,at:3,aim:2.8,gap:.85,tough:.15,run:.14,bomb:.08,civ:.1,boss:'Bada Bhai',hp:32,night:1,sky:['#2a0f2e','#a33a4c'],wall:['#7a2740','#611c35','#48142b'],floor:'#3c2233',look:'#111827'}
 ];
 // mag rounds, r how wide a shot is, d damage, cd seconds between shots, auto keeps firing while held
 const GUN=[
@@ -131,9 +131,9 @@ function layout(){
 }
 
 /* ---------- State ---------- */
-let mode='menu',t=0,foes=[],bits=[],bombs=[],texts=[],holes=[],hearts,score,combo,maxCombo,shots,hits,ammo,left,next,cool,ducked=0,down=false,reload=0,hurt=0,shake=0,flash=0,bossUp,boss,pickT,msgT=0,intro=0,clock=0,held=null,innocent=0,endT=0;
+let mode='menu',t=0,foes=[],bits=[],bombs=[],texts=[],holes=[],hearts,score,combo,maxCombo,shots,hits,ammo,left,next,cool,ducked=0,down=false,reload=0,hurt=0,shake=0,flash=0,bossUp,boss,pickT,msgT=0,intro=0,clock=0,held=null,innocent=0,endT=0,safe=0,blood=[],gone=0;
 const say=(s,d=1)=>{$('msg').textContent=s;msgT=d};
-function reset(){foes=[];bits=[];bombs=[];texts=[];holes=[];hearts=HEARTS;score=combo=maxCombo=shots=hits=clock=innocent=0;ammo=GUN[gun].mag;left=LV[lv].n1;next=.4;cool=0;ducked=0;down=false;reload=0;hurt=shake=flash=0;bossUp=false;boss=null;pickT=rand(14,20);held=null;endT=0;layout()}
+function reset(){foes=[];bits=[];bombs=[];texts=[];holes=[];hearts=HEARTS;score=combo=maxCombo=shots=hits=clock=innocent=0;ammo=GUN[gun].mag;left=LV[lv].n1;next=.4;cool=0;ducked=0;down=false;reload=0;hurt=shake=flash=0;bossUp=false;boss=null;pickT=rand(8,12);safe=0;blood=[];gone=0;held=null;endT=0;layout()}
 
 /* ---------- Sound ---------- */
 let ac,nb,mute=store.get('mute',false);
@@ -163,7 +163,8 @@ function enemyFire(f){
   if(ducked>.6){S.ting();for(let i=0;i<6;i++)bit(VW/2+rand(-120,120),VH-150,'#ffe08a',3);pop('Bach gaye!',VW/2,VH-190,'#fff4dc');return}
   hit('Aah!');
 }
-function hit(s){if(endT)return;hearts--;combo=0;hurt=1;shake=calm?0:.35;S.ouch();say(s,.7);hearthud();if(hearts<=0)finish(false)}
+// After a hit there is a short safe moment, so two bullets together cost one heart
+function hit(s){if(endT||clock<safe)return;safe=clock+1;hearts--;combo=0;hurt=1;for(let i=0;i<5;i++)blood.push(splat(i));shake=calm?0:.35;S.ouch();say(s,.7);hearthud();if(hearts<=0)finish(false)}
 function pop(s,x,y,c='#ffc53a',z=22){const m=Math.min(VW/2,s.length*z*.29+10);texts.push({s,x:clamp(x,m,VW-m),y:Math.max(y,130),c,z,t:1})}
 function bit(x,y,c,r=4,v=160){if(bits.length<140)bits.push({x,y,vx:rand(-v,v),vy:rand(-v*1.3,-v*.1),c,r:r*rand(.6,1.3),t:.7})}
 function kill(f,head){
@@ -205,7 +206,7 @@ function step(dt){
   t+=dt;if(msgT>0&&(msgT-=dt)<=0)$('msg').textContent='';
   for(const b of bits){b.t-=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=520*dt}bits=bits.filter(b=>b.t>0);
   for(const b of texts){b.t-=dt*.9;b.y-=34*dt}texts=texts.filter(b=>b.t>0);for(const h of holes)h.t-=dt;holes=holes.filter(h=>h.t>0);
-  hurt=Math.max(0,hurt-dt*2.2);shake=Math.max(0,shake-dt);flash=Math.max(0,flash-dt*9);cool=Math.max(0,cool-dt);
+  hurt=Math.max(0,hurt-dt*.9);if(mode=='over'||gone)gone+=dt;for(const b of blood)b.t-=dt;blood=blood.filter(b=>b.t>0);shake=Math.max(0,shake-dt);flash=Math.max(0,flash-dt*9);cool=Math.max(0,cool-dt);
   if(mode!='play')return;
   if(intro>0){intro-=dt;return}
   clock+=dt;ducked=clamp(ducked+(down?1:-1)*dt*7,0,1);
@@ -215,7 +216,7 @@ function step(dt){
   if(endT){endT-=dt;if(endT<=0){endT=0;done(true)}}
   // New goons
   next-=dt;if(!endT&&next<=0){const bossTime=bossUp;if(!bossUp&&left<=0){if(!foes.some(f=>!f.dead&&f.k!='civ'))bossIn();next=1.4}else if(bossTime){if(foes.filter(f=>f.k!='boss'&&f.k!='civ'&&!f.dead).length<Math.max(1,c.at-2)&&lv){left=1;spawn();left=0}else if(Math.random()<.3){const l=left;left=0;spawn();left=l}next=rand(2.6,4)}else{spawn();next=c.gap*rand(.7,1.3)}}
-  pickT-=dt;if(pickT<=0&&!pick&&hearts<HEARTS){pick={x:-30,y:rand(210,260),t:0};pickT=rand(18,26)}if(pickT<=0)pickT=3;
+  pickT-=dt;if(pickT<=0&&!pick&&hearts<HEARTS){pick={x:-30,y:rand(210,260),t:0};pickT=rand(10,15)}if(pickT<=0)pickT=3;
   if(pick){pick.t+=dt;pick.x+=VW/5.5*dt;pick.y+=Math.sin(pick.t*4)*26*dt;if(pick.x>VW+40)pick=null}
   for(const f of foes){f.t+=dt;f.fl=Math.max(0,(f.fl||0)-dt);f.shk=Math.max(0,(f.shk||0)-dt);
     if(f.hatOff){const h=f.hatOff;h.x+=h.vx*dt;h.y+=h.vy*dt;h.vy+=700*dt}
@@ -227,7 +228,7 @@ function step(dt){
         if(f.k=='boss'){f.vol++;if(lv>1&&f.vol%2==0)throwBomb(f);if(f.vol%3==0){f.st='wait'}else f.t=f.aim*.45}else f.st='wait'}}}
     else if(f.st=='wait'){if(f.t>(f.k=='boss'?1.5:.7)){f.st='aim';f.t=0}}
     else if(f.st=='hide'){f.up=Math.max(0,1-f.t/.22);if(f.up<=0)f.gone=1}
-    else if(f.st=='run'){f.x+=f.dir*VW/3.4*dt;const q=f.dir>0?f.x/VW:1-f.x/VW;if(!f.fired&&q>f.at){f.fired=1;enemyFire(f)}if(q>1.12)f.gone=1}
+    else if(f.st=='run'){f.x+=f.dir*VW/5.4*dt;const q=f.dir>0?f.x/VW:1-f.x/VW;if(!f.fired&&q>f.at){f.fired=1;enemyFire(f)}if(q>1.12)f.gone=1}
     else if(f.st=='fall'){if(f.t>(f.k=='boss'?1.4:.75))f.gone=1}
   }
   foes=foes.filter(f=>!f.gone);
@@ -240,7 +241,7 @@ function step(dt){
 function throwBomb(f){const p=pos(f);bombs.push({x0:p.x,y0:p.y-110*p.s,x1:VW/2+rand(-70,70),y1:VH-130,x:p.x,y:p.y-110*p.s,s:.5,t:0,d:1.7});beep(500,.4,'sine',.06,1100)}
 
 /* ---------- Finish ---------- */
-function finish(ok){if(ok)return;mode='over';held=null;S.bad();setTimeout(()=>{if(mode=='over')done(false)},700)}
+function finish(ok){if(ok)return;mode='over';held=null;S.bad();setTimeout(()=>{if(mode=='over')done(false)},1500)}
 function done(ok){
   mode='end';held=null;down=false;const acc=shots?Math.round(hits/shots*100):0,was=won();let st=0;
   if(ok){score+=hearts*200;st=1+(hearts>=3?1:0)+(acc>=70&&!innocent?1:0);stars[lv]=Math.max(stars[lv],st);store.set('st',stars)}
@@ -398,7 +399,23 @@ function draw(){
   if(mode!='menu'){if(ducked<.98)hands();wall();if(ducked>.6&&ammo<GUN[gun].mag){const k=reload/GUN[gun].rl;R(g,INK,VW/2-62,VH-196,124,18,9);R(g,'#ffc53a',VW/2-58,VH-192,Math.max(8,116*k),10,5);T(g,'#fff4dc','Goli bhar rahi hai',VW/2,VH-172,15)}}
   for(const b of texts){g.globalAlpha=Math.min(1,b.t*2);T(g,b.c,b.s,b.x,b.y,b.z,INK)}g.globalAlpha=1;
   g.restore();
-  if(hurt>0){g.fillStyle=`rgba(229,56,59,${hurt*.42})`;g.fillRect(0,0,VW,VH)}
+  gore();
+}
+
+/* ---------- Red on the screen when hit, all red when the hero falls ---------- */
+function splat(i){const side=i%4,r=rand(24,50);
+  return{x:side==0?rand(0,VW*.16):side==1?rand(VW*.84,VW):rand(VW*.1,VW*.9),y:side==2?rand(0,70):side==3?rand(VH*.8,VH):rand(VH*.15,VH*.8),r,t:2,
+    d:Array.from({length:10},()=>({a:rand(0,TAU),l:rand(.8,1.9),q:rand(.1,.34)}))}}
+function gore(){
+  if(hurt>0){const v=g.createRadialGradient(VW/2,VH/2,Math.min(VW,VH)*.25,VW/2,VH/2,Math.hypot(VW,VH)*.55);
+    v.addColorStop(0,`rgba(255,70,80,${hurt*.14})`);v.addColorStop(1,`rgba(214,20,40,${hurt*.7})`);g.fillStyle=v;g.fillRect(0,0,VW,VH)}
+  g.fillStyle='#d3182c';
+  for(const b of blood){g.globalAlpha=Math.min(1,b.t)*.6;g.beginPath();g.arc(b.x,b.y,b.r,0,TAU);
+    for(const o of b.d){const x=b.x+Math.cos(o.a)*b.r*o.l,y=b.y+Math.sin(o.a)*b.r*o.l,q=b.r*o.q;g.moveTo(x+q,y);g.arc(x,y,q,0,TAU)}
+    const w=b.r*.3;g.roundRect(b.x-w/2,b.y,w,b.r*(1.1+(2-b.t)*.9),w/2);g.fill()}
+  if(gone>0){const k=calm?1:Math.min(1,gone/1.1),n=Math.ceil(VW/30),w=VW/n;g.globalAlpha=calm?Math.min(.9,gone*2):.9;g.fillStyle='#b40f22';g.beginPath();
+    for(let i=0;i<n;i++){const late=Math.abs(Math.sin(i*12.9+1)*43.7)%1,h=(VH+60)*clamp(k*1.5-late*.5,0,1);g.roundRect(i*w-1,-40,w+2,h+40,w/2)}g.fill()}
+  g.globalAlpha=1;
 }
 
 /* ---------- Input ---------- */
