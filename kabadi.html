@@ -595,8 +595,8 @@ const ITEMS={
  battery:{n:'Purani battery',v:95,d:11},ewaste:{n:'E-kachra',v:240,d:6},peetal:{n:'Peetal',v:400,d:4},tamba:{n:'Tamba',v:620,d:4}};
 const IDS=Object.keys(ITEMS);
 // sup: how much stock shops keep for you, grows with your gaadi
-const VEH=[{n:'Jhola',cap:15,sp:1,cost:0,sup:1},{n:'Cycle',cap:40,sp:1.45,cost:1200,sup:2.2},{n:'Thela',cap:120,sp:1.3,cost:6000,sup:5},{n:'Tempo',cap:450,sp:1.9,cost:26000,sup:14},{n:'Truck',cap:1600,sp:2.1,cost:110000,sup:36}];
-const GOD=[{cap:0,cost:0},{cap:150,cost:3000},{cap:800,cost:12000},{cap:4000,cost:50000}];
+const VEH=[{n:'Jhola',cap:25,sp:1,cost:0,sup:1},{n:'Cycle',cap:60,sp:1.45,cost:700,sup:2.2},{n:'Thela',cap:160,sp:1.4,cost:3500,sup:5},{n:'Tempo',cap:550,sp:1.9,cost:14000,sup:14},{n:'Truck',cap:1600,sp:2.1,cost:55000,sup:36}];
+const GOD=[{cap:0,cost:0},{cap:200,cost:1800},{cap:1000,cost:7000},{cap:4000,cost:28000}];
 const HELP=[{n:'Ramu bhaiya',w:70,b:{plastic:5,bottle:5}},{n:'Salma didi',w:75,b:{gatta:5,akhbaar:5}},{n:'Balwant ji',w:120,b:{loha:4,can:1}}];
 const X=[200,505,810,1260,1565,1870],Y=[190,690,1190];
 const P=[
@@ -607,17 +607,17 @@ const P=[
  {id:'raddi',k:'shop',n:'Gyan Book Depot',c:4,r:0,wall:'#f4f0e6',sign:'#2f4bb0',it:{akhbaar:[14,.95],gatta:[7,1.03]},say:'Purane akhbaar tol ke le jao.'},
  {id:'theka',k:'shop',n:'Naya Theka',c:5,r:0,wall:'#b57bd0',sign:'#0a7a48',it:{bottle:[15,1],can:[3,.98]},say:'Khaali bottle aur can, dono milenge.'},
  {id:'godown',k:'godown',n:'Mera Godown',c:0,r:1,wall:'#9db7bd',sign:'#d81e5b',say:'Maal yahan rakho, bhaav badhe tab becho.'},
- {id:'garage',k:'shop',n:'Pappu Garage',c:1,r:1,wall:'#e8743b',sign:'#2b1730',fee:1500,it:{loha:[14,1],battery:[2.6,1]},say:'Purana loha hai, bhaari hai, sambhal ke!'},
- {id:'bartan',k:'shop',n:'Laxmi Bartan',c:2,r:1,wall:'#f7a8bd',sign:'#96400a',fee:7000,it:{peetal:[1.2,1],loha:[5,.96]},say:'Toote bartan, asli peetal!'},
+ {id:'garage',k:'shop',n:'Pappu Garage',c:1,r:1,wall:'#e8743b',sign:'#2b1730',fee:900,it:{loha:[14,1],battery:[2.6,1]},say:'Purana loha hai, bhaari hai, sambhal ke!'},
+ {id:'bartan',k:'shop',n:'Laxmi Bartan',c:2,r:1,wall:'#f7a8bd',sign:'#96400a',fee:4000,it:{peetal:[1.2,1],loha:[5,.96]},say:'Toote bartan, asli peetal!'},
  {id:'gaadi',k:'gaadi',n:'Bittu Gaadi Bazaar',c:3,r:1,wall:'#4aa3e0',sign:'#c2242f',say:'Badi gaadi, bada dhandha. Dekho dekho!'},
- {id:'bijli',k:'shop',n:'Roshan Bijli',c:4,r:1,wall:'#ffe07a',sign:'#5a2a86',fee:18000,it:{tamba:[1.2,1],loha:[3,1.03]},say:'Purani taar mein tamba hi tamba.'},
- {id:'mobile',k:'shop',n:'Hello Mobile',c:5,r:1,wall:'#6fd0c0',sign:'#2f4bb0',fee:11000,it:{ewaste:[2.2,1],battery:[1.8,1.04]},say:'Dead phone, dead laptop, sab le jao.'},
+ {id:'bijli',k:'shop',n:'Roshan Bijli',c:4,r:1,wall:'#ffe07a',sign:'#5a2a86',fee:9000,it:{tamba:[1.2,1],loha:[3,1.03]},say:'Purani taar mein tamba hi tamba.'},
+ {id:'mobile',k:'shop',n:'Hello Mobile',c:5,r:1,wall:'#6fd0c0',sign:'#2f4bb0',fee:6000,it:{ewaste:[2.2,1],battery:[1.8,1.04]},say:'Dead phone, dead laptop, sab le jao.'},
  {id:'pk',k:'fact',n:'Plastic Kaanch Factory',c:0,r:2,wall:'#58b98f',sign:'#083f45',buy:{plastic:1.12,bottle:1.18},say:'Plastic aur kaanch lao, achha daam pao.'},
  {id:'mill',k:'fact',n:'Kagaz Mill',c:1,r:2,wall:'#e9dcc0',sign:'#96400a',buy:{gatta:1.14,akhbaar:1.12},say:'Kagaz sookha hona chahiye, bas.'},
- {id:'dhatu',k:'fact',n:'Dhatu Bhatti',c:2,r:2,wall:'#a65b52',sign:'#2b1730',fee:2500,buy:{can:1.08,loha:1.12,peetal:1.1,tamba:1.1},say:'Dhatu pighalti hai, paisa banta hai.'},
- {id:'eplant',k:'fact',n:'E-Kachra Plant',c:3,r:2,wall:'#7ea6e6',sign:'#0a7a48',fee:9000,buy:{ewaste:1.13,battery:1.12},say:'Battery aur circuit, seedha yahan.'},
- {id:'hotel',k:'shop',n:'Hotel Maharaja',c:4,r:2,wall:'#d94f7c',sign:'#83580a',fee:8000,it:{plastic:[16,.97],bottle:[18,.95],gatta:[12,1],can:[3.5,1]},say:'Kal shaadi thi, kabad ka pahaad hai!'},
- {id:'own',k:'own',n:'Aapki Factory',c:5,r:2,wall:'#ffb52e',sign:'#d81e5b',cost:500000,buy:Object.fromEntries(IDS.map(i=>[i,1.28])),say:'Yeh zameen aapka intezaar kar rahi hai.'}];
+ {id:'dhatu',k:'fact',n:'Dhatu Bhatti',c:2,r:2,wall:'#a65b52',sign:'#2b1730',fee:1400,buy:{can:1.08,loha:1.12,peetal:1.1,tamba:1.1},say:'Dhatu pighalti hai, paisa banta hai.'},
+ {id:'eplant',k:'fact',n:'E-Kachra Plant',c:3,r:2,wall:'#7ea6e6',sign:'#0a7a48',fee:5000,buy:{ewaste:1.13,battery:1.12},say:'Battery aur circuit, seedha yahan.'},
+ {id:'hotel',k:'shop',n:'Hotel Maharaja',c:4,r:2,wall:'#d94f7c',sign:'#83580a',fee:4500,it:{plastic:[16,.97],bottle:[18,.95],gatta:[12,1],can:[3.5,1]},say:'Kal shaadi thi, kabad ka pahaad hai!'},
+ {id:'own',k:'own',n:'Aapki Factory',c:5,r:2,wall:'#ffb52e',sign:'#d81e5b',cost:200000,buy:Object.fromEntries(IDS.map(i=>[i,1.28])),say:'Yeh zameen aapka intezaar kar rahi hai.'}];
 for(const b of P){b.x=X[b.c];b.y=Y[b.r];b.w=270;b.h=200;b.dx=b.x+135;b.dy=b.y+b.h+32}
 const B=Object.fromEntries(P.map(b=>[b.id,b])),W=2340,H=1600;
 const EV=[
@@ -651,7 +651,7 @@ const part=c=>Math.min(.99,S.money/c),veh=n=>S.tier>=n?1:part(VEH[n].cost),fee=i
 let S;
 const isOpen=b=>b.k==='own'?S.own:!b.fee||S.open.includes(b.id);
 const V=()=>VEH[S.tier],sum=o=>Object.values(o).reduce((a,b)=>a+b,0),load=()=>sum(S.cargo),room=()=>V().cap-load();
-function fresh(){S={v:1,money:400,day:0,t:0,x:B.home.dx,y:B.home.dy+20,tier:0,cargo:{},pool:{},god:0,gi:{},help:[],open:[],own:false,wave:{},stock:{},sm:{},fm:{},sold:{},hag:{},ev:0,nx:0,pick:[],goal:0,mute:S?S.mute:false,st:{bought:0,sold:0,kg:0,profit:0},td:{inn:0,out:0,profit:0}};newDay()}
+function fresh(){S={v:1,money:700,day:0,t:0,x:B.home.dx,y:B.home.dy+20,tier:0,cargo:{},pool:{},god:0,gi:{},help:[],open:[],own:false,wave:{},stock:{},sm:{},fm:{},sold:{},hag:{},ev:0,nx:0,pick:[],goal:0,mute:S?S.mute:false,st:{bought:0,sold:0,kg:0,profit:0},td:{inn:0,out:0,profit:0}};newDay()}
 function rollEv(){const l=[];EV.forEach((e,i)=>{for(let n=e.w||1;n--;)l.push(i)});return l[Math.random()*l.length|0]}
 function restock(){for(const b of P)if(b.it){S.stock[b.id]={};for(const i in b.it)S.stock[b.id][i]=Math.max(1,Math.round(b.it[i][0]*V().sup*R(.75,1.25)))}}
 function newDay(){
@@ -663,12 +663,12 @@ function newDay(){
  restock();S.pick=[];
  for(let n=0;n<9;n++)S.pick.push({i:['plastic','plastic','can','bottle','akhbaar','gatta'][Math.random()*6|0],x:R(120,W-120),y:[470,970,1470][Math.random()*3|0]+R(-38,38)});
 }
-const cost=(b,i)=>Math.max(1,ITEMS[i].v*.64*b.it[i][1]*S.sm[b.id][i]*(1+(S.wave[i]-1)*.4)*((EV[S.ev].b||{})[i]||1)*(S.hag[b.id]||1));
+const cost=(b,i)=>Math.max(1,ITEMS[i].v*.54*b.it[i][1]*S.sm[b.id][i]*(1+(S.wave[i]-1)*.4)*((EV[S.ev].b||{})[i]||1)*(S.hag[b.id]||1));
 const deep=(b,i)=>ITEMS[i].d*V().sup*(b.k==='own'?3:1);
 const rate=(b,i)=>ITEMS[i].v*b.buy[i]*S.wave[i]*S.fm[b.id][i]*((EV[S.ev].s||{})[i]||1);
-const sat=(b,i,s)=>1-.4*Math.min(1,s/deep(b,i));
+const sat=(b,i,s)=>1-.26*Math.min(1,s/deep(b,i));
 const now=(b,i)=>Math.max(1,rate(b,i)*sat(b,i,S.sold[b.id][i]||0));
-function quote(b,i,q){const D=deep(b,i),s=S.sold[b.id][i]||0,I=x=>x<D?x-.2*x*x/D:.8*D+.6*(x-D);return Math.max(q?1:0,Math.round(rate(b,i)*(I(s+q)-I(s))))}
+function quote(b,i,q){const D=deep(b,i),s=S.sold[b.id][i]||0,I=x=>x<D?x-.13*x*x/D:.87*D+.74*(x-D);return Math.max(q?1:0,Math.round(rate(b,i)*(I(s+q)-I(s))))}
 const best=i=>{let m=null,v=0;for(const b of P)if(b.buy&&b.buy[i]&&isOpen(b)){const r=now(b,i);if(r>v){v=r;m=b}}return{b:m,v}};
 const maxBuy=(b,i)=>{let q=Math.max(0,Math.min(S.stock[b.id][i],room(),Math.floor(S.money/cost(b,i))));while(q>0&&Math.ceil(q*cost(b,i))>S.money)q--;return q};
 const put=(o,i,q)=>{o[i]=(o[i]||0)+q;if(o[i]<=0)delete o[i]};
@@ -841,7 +841,7 @@ function step(dt){T+=dt;
  if(!playing||open){moving=false;return}
  S.t+=dt;dark=clamp((S.t/DAY-.72)/.28,0,1);
  let vx=(keys.r?1:0)-(keys.l?1:0),vy=(keys.d?1:0)-(keys.u?1:0);if(joy&&joy.on){vx=joy.dx;vy=joy.dy}
- const sp=215*V().sp*(EV[S.ev].rain?.85:1);let mx=0,my=0;
+ const sp=245*V().sp*(EV[S.ev].rain?.85:1);let mx=0,my=0;
  if(vx||vy){path=want=null;const m=Math.max(1,Math.hypot(vx,vy));mx=vx/m*sp*dt;my=vy/m*sp*dt}
  else if(path){let l=sp*dt;let x=S.x,y=S.y;while(l>0&&path.length){const p=path[0],d=Math.hypot(p.x-x,p.y-y);if(d<=l){x=p.x;y=p.y;l-=d;path.shift()}else{x+=(p.x-x)/d*l;y+=(p.y-y)/d*l;l=0}}mx=x-S.x;my=y-S.y;S.x=x;S.y=y;if(!path.length){path=null;if(want){const b=want;want=null;moving=false;show(b);return}}}
  moving=!!(mx||my);if(Math.abs(mx)>.2)dir=mx>0?1:-1;
