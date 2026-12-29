@@ -34,8 +34,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 
 #pA{left:12px;bottom:16px;min-width:104px}#pA b{display:block;font-size:14px;line-height:1.2;font-weight:700}#amm{display:flex;flex-wrap:wrap;gap:3px;max-width:112px;min-height:16px;align-content:flex-end}
 #amm i{width:6px;height:15px;border-radius:3px 3px 1px 1px;background:var(--gold)}#amm i.x{background:#47527a}#amm.big{font:800 24px/1 "Baloo 2",sans-serif}
 #duck{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:128px;height:84px;border-radius:24px;background:var(--gold);border:4px solid var(--ink);font-size:21px;font-weight:800;touch-action:none;z-index:2}
+#duck b,#duck small{display:block;position:relative;pointer-events:none}#duck b{font-weight:800}#duck small{font-size:14px;line-height:1;font-weight:700;margin-top:6px;white-space:nowrap}
+#duck::before{content:"";position:absolute;inset:0;border-radius:19px;background:linear-gradient(90deg,#8fe07a calc(var(--k,0)*100%),transparent 0);pointer-events:none}
+#pA.low{border-color:#fff;background:var(--red);animation:low .4s infinite alternate}#pA.low b{color:#fff}@keyframes low{to{background:#7d1020}}
+#duck.low{box-shadow:0 0 0 5px var(--red)}
 #duck.on{background:#fff;transform:translateX(-50%) translateY(4px)}#duck.need{animation:need .35s infinite alternate}@keyframes need{to{background:var(--red);color:#fff}}
-@media(prefers-reduced-motion:reduce){#duck.need{animation:none;background:var(--red);color:#fff}}
+@media(prefers-reduced-motion:reduce){#pA.low{animation:none}#duck.need{animation:none;background:var(--red);color:#fff}}
 .sheet{position:fixed;inset:0;display:grid;align-items:safe center;justify-items:center;padding:16px;overflow:auto;touch-action:auto;z-index:3}
 .card{background:var(--night);color:var(--cream);border:4px solid var(--gold);border-radius:20px;padding:20px 22px;width:min(430px,100%);box-shadow:0 0 0 5px var(--ink)}
 h1,h2{margin:0 0 6px;font-weight:800;line-height:1;font-size:clamp(36px,9vw,48px)}h1{color:var(--gold)}h2{font-size:34px}
@@ -53,7 +57,7 @@ fieldset .no{background:#1f2949}fieldset .no svg{width:16px;fill:#7583b5}
 .tip{display:grid;gap:3px;margin:12px 0 0;padding:0;list-style:none;font-size:15px}.tip b{color:var(--gold)}
 #eS{font-size:44px;line-height:1;color:var(--gold);letter-spacing:4px;margin:0 0 6px}#eS i{font-style:normal;color:#47527a}
 #eU{display:flex;align-items:center;gap:12px;background:#2b3866;border-radius:12px;padding:8px 12px;margin-bottom:12px;font-weight:700;color:var(--gold)}#eU canvas{width:110px;flex:none}
-@media(max-width:350px){.card{padding:16px 14px}#duck{width:100px;margin-left:12px}}
+@media(max-width:350px){.card{padding:16px 14px}#duck{width:108px;margin-left:14px;font-size:19px}#duck small{font-size:13px}}
 @media(max-height:480px){#duck{left:auto;right:14px;transform:none;height:92px}#duck.on{transform:translateY(4px)}#boss{top:14px;left:190px;right:140px}#msg{top:24%}#duck{margin:0}#bS{position:sticky;bottom:-8px;box-shadow:0 0 0 6px var(--night)}}
 </style>
 </head>
@@ -67,7 +71,7 @@ fieldset .no{background:#1f2949}fieldset .no svg{width:16px;fill:#7583b5}
   <div id="msg" role="status"></div>
 </div>
 <div id="tools" hidden><button id="bP">Pause</button><button id="bM">Sound on</button></div>
-<button id="duck" hidden>Chhupo</button>
+<button id="duck" aria-label="Chhupo, dabaye rakho" hidden><b id="dT">Chhupo</b><small id="dS">dabaye rakho</small></button>
 <div class="sheet" id="start"><div class="card">
   <h1>Dhaayn Dhaayn!</h1>
   <p>Mohalle mein gunde ghus aaye hain. Hero tum ho.</p>
@@ -173,8 +177,8 @@ function kill(f,head){
 /* ---------- Shooting ---------- */
 function shoot(x,y){
   if(mode!='play'||endT||cool>0||ducked>.35||down)return;const b=GUN[gun];
-  if(ammo<=0){S.empty();cool=.2;$('duck').classList.add('need');if(msgT<=0)say('Chhupo, goli bharo!',.8);return}
-  ammo--;shots++;cool=b.cd;flash=1;S.shot();ammohud();if(!ammo)$('duck').classList.add('need');
+  if(ammo<=0){S.empty();cool=.2;$('duck').classList.add('need');if(msgT<=0)say('Chhupo dabaye rakho!',.8);return}
+  ammo--;shots++;cool=b.cd;flash=1;S.shot();ammohud();if(!ammo){$('duck').classList.add('need');say('Goli khatam! Chhupo!',.9)}else if(ammo==lowAt(b)){beep(880,.09,'square',.07);beep(880,.09,'square',.07,660,.13);say('Goli kam hai!',.9)}
   aimX=x;let any1=false;
   // Bombs in the air first, they sit in front of everything
   for(const o of bombs)if(!o.gone&&Math.hypot(o.x-x,o.y-y)<30*o.s+b.r+6){o.gone=1;any1=true;score+=80;pop('Bomb uda diya! +80',o.x,o.y-20);for(let i=0;i<12;i++)bit(o.x,o.y,any(['#ff8a1f','#ffe08a']),6,220)}
@@ -206,7 +210,7 @@ function step(dt){
   if(intro>0){intro-=dt;return}
   clock+=dt;ducked=clamp(ducked+(down?1:-1)*dt*7,0,1);
   const b=GUN[gun],c=LV[lv];
-  if(ducked>.6&&ammo<b.mag){reload+=dt;if(reload>=b.rl){ammo=b.mag;reload=0;S.click();ammohud();$('duck').classList.remove('need')}}else reload=0;
+  if(ducked>.6&&ammo<b.mag){reload+=dt;if(reload>=b.rl){ammo=b.mag;reload=0;S.click();ammohud();$('duck').classList.remove('need')}}else reload=0;duckText();
   if(held&&b.auto)shoot(held.x,held.y);
   if(endT){endT-=dt;if(endT<=0){endT=0;done(true)}}
   // New goons
@@ -250,7 +254,11 @@ function done(ok){
 
 /* ---------- HUD ---------- */
 const hearthud=()=>{$('pH').innerHTML=Array.from({length:HEARTS},(_,i)=>`<svg class="${i<hearts?'':'x'}" viewBox="0 0 20 18"><path d="M10 18C3 12 0 9 0 5a5 5 0 0 1 10-2A5 5 0 0 1 20 5c0 4-3 7-10 13z"/></svg>`).join('');$('pH').setAttribute('aria-label','Jaan '+hearts)};
-const ammohud=()=>{const b=GUN[gun],a=$('amm');a.classList.toggle('big',b.mag>6);if(b.mag>6)a.textContent=ammo+'/'+b.mag;else a.innerHTML=Array.from({length:b.mag},(_,i)=>`<i class="${i<ammo?'':'x'}"></i>`).join('')};
+// Warn while there are still a few bullets left
+const lowAt=b=>Math.max(1,Math.round(b.mag*.3));
+// The button says it must be held, and fills up while the gun reloads
+const duckText=()=>{const b=GUN[gun],full=ammo>=b.mag,s=!down?'dabaye rakho':full?'ab chhodo':'goli bhar rahi hai',n=down?'Chhupe ho':'Chhupo';if($('dT').textContent!=n)$('dT').textContent=n;if($('dS').textContent!=s)$('dS').textContent=s;$('duck').style.setProperty('--k',down?(full?1:reload/b.rl).toFixed(2):0)};
+const ammohud=()=>{const b=GUN[gun],a=$('amm'),low=ammo<=lowAt(b);$('pA').classList.toggle('low',low);$('duck').classList.toggle('low',low&&ammo>0);a.classList.toggle('big',b.mag>6);if(b.mag>6)a.textContent=ammo+'/'+b.mag;else a.innerHTML=Array.from({length:b.mag},(_,i)=>`<i class="${i<ammo?'':'x'}"></i>`).join('')};
 function hud(){const s=String(score);if($('sc').textContent!=s)$('sc').textContent=s;const m=Math.min(5,1+Math.floor(combo/4)),q=m>1?`Combo x${m}`:bossUp?'Boss!':`Gunde ${left+foes.filter(f=>!f.dead&&f.k!='civ').length}`;if($('cb').textContent!=q)$('cb').textContent=q;
   $('boss').hidden=!boss||boss.gone;if(boss)$('bh').style.width=clamp(boss.hp/boss.max,0,1)*100+'%'}
 
@@ -398,7 +406,11 @@ const at=e=>({x:e.clientX/Z,y:e.clientY/Z});
 cv.addEventListener('pointerdown',e=>{e.preventDefault();if(e.button)return;if(mode!='play')return;cv.setPointerCapture(e.pointerId);const p=at(e);held={...p,id:e.pointerId};shoot(p.x,p.y)});
 cv.addEventListener('pointermove',e=>{const p=at(e);if(held&&held.id==e.pointerId){held.x=p.x;held.y=p.y}if(e.pointerType=='mouse')aimX=p.x});
 for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>{if(held&&held.id==e.pointerId)held=null});
-const hide=v=>{if(mode!='play')v=false;down=v;$('duck').classList.toggle('on',v)};
+let downAt=0;
+const hide=v=>{if(mode!='play')v=false;if(v&&!down)downAt=clock;
+  // A quick tap does nothing useful, so say that it must be held
+  if(!v&&down&&mode=='play'&&!endT&&clock-downAt<.3)say('Dabaye rakho!',.9);
+  down=v;$('duck').classList.toggle('on',v);duckText()};
 $('duck').addEventListener('pointerdown',e=>{e.preventDefault();$('duck').setPointerCapture(e.pointerId);hide(true)});
 for(const n of['pointerup','pointercancel','lostpointercapture'])$('duck').addEventListener(n,()=>hide(false));
 addEventListener('contextmenu',e=>e.preventDefault());
@@ -407,10 +419,10 @@ addEventListener('keyup',e=>{if(e.code=='Space'||e.code=='ArrowDown'||e.code=='K
 
 /* ---------- Screens ---------- */
 function show(id){for(const s of['start','pause','end'])$(s).hidden=s!=id;const play=!id;$('hud').hidden=id=='start'||id=='end';$('tools').hidden=$('duck').hidden=!play}
-function begin(){audio();mode='play';reset();stage=null;pick=null;store.set('lv',lv);$('gn').textContent=GUN[gun].n;$('bn').textContent=LV[lv].boss;$('boss').hidden=true;$('duck').classList.remove('need','on');hearthud();ammohud();hud();intro=1.2;say(LV[lv].n+'!',1.2);show('');document.activeElement?.blur();beep(392,.15,'triangle',.12);beep(523,.25,'triangle',.12,523,.18)}
+function begin(){audio();mode='play';reset();stage=null;pick=null;store.set('lv',lv);$('gn').textContent=GUN[gun].n;$('bn').textContent=LV[lv].boss;$('boss').hidden=true;$('duck').classList.remove('need','on');hearthud();ammohud();duckText();hud();intro=1.2;say(LV[lv].n+'!',1.2);show('');document.activeElement?.blur();beep(392,.15,'triangle',.12);beep(523,.25,'triangle',.12,523,.18)}
 function menu(){mode='menu';reset();stage=null;pick=null;$('msg').textContent='';mark();show('start');
   const c=slots.filter(s=>s.k!='cov');c.forEach((s,i)=>{if(i<3)foes.push(look({k:i==1?'civ':'gun',who:0,slot:s,up:1,st:'pose',t:0,hp:1}))})}
-function pause(){if(mode!='play')return;mode='pause';held=null;down=false;$('duck').classList.remove('on');show('pause');$('bR').focus()}
+function pause(){if(mode!='play')return;mode='pause';held=null;down=false;$('duck').classList.remove('on');duckText();show('pause');$('bR').focus()}
 function resume(){audio();mode='play';show('');document.activeElement?.blur()}
 function sound(){mute=!mute;store.set('mute',mute);$('bM').textContent=mute?'Sound off':'Sound on'}
 $('bM').textContent=mute?'Sound off':'Sound on';

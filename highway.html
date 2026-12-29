@@ -483,7 +483,8 @@ for(const[i,k]of[['tB','b'],['tN','n'],['tM','n'],['tH','h']]){const b=$(i);
   b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);key[k]=1;b.classList.add('on');if(k=='h')horn()});
   for(const t of['pointerup','pointercancel'])b.addEventListener(t,()=>{b.classList.remove('on');key[k]=k=='n'&&document.querySelector('#tN.on,#tM.on')?1:0})}
 const setTouch=()=>{if(touch)return;touch=true;document.body.classList.add('touch');size();if(mode=='race'||mode=='count')$('touch').hidden=false};
-if(matchMedia('(pointer:coarse)').matches)setTouch();
+// Small windows get the buttons too, even with a mouse (for example the phone on the portfolio page)
+{const small=matchMedia('(max-width:520px)');if(small.matches||matchMedia('(pointer:coarse)').matches)setTouch();small.addEventListener('change',()=>{if(small.matches)setTouch()})}
 addEventListener('pointerdown',e=>{if(e.pointerType=='touch')setTouch()});
 addEventListener('contextmenu',e=>{if(touch)e.preventDefault()});
 function horn(){beep(392,.35,'square',.05);beep(494,.35,'square',.05);
