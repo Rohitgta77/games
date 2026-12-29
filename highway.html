@@ -53,6 +53,18 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 
 @media(orientation:portrait){.touch #pSpd{left:108px;right:136px;max-width:170px}.touch #bar{top:104px;left:16px;right:204px;width:auto;transform:none}.touch #msg{top:max(24%,156px)}}
 @media(orientation:landscape){.touch #pSpd{left:108px;right:auto;width:124px}.touch #bar{left:248px;right:144px;width:auto;transform:none}.touch #tools{top:80px}.touch #msg{top:max(24%,130px)}#tB{right:114px;bottom:20px}#tH{bottom:118px}}
 @media(max-width:350px){.touch #pSpd b+span{display:none}}
+/* Control setting. c1 (one side) is the layout above; c0 = steering wheel, c2 = arrows on both sides */
+#tW{position:fixed;left:10px;bottom:14px;width:164px;height:164px;border-radius:50%;touch-action:none;cursor:grab}
+#touch #tW svg{width:100%;height:100%;display:block;pointer-events:none;transition:transform .18s}#tW.on svg{transition:none!important}
+body:not(.c0) #tW,.c0 #tL,.c0 #tR,body:not(.c2) #tM{display:none!important}
+.c2 #touch #tL,.c2 #touch #tR{width:84px;height:84px}.c2 #touch #tR{left:auto;right:12px}
+.c2 #touch #tN,.c2 #touch #tM{width:72px;height:72px;bottom:114px;font-size:15px}.c2 #touch #tM{left:18px}.c2 #touch #tN{right:18px}
+.c2 #touch #tB,.c2 #touch #tH{width:64px;height:64px;bottom:20px;right:auto}.c2 #touch #tB{left:calc(50% - 68px)}.c2 #touch #tH{left:calc(50% + 4px)}
+@media(max-width:350px){.c2 #touch #tB,.c2 #touch #tH{width:54px;height:54px;font-size:14px}.c2 #touch #tB{left:calc(50% - 58px)}}
+@media(orientation:landscape){.c2 #touch #tB{left:108px}.c2 #touch #tH{left:auto;right:108px}}
+.ctl,.how{display:none}.touch .ctl{display:flex}.touch .how{display:block}.touch .keys{display:none}
+.sheet button{touch-action:manipulation}.touch #bS{position:sticky;bottom:-14px;box-shadow:0 0 0 6px var(--maroon)}
+.card .how{font-size:15px;margin:-6px 0 14px}
 .sheet{position:fixed;inset:0;display:grid;align-items:center;justify-items:start;padding:20px clamp(16px,6vw,90px);overflow:auto;touch-action:auto}
 .card{background:var(--maroon);color:var(--cream);border:4px solid var(--gold);border-radius:22px;padding:22px 24px;width:min(420px,100%);box-shadow:0 0 0 5px var(--ink)}
 h1,h2{margin:0 0 6px;font-weight:800;line-height:1;font-size:clamp(38px,7vw,52px)}
@@ -87,19 +99,21 @@ li.me{background:var(--gold);color:var(--ink);font-weight:700}
 </div>
 <div id="tools" hidden><button id="bP">Pause</button><button id="bM">Sound on</button></div>
 <div id="touch" hidden>
+  <div id="tW"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="41" fill="rgba(255,244,220,.25)" stroke="#3a0a22" stroke-width="16"/><circle cx="50" cy="50" r="41" fill="none" stroke="#fff4dc" stroke-width="10"/><path d="M50 50H11M50 50H89M50 50V89" stroke="#3a0a22" stroke-width="13"/><path d="M50 50H11M50 50H89M50 50V89" stroke="#fff4dc" stroke-width="7"/><path d="M44 9h12" stroke="#d81e5b" stroke-width="10"/><circle cx="50" cy="50" r="13" fill="#ffc53a" stroke="#3a0a22" stroke-width="3"/></svg></div>
   <button id="tL" aria-label="Left"><svg viewBox="0 0 10 10"><path d="M8 0v10L1 5z"/></svg></button>
   <button id="tR" aria-label="Right"><svg viewBox="0 0 10 10"><path d="M2 0v10l7-5z"/></svg></button>
-  <button id="tB">Brake</button><button id="tN">Nitro</button><button id="tH">Horn</button>
+  <button id="tB">Brake</button><button id="tN">Nitro</button><button id="tM">Nitro</button><button id="tH">Horn</button>
 </div>
 <div class="sheet" id="start"><div class="card">
   <h1>Highway Raja</h1>
   <p>3 lap, 7 rivals. Truck aur auto se bacho, chai uthao, nitro maaro.</p>
   <fieldset id="cols"><legend>Gaadi ka rang</legend></fieldset>
   <fieldset id="lev"><legend>Mushkil kitni</legend><button data-v="0">Aasaan</button><button data-v="1">Normal</button><button data-v="2">Mushkil</button></fieldset>
+  <fieldset class="ctl"></fieldset><p class="how"></p>
   <button class="go" id="bS">Race shuru karo</button>
   <dl class="keys"><dt>Arrow / WASD</dt><dd>Gas, brake, mudna</dd><dt>Space</dt><dd>Nitro</dd><dt>H</dt><dd>Horn, aage wale side denge</dd><dt>P / M</dt><dd>Pause / sound</dd></dl>
 </div></div>
-<div class="sheet" id="pause" hidden><div class="card"><h2>Race ruki hai</h2><p>Taiyaar ho to wapas chalo.</p><div class="row"><button class="go" id="bR">Chalo</button><button class="go alt" id="bQ">Menu</button></div></div></div>
+<div class="sheet" id="pause" hidden><div class="card"><h2>Race ruki hai</h2><p>Taiyaar ho to wapas chalo.</p><fieldset class="ctl"></fieldset><p class="how"></p><div class="row"><button class="go" id="bR">Chalo</button><button class="go alt" id="bQ">Menu</button></div></div></div>
 <div class="sheet" id="end" hidden><div class="card"><h2 id="eT"></h2><p id="eP"></p><ol id="eL"></ol><div class="row"><button class="go" id="bA">Phir se race</button><button class="go alt" id="bE">Menu</button></div></div></div>
 <script>
 {
@@ -289,7 +303,8 @@ addEventListener('keydown',e=>{
   if(e.code=='KeyM')sound();
 });
 addEventListener('keyup',e=>{const k=MAP[e.code];if(k)key[k]=0});
-const steer=new Map(),letGo=()=>{steer.clear();for(const k in key)key[k]=0;document.querySelectorAll('#touch .on').forEach(b=>b.classList.remove('on'))};
+let wheel=0,rot=0;
+const steer=new Map(),letGo=()=>{steer.clear();turn(0);$('tW').classList.remove('on');for(const k in key)key[k]=0;document.querySelectorAll('#touch .on').forEach(b=>b.classList.remove('on'))};
 // Steering: one thumb can slide from one arrow to the other without lifting
 const steerSet=()=>{for(const[i,k]of[['tL','l'],['tR','r']]){key[k]=[...steer.values()].includes(k)?1:0;$(i).classList.toggle('on',!!key[k])}};
 const steerAt=e=>{steer.set(e.pointerId,e.clientX<($('tL').getBoundingClientRect().right+$('tR').getBoundingClientRect().left)/2?'l':'r');steerSet()};
@@ -297,9 +312,17 @@ for(const i of['tL','tR']){const b=$(i);
   b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);steerAt(e)});
   b.addEventListener('pointermove',e=>{if(steer.has(e.pointerId))steerAt(e)});
   for(const t of['pointerup','pointercancel'])b.addEventListener(t,e=>{steer.delete(e.pointerId);steerSet()})}
-for(const[i,k]of[['tB','b'],['tN','n'],['tH','h']]){const b=$(i);
+// Steering wheel: turn it round the rim, or drag left and right from the hub. It springs back when let go
+const turn=a=>{rot=clamp(a,-120,120);wheel=Math.abs(rot)<4?0:clamp(rot/70,-1,1);$('tW').firstElementChild.style.transform=`rotate(${rot}deg)`};
+{const w=$('tW');let id=null,hub,last,x0;
+  const at=e=>{const b=w.getBoundingClientRect(),x=e.clientX-b.x-b.width/2,y=e.clientY-b.y-b.height/2;return{x,r:Math.hypot(x,y),a:Math.atan2(y,x)*180/Math.PI}};
+  w.addEventListener('pointerdown',e=>{e.preventDefault();if(id!==null&&w.classList.contains('on'))return;id=e.pointerId;w.setPointerCapture(id);w.classList.add('on');const p=at(e);hub=p.r<28;last=p.a;x0=p.x});
+  w.addEventListener('pointermove',e=>{if(e.pointerId!==id||!w.classList.contains('on'))return;const p=at(e);
+    if(hub)turn((p.x-x0)*1.6);else if(p.r<20)last=null;else{if(last!==null)turn(rot+mod(p.a-last+180,360)-180);last=p.a}});
+  for(const t of['pointerup','pointercancel'])w.addEventListener(t,e=>{if(e.pointerId!==id)return;id=null;w.classList.remove('on');turn(0)})}
+for(const[i,k]of[['tB','b'],['tN','n'],['tM','n'],['tH','h']]){const b=$(i);
   b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);key[k]=1;b.classList.add('on');if(k=='h')horn()});
-  for(const t of['pointerup','pointercancel'])b.addEventListener(t,()=>{key[k]=0;b.classList.remove('on')})}
+  for(const t of['pointerup','pointercancel'])b.addEventListener(t,()=>{b.classList.remove('on');key[k]=k=='n'&&document.querySelector('#tN.on,#tM.on')?1:0})}
 const setTouch=()=>{if(touch)return;touch=true;document.body.classList.add('touch');size();if(mode=='race'||mode=='count')$('touch').hidden=false};
 if(matchMedia('(pointer:coarse)').matches)setTouch();
 addEventListener('pointerdown',e=>{if(e.pointerType=='touch')setTouch()});
@@ -332,7 +355,7 @@ function step(dt){
   const p=me.v/MAX,s=segs[Math.floor(mod(me.d,L)/S)],off=Math.abs(me.x)>1.02;
   let l=key.l,r=key.r,gas=key.u||touch,br=key.b;
   if(auto){const tx=0;l=me.x>tx+.05;r=me.x<tx-.05;gas=p<(mode=='menu'?.5:.45);br=0}
-  const st=(r?1:0)-(l?1:0);me.steer+=clamp(st-me.steer,-6*dt,6*dt);
+  const st=clamp((r?1:0)-(l?1:0)+(auto?0:wheel),-1,1);me.steer+=clamp(st-me.steer,-6*dt,6*dt);
   me.x+=dt*(me.steer*1.9*Math.min(1,p*1.6)-(auto?0:s.curve*.36*p*p));
   me.boost=!auto&&key.n&&me.n>0&&!off&&me.v>2000?1:0;
   if(me.boost){me.n=Math.max(0,me.n-dt/2.8);puff('#ff8a1f',11)}
@@ -439,6 +462,14 @@ $('cols').insertAdjacentHTML('beforeend',COL.slice(0,5).map((c,i)=>`<button data
 const mark=()=>{for(const[i,v]of[['cols',color],['lev',level]])$(i).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v))};
 $('cols').onclick=e=>{const b=e.target.closest('button');if(b){color=+b.dataset.v;me.c=color;store.set('color',color);mark()}};
 $('lev').onclick=e=>{const b=e.target.closest('button');if(b){level=+b.dataset.v;store.set('level',level);mark()}};
+// Control setting, in the start menu and in pause
+const CTRL=[['Gol steering','Steering ghumao baayein se. Nitro, Brake, Horn daayein.'],['Button ek side','Left-Right dono baayein. Nitro, Brake, Horn daayein.'],['Button dono side','Left baayein, Right daayein. Nitro dono taraf.']];
+let ctrl=clamp(store.get('ctrl',1)|0,0,2);
+const setCtrl=v=>{ctrl=v;letGo();for(let i=0;i<3;i++)document.body.classList.toggle('c'+i,i==v);
+  document.querySelectorAll('.ctl button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));document.querySelectorAll('.how').forEach(p=>p.textContent=CTRL[v][1])};
+document.querySelectorAll('.ctl').forEach(f=>{f.innerHTML='<legend>Control</legend>'+CTRL.map((c,i)=>`<button data-v="${i}">${c[0]}</button>`).join('');
+  f.onclick=e=>{const b=e.target.closest('button');if(b){setCtrl(+b.dataset.v);store.set('ctrl',ctrl)}}});
+setCtrl(ctrl);
 $('bS').onclick=$('bA').onclick=begin;$('bQ').onclick=$('bE').onclick=menu;$('bR').onclick=resume;$('bP').onclick=pause;
 $('bM').onclick=()=>{sound();$('bM').blur()};
 addEventListener('blur',pause);document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();if(ac)engG.gain.value=0}});
