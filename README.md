@@ -16,7 +16,7 @@
 
 ## 😱 Mummy Aa Gayi!
 
-<a href="https://rohitgta77.github.io/games/mummy.html"><img src="mummy-preview.png" alt="Darwaze par Mummy khadi hain aur bachcha phone chala raha hai" width="100%"></a>
+<a href="https://rohitgta77.github.io/games/mummy.html"><img src="mummy.gif" alt="Darwaze par Mummy khadi hain aur bachcha phone chala raha hai" width="100%"></a>
 
 Kal exam hai, par reels bhi zaroori hain. Darwaze ka handle ghoome to phone chhupao, warna chappal!
 
@@ -36,7 +36,7 @@ Computer par mouse ya `Space` daba ke rakho. Ant mein apna title pao, score card
 
 ## 💥 Dhaayn Dhaayn!
 
-<a href="https://rohitgta77.github.io/games/dhaayn.html"><img src="dhaayn-preview.png" alt="Bazaar mein boss aur gunde, saamne hero ki bandook" width="100%"></a>
+<a href="https://rohitgta77.github.io/games/dhaayn.html"><img src="dhaayn.gif" alt="Bazaar mein boss aur gunde, saamne hero ki bandook" width="100%"></a>
 
 Mohalle mein gunde ghus aaye hain. Hero tum ho. Laal gola band hone se pehle chhup jao!
 
@@ -55,7 +55,7 @@ Mohalle mein gunde ghus aaye hain. Hero tum ho. Laal gola band hone se pehle chh
 
 ## 🏁 Highway Raja
 
-<a href="https://rohitgta77.github.io/games/highway.html"><img src="highway-preview.png" alt="Registan ke highway par laal race car" width="100%"></a>
+<a href="https://rohitgta77.github.io/games/highway.html"><img src="highway.gif" alt="Registan ke highway par laal race car" width="100%"></a>
 
 Truck aur auto se bacho, chai uthao, nitro maaro. Top 3 mein aao to agla level khulega.
 
@@ -78,7 +78,7 @@ Gaadi ka rang aur mushkil (Aasaan, Normal, Mushkil) khud chuno. Phone par gol st
 
 ## 🛒 Kabadi Raja
 
-<a href="https://rohitgta77.github.io/games/kabadi.html"><img src="kabadi-preview.png" alt="Dabbon aur botalon se bhara kabad ka thela" width="100%"></a>
+<a href="https://rohitgta77.github.io/games/kabadi.html"><img src="kabadi.gif" alt="Dabbon aur botalon se bhara kabad ka thela" width="100%"></a>
 
 Dukan se kabad khareedo, factory mein becho, aur apna dhandha badhao.
 
@@ -107,6 +107,8 @@ Apne computer par chalane ke liye file download karo aur browser mein kholo.
 <div align="center">
 
 **Maza aaya? Upar ⭐ Star dabao aur dost ko link bhejo.**
+
+### [🏆 Apna score yahan likho](https://github.com/Rohitgta77/games/issues/new?title=Mera%20score)
 
 Kuch gadbad dikhe to [yahan batao](https://github.com/Rohitgta77/games/issues).
 
