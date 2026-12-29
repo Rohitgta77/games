@@ -32,6 +32,7 @@ h2{margin:0;font-size:34px;line-height:1.1;font-weight:800}
 main p{margin:4px 0 14px}
 b{display:inline-block;background:#ffc53a;color:#3a0a22;border-radius:12px;padding:11px 24px;font-size:19px}
 a:hover b{background:#fff4dc}
+footer{padding:14px clamp(16px,4vw,48px);text-align:center;font-weight:700}
 a:focus-visible{outline:4px solid #fff;outline-offset:-6px}
 </style>
 </head>
@@ -98,5 +99,17 @@ a:focus-visible{outline:4px solid #fff;outline-offset:-6px}
   <div><h2>Kabadi Raja</h2><p>Dukanon se kabad khareedo, factory mein becho, apna dhandha badhao.</p><b>Dhandha shuru karo</b></div>
 </a>
 </main>
+<footer id="visits" hidden></footer>
+<script>
+// Kul visits tabhi dikhte hain jab itne ho jayein. Turant dikhana ho to 0 kar do.
+var SHOW_AFTER=1000;
+fetch('https://rohitgta77.goatcounter.com/counter/TOTAL.json').then(function(r){return r.ok?r.json():null}).then(function(d){
+  var n=d?+String(d.count).replace(/\D/g,''):0,f=document.getElementById('visits');
+  if(n>0&&n>=SHOW_AFTER){f.textContent='Ab tak '+n.toLocaleString('en-IN')+' visits';f.hidden=false}
+}).catch(function(){});
+</script>
+<!-- Visitor ginti: goatcounter.com. ?1 jaise link bhi ek hi page mein gine jaate hain -->
+<script>window.goatcounter={path:function(p){return p.split('?')[0].replace(/index\.html$/,'')}}</script>
+<script data-goatcounter="https://rohitgta77.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
