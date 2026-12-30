@@ -20,7 +20,7 @@
 
 <a href="https://rohitgta77.github.io/games/monsoon.html"><img src="monsoon-preview.jpg" alt="Raat ki baarish aur bijli mein Delhi ki sadak par nitro lagati sports car" width="100%"></a>
 
-Realistic 3D car race. 10 level, 10 jagah: Konkan, Mumbai, Lonavala, Jaipur, Manali, Dwarka, Chennai, Hyderabad, Ladakh aur Delhi. Kahin toofan aur bijli, kahin barf, kahin samundar ke neeche ka raasta.
+Realistic 3D car race. 10 level, 10 jagah: Konkan, Mumbai, Lonavala, Jaipur, Manali, Dwarka, Chennai, Hyderabad, Ladakh aur Delhi. Kahin toofan aur bijli, kahin barf, kahin samundar ke neeche ka raasta. Zor ki takkar par gaadi toot-ti hai, jalti hai aur palat bhi jaati hai.
 
 7 gaadiyan hain, jo level jeetne par khulti hain. Raste mein nitro, tunnel aur rukawatein milti hain, aur takkar par gaadi par scratch aate hain. Game English mein hai.
 
