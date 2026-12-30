@@ -73,7 +73,7 @@ li.me{background:var(--hot);font-weight:700}
 #cine{display:none;position:fixed;inset:0;pointer-events:none;--bar:clamp(18px,7.5vh,84px)}.film #cine{display:block}
 #cine::before,#cine::after{content:"";position:absolute;left:0;right:0;height:var(--bar);background:#000}#cine::before{top:0}#cine::after{bottom:0}
 .film:not(.slim) #cine::before,.film:not(.slim) #cine::after,.film:not(.slim) #cap{display:none}
-#vid,#vid2{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#1a1c20;transition:opacity .4s}#vid2{background:none}#cine::before,#cine::after,#cap{z-index:2}#fade{z-index:1}#cine video.off{opacity:0;transition:none}.live #vid,.live #vid2{opacity:0}
+#still,#vid,#vid2,#fx{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#1a1c20;transition:opacity .4s}#vid2{background:none}#cine::before,#cine::after,#cap{z-index:2}#fade{z-index:1}#cine video.off{opacity:0;transition:none}.live #still,.live #vid,.live #vid2,.live #fx{opacity:0}#still:not([src]){display:none}#fx{background:none}#fx.off{opacity:0}#still{transform:scale(1.075)}#cine{overflow:hidden}
 .boot #load,.film #load{background:linear-gradient(0deg,rgba(10,8,12,.8),rgba(10,8,12,.05) 60%);place-content:end start;text-align:left;padding:clamp(16px,5vw,72px);padding-bottom:calc(clamp(18px,7.5vh,84px) + 24px)}
 #fade{position:absolute;inset:0;background:#000;opacity:0;transition:opacity .45s}
 #cap{position:absolute;right:clamp(16px,5vw,72px);top:calc(var(--bar) + 20px);text-align:right;opacity:0;text-shadow:0 2px 14px rgba(0,0,0,.55)}#cap b{display:block;font-size:clamp(28px,4vw,46px);font-style:italic;font-weight:800;line-height:1}#cap span{font-size:18px}
@@ -86,7 +86,7 @@ li.me{background:var(--hot);font-weight:700}
 </head>
 <body class="slim boot film">
 <canvas id="c" aria-label="Monsoon GT 3D car race"></canvas>
-<div id="cine" aria-hidden="true"><video id="vid" muted playsinline preload="auto" disablepictureinpicture></video><video id="vid2" class="off" muted playsinline preload="none" disablepictureinpicture></video><script>{const v=document.getElementById("vid"),n="monsoon-film"+(matchMedia("(max-aspect-ratio:4/5)").matches?"-phone":"");if(!matchMedia("(prefers-reduced-motion:reduce)").matches){v.muted=true;v.poster=n+"-1.jpg";v.src=n+"-1.mp4";const w=document.getElementById("vid2");w.muted=true;w.dataset.src=n+"-2.mp4";v.play().catch(()=>{})}else v.hidden=true}</script><div id="fade"></div><div id="cap"><b id="cpT"></b><span id="cpS"></span></div></div>
+<div id="cine" aria-hidden="true"><img id="still" alt=""><video id="vid" class="off" autoplay muted playsinline preload="auto" disablepictureinpicture></video><video id="vid2" class="off" muted playsinline preload="none" disablepictureinpicture></video><script>{const v=document.getElementById("vid"),c=navigator.connection||{};if(!matchMedia("(prefers-reduced-motion:reduce)").matches){const F=window.FV={n:"monsoon-film"+(matchMedia("(max-aspect-ratio:4/5)").matches?"-phone":""),hd:!(c.saveData||/2g|3g/.test(c.effectiveType||""))};document.getElementById("still").src=F.n+"-hd1.jpg";if(F.hd){v.muted=document.getElementById("vid2").muted=true;v.onplaying=()=>{v.onplaying=null;v.classList.remove("off")};v.src=v.dataset.s=F.n+"-hd1.mp4"}else v.hidden=true}else v.hidden=true}</script><canvas id="fx" hidden></canvas><div id="fade"></div><div id="cap"><b id="cpT"></b><span id="cpS"></span></div></div>
 <div id="hud" hidden>
   <div id="pos"><span>6</span><small>/6</small></div>
   <div id="lap"><b id="time">0:00.0</b><span id="lapn">Lap 1/2</span></div>
@@ -861,21 +861,39 @@ let lastThud=0;function thud(i){if(!ac||mute||mode=='demo'||ac.currentTime-lastT
 /* ---------- Home screen film: the real game, driven by the AI and cut like a trailer ---------- */
 // It normally plays as a recorded 60 fps video (made from the shots below), so the menu costs no 3D work.
 // The live version is used for previews of a picked level or car, and when the video cannot play.
-// Two files, joined at a scene cut: the second loads while the first plays, so there is never a wait or a black gap.
-const VIDS=[$('vid'),$('vid2')],CUES=[[0,'Chennai','Thunderstorm. Vajra V12',0],[8.37,'Delhi','Foggy night storm. Samrat W16',0],[14.62,'Manali','Snowfall. Garuda GT',0],[20.27,'Dwarka','Under the sea. Toofan',0],[26.52,'Chennai','Thunderstorm. Vayu Hyper',0],
- [0,'Lonavala','Heavy monsoon. Raja V8',1],[5.83,'Mumbai','Night rain. Samrat W16',1],[9.77,'Delhi','Foggy night storm. Vajra V12',1],[16.13,'Hyderabad','Neon dusk. Vayu Hyper',1],[20.47,'Ladakh','Clear winter sky. Samrat W16',1],[22.7,'Jaipur','Summer heat. Monsoon GT',1],[24.93,'Konkan','Sunset. Vajra V12',1]];let vid=VIDS[0],vi=0;let vidOK=!calm&&!!vid.src&&!vid.error,cueN=-1,liveT=0;
-const vidFail=()=>{if(!vidOK)return;vidOK=false;for(const v of VIDS){v.pause();v.hidden=true}if(mode=='film')menu()};if(!calm){vid.addEventListener('error',vidFail);
-  const more=()=>{const b=VIDS[1];if(!b.src){b.src=b.dataset.src;b.preload='auto';b.load()}};vid.addEventListener('canplaythrough',more);vid.addEventListener('timeupdate',()=>{if(vid.currentTime>6)more()});
-  VIDS.forEach((a,i)=>a.addEventListener('ended',()=>{if(a!=vid)return;const b=VIDS[1-i];if(b.error||b.readyState<3){a.currentTime=0;playVid();return}
-    vid=b;vi=1-i;const swap=()=>{b.classList.remove('off');a.classList.add('off');a.currentTime=0};if(b.requestVideoFrameCallback)b.requestVideoFrameCallback(swap);else b.addEventListener('playing',swap,{once:true});playVid()}))}
-const playVid=()=>{const p=vid.play();if(p)p.catch(e=>{if(e.name!='AbortError')vidFail()})};
+// The film is one short Full HD file per city, played back to back by two players: the next city loads while this one
+// plays, so there is no wait and no black gap. Until the first file can play right through, and whenever the connection
+// falls behind, a sharp still with live rain and lightning (stormFx) is shown in its place.
+const VIDS=[$('vid'),$('vid2')],CUES=[['Chennai','Thunderstorm. Vajra V12'],['Delhi','Foggy night storm. Samrat W16'],['Manali','Snowfall. Garuda GT'],['Dwarka','Under the sea. Toofan'],['Chennai','Thunderstorm. Vayu Hyper']];let vid=VIDS[0],vidOK=!calm&&!!window.FV,still=true,dead=false,held=false,fPart=0,late=0,cueN=-1,liveT=0;
+const idle=()=>VIDS[vid==VIDS[0]?1:0],nextFile=()=>`${FV.n}-hd${(fPart+1)%CUES.length+1}.mp4`,full=a=>{const q=a.buffered;return q.length>0&&q.end(q.length-1)>a.duration-.25};
+const onFilm=()=>{const c=document.body.classList;return c.contains('film')&&!c.contains('live')},showStill=v=>{still=v;$('fx').classList.toggle('off',!v);vid.classList.toggle('off',v)};
+function giveUp(){if(dead||!vidOK)return;dead=true;showStill(true);fPart=0;for(const v of VIDS){v.pause();v.hidden=true;if(v.src){v.removeAttribute('src');v.load()}}}
+const playVid=()=>{if(dead||held)return;const p=vid.play();if(p)p.catch(e=>{if(e.name!='AbortError')giveUp()})};
+function swapTo(b,p){const a=vid;vid=b;fPart=p;const f=()=>{b.classList.remove('off');a.classList.add('off');a.pause();if(a.readyState)a.currentTime=0};
+  if(!onFilm()){f();return}if(b.requestVideoFrameCallback)b.requestVideoFrameCallback(f);else b.addEventListener('playing',f,{once:true});playVid()}
+if(vidOK){if(!FV.hd||vid.error)giveUp();else if(!vid.classList.contains('off'))showStill(false);setTimeout(()=>{if(still&&!vid.currentTime&&mode=='film')giveUp()},60000);for(const a of VIDS){
+  a.addEventListener('error',()=>{if(a==vid)giveUp()});
+  a.addEventListener('playing',()=>{if(a==vid&&still&&!dead)showStill(false)});
+  for(const e of['progress','suspend','canplaythrough'])a.addEventListener(e,()=>{if(a==vid&&held&&full(a)){held=false;if(onFilm())playVid()}});
+  a.addEventListener('timeupdate',()=>{const b=idle(),s=nextFile();if(dead||a!=vid||a.classList.contains('off')||b.dataset.s==s)return;if(a.currentTime>a.duration*.6||full(a)){b.dataset.s=s;b.autoplay=false;b.src=s;b.preload='auto';b.load()}});
+  a.addEventListener('waiting',()=>setTimeout(()=>{if(a==vid&&!dead&&!a.paused&&!a.seeking&&a.readyState<3){held=true;a.pause();showStill(true)}},150));
+  // If the next city is not here yet, this one simply runs again
+  a.addEventListener('ended',()=>{if(dead||a!=vid)return;const b=idle();if(b.error||b.dataset.s!=nextFile()||!(full(b)||late>1&&b.readyState>3)){if(b.error)b.dataset.s='';if(++late>12){giveUp();return}a.currentTime=0;playVid();return}late=0;swapTo(b,(fPart+1)%CUES.length)})}}
 const caption=(a,b)=>{$('cpT').textContent=a;$('cpS').textContent=b;const e=$('cap');e.classList.remove('on');void e.offsetWidth;e.classList.add('on')};
 function toFilm(){clearTimeout(liveT);const b=document.body.classList;if(mode=='film'){b.remove('live');return}b.remove('live');cueN=-1;playVid();if(mode=='demo'){liveT=setTimeout(()=>{if(mode=='demo'){mode='film';spot.intensity=170*Lv.head}},420);cine.end=1}else mode='film'}
 // The video keeps moving while the chosen level is built behind it, then fades to the live car
 function preview(){clearTimeout(liveT);const b=document.body.classList,was=b.contains('live');b.remove('live');playVid();liveT=setTimeout(()=>{if(mode!='film'&&mode!='demo')return;film(sel,1);cine.end=0;render(.016);last=performance.now();b.add('live');liveT=setTimeout(()=>vid.pause(),600)},was?460:90)}
-function filmTick(){const t=vid.currentTime;let k=-1;for(let i=0;i<CUES.length;i++)if(CUES[i][3]==vi&&t>=CUES[i][0]-.02)k=i;if(k!=cueN&&k>=0){cueN=k;caption(CUES[k][1],CUES[k][2])}}
+function filmTick(dt){if(fPart!=cueN){cueN=fPart;caption(...CUES[fPart])}if(still&&!document.body.classList.contains('live'))stormFx(dt)}
+// The still picture is brought to life here: rain, lightning and a handheld camera cost no download at all
+let fx=null,fxT=0,fxB=1.2,fxA=0,fxP=[],fxD=[];
+function stormFx(dt){const c=$('fx'),w=Math.round(innerWidth*.75),h=Math.round(innerHeight*.75);if(!fx){fx=c.getContext('2d');c.hidden=false;for(let i=0;i<190;i++)fxD.push([Math.random(),Math.random(),.35+Math.random()*.65])}if(c.width!=w||c.height!=h){c.width=w;c.height=h}
+  fxT+=dt;fxB-=dt;fxA=Math.max(0,fxA-dt*2.6);if(fxB<0){fxB=2.6+Math.random()*3;fxA=1;let x=w*(.15+Math.random()*.7),y=0;fxP=[[x,y]];while(y<h*.4){x+=(Math.random()-.5)*w*.05;y+=h*(.02+Math.random()*.035);fxP.push([x,y])}}
+  fx.clearRect(0,0,w,h);if(fxA>0){const f=fxA*(.65+.35*Math.sin(fxT*55));fx.fillStyle=`rgba(200,215,255,${f*.26})`;fx.fillRect(0,0,w,h);if(fxA>.35){fx.lineJoin='round';for(const[q,a]of[[9,.18],[2.2,.95]]){fx.lineWidth=q;fx.strokeStyle=`rgba(225,232,255,${a*fxA})`;fx.beginPath();fxP.forEach((p,i)=>i?fx.lineTo(...p):fx.moveTo(...p));fx.stroke()}}}
+  // Rain rushes outwards from the vanishing point, as it does from a fast car
+  const cx=w*.5,cy=h*.42;fx.lineCap='round';for(const p of fxD){p[1]+=dt*(.75+p[2]*1.1);if(p[1]>1){p[0]=Math.random();p[1]=0}const a=p[0]*6.283,r=p[1]*p[1]*w*.75+w*.05,l=6+p[1]*p[1]*w*.07,x=Math.cos(a),y=Math.sin(a)*.8;fx.lineWidth=.5+p[1]*1.3*p[2];fx.strokeStyle=`rgba(205,218,235,${Math.min(1,p[1]*2)*.38*p[2]})`;fx.beginPath();fx.moveTo(cx+x*r,cy+y*r);fx.lineTo(cx+x*(r+l),cy+y*(r+l)+l*.12);fx.stroke()}
+  const s=(q,k)=>vn(fxT*q+k*31.7,k*7.3+.5)*2-1;$('still').style.transform=`translate(${(s(1.1,1)*7+s(12,2)*2.2).toFixed(2)}px,${(s(.9,3)*6+s(10,4)*2.2).toFixed(2)}px) rotate(${(s(.7,5)*.25).toFixed(3)}deg) scale(${(1.075+.03*Math.sin(fxT*.35)).toFixed(4)})`}
 // Level, where on the lap it starts, car, paint, shots
-const FILM=[[6,.3,4,3,['chase','lead','nitro','sea']],[9,.1,6,1,['nitro','lead','wheel']],[4,.36,2,6,['chase','lead','side']],[5,.1,3,7,['nitro','lead','wheel']],[6,.62,5,0,['wheel','lead','nitro']],
+const FILM=[[6,.3,4,3,['chase','lead','nitro','fly']],[9,.1,6,1,['nitro','lead','wheel']],[4,.36,2,6,['chase','lead','side']],[5,.1,3,7,['nitro','lead','wheel']],[6,.62,5,0,['wheel','lead','nitro']],
  [2,.08,1,5,['chase','fly','lead']],[1,.3,6,2,['chase','lead']],[9,.55,4,7,['nitro','side','drone']],[7,.21,5,3,['nitro','lead']],[8,.3,6,2,['drone']],[3,.17,0,0,['drone']],[0,.3,4,7,['chase']]];
 const DUR={chase:2,lead:1.9,side:1.7,wheel:1.9,fly:2.1,drone:2.2,sea:2,hero:2.6,nitro:2.4},cine={i:0,f:0,mine:0,list:[],k:0,t:0,s:'chase',sd:1,p:V(0,0,0),rate:1,blur:0,rt:0,sh:[0,0,0]};let nx=null,nt=0,sel=li;
 const fade=v=>{$('fade').style.opacity=v};
@@ -949,7 +967,7 @@ let last=performance.now(),acc=0,slow=0,good=0,avg=.0167,hz=.0167;
 function render(dt){U.t.value=T0;for(const c of cars)pose(c,dt);camera(dt);weather(dt);for(const f of ticks)f(T0);upSkid();cam.getWorldDirection(sP);cull(cam.position,sP,mode=='menu');
   seaN.offset.set(T0*(Lv.thunder?.02:.006),T0*(Lv.thunder?.03:.011));if(ql){const u=lens.uniforms;u.k.value=calm||mode=='menu'?0:(Math.pow(me.v/VMAX,2)*.12+me.bo*.075)*(mode=='demo'?cine.blur:1);u.bo.value=calm||mode=='menu'?0:me.bo;u.t.value=T0%10;u.T.value=T0;u.w.value=(Lv.rain||0)*tf*(mode=='menu'?.4:1);u.asp.value=cam.aspect;comp.render(dt)}else R.render(scene,cam)}
 function frame(t){requestAnimationFrame(frame);if(busy)return;const raw=(t-last)/1000,dt=clamp(raw,0,.06);last=t;
-  if(mode=='pause'){sound();return}if(mode=='film'){if(raw<.05)hz+=(raw-hz)*.03;avg=hz;filmTick();sound();return}
+  if(mode=='pause'){sound();return}if(mode=='film'){if(raw<.05)hz+=(raw-hz)*.03;avg=hz;filmTick(dt);sound();return}
   if(mode=='demo')direct(dt);const sd=mode=='demo'?dt*cine.rate:dt;{const n=Math.max(1,Math.round(sd*120));for(let i=0;i<n;i++)step(sd/n)}render(Math.max(sd,.001));$('nb').classList.toggle('hot',me.bo>.2);if(mode!='menu'&&mode!='demo')hud();sound();
   // Auto graphics: aim for 60 fps, or the screen's own rate (measured during the video) if that is lower. Long gaps are a hidden tab, not a slow device
   if(gfx<0&&raw<.2&&document.hasFocus()){avg+=(raw-avg)*.06;slow=avg>clamp(hz,.0167,.026)*1.12?slow+raw:Math.max(0,slow-raw*2);if(slow>.9&&(ql||RS>.7)){if(ql==1&&RS>.7||!ql)RS-=.15;else{ql--;RS=1}slow=0;size()}}}
