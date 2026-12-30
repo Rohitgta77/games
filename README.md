@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://rohitgta77.github.io/games/"><img src="games-preview.png" alt="Desi browser games: Highway Raja, Kabadi Raja, Mummy Aa Gayi! aur Dhaayn Dhaayn!" width="100%"></a>
+<a href="https://rohitgta77.github.io/games/"><img src="games-preview.png" alt="Desi browser games ki home page: purana TV aur chhe games" width="100%"></a>
 
 # 🎮 Desi browser games
 
@@ -18,9 +18,11 @@
 
 ## 🏎️ Monsoon GT
 
-<a href="https://rohitgta77.github.io/games/monsoon.html"><img src="monsoon-preview.jpg" alt="Sunset mein geeli ghat road par laal sports car" width="100%"></a>
+<a href="https://rohitgta77.github.io/games/monsoon.html"><img src="monsoon-preview.jpg" alt="Raat ki baarish aur bijli mein Delhi ki sadak par nitro lagati sports car" width="100%"></a>
 
-Realistic 3D car race. Baarish ke baad ki geeli ghat road, samundar kinare sunset, 2 lap aur 5 rivals.
+Realistic 3D car race. 10 level, 10 jagah: Konkan, Mumbai, Lonavala, Jaipur, Manali, Dwarka, Chennai, Hyderabad, Ladakh aur Delhi. Kahin toofan aur bijli, kahin barf, kahin samundar ke neeche ka raasta.
+
+7 gaadiyan hain, jo level jeetne par khulti hain. Raste mein nitro, tunnel aur rukawatein milti hain, aur takkar par gaadi par scratch aate hain. Game English mein hai.
 
 | Button | Kaam |
 |---|---|
