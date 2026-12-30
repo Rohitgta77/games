@@ -8,9 +8,30 @@
 
 ### [▶️ Abhi khelo: rohitgta77.github.io/games](https://rohitgta77.github.io/games/)
 
-[🏁 Highway Raja](#-highway-raja) · [🛒 Kabadi Raja](#-kabadi-raja) · [😱 Mummy Aa Gayi!](#-mummy-aa-gayi) · [💥 Dhaayn Dhaayn!](#-dhaayn-dhaayn)
+[🏎️ Monsoon GT](#monsoon-gt) · [🏁 Highway Raja](#-highway-raja) · [🛒 Kabadi Raja](#-kabadi-raja) · [😱 Mummy Aa Gayi!](#-mummy-aa-gayi) · [💥 Dhaayn Dhaayn!](#-dhaayn-dhaayn)
 
 </div>
+
+---
+
+<a id="monsoon-gt"></a>
+
+## 🏎️ Monsoon GT
+
+<a href="https://rohitgta77.github.io/games/monsoon.html"><img src="monsoon-preview.jpg" alt="Sunset mein geeli ghat road par laal sports car" width="100%"></a>
+
+Realistic 3D car race. Baarish ke baad ki geeli ghat road, samundar kinare sunset, 2 lap aur 5 rivals.
+
+| Button | Kaam |
+|---|---|
+| `Arrow` / `W A S D` | Gas, brake, mudna |
+| `Space` | Nitro |
+| `C` | Camera badlo |
+| `P` / `M` | Pause / sound |
+
+Game atke to menu mein Graphics ko **Low** karo. Is game ko chalne ke liye internet chahiye.
+
+### [▶️ Monsoon GT khelo](https://rohitgta77.github.io/games/monsoon.html)
 
 ---
 
@@ -92,11 +113,12 @@ Mohalle mein gunde ghus aaye hain. Hero tum ho. Laal gola band hone se pehle chh
 
 ## 🛠️ Kaise bana hai
 
-Har game ek hi HTML file hai: seedha HTML, CSS aur JavaScript. Koi build step nahi, koi library nahi.
+Har game ek hi HTML file hai: seedha HTML, CSS aur JavaScript. Koi build step nahi. Library sirf Monsoon GT mein hai: [three.js](https://threejs.org), 3D ke liye.
 
 | File | Kya hai |
 |---|---|
 | [`index.html`](index.html) | Home page |
+| [`monsoon.html`](monsoon.html) | Monsoon GT |
 | [`highway.html`](highway.html) | Highway Raja |
 | [`kabadi.html`](kabadi.html) | Kabadi Raja |
 | [`mummy.html`](mummy.html) | Mummy Aa Gayi! |

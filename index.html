@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Desi browser games</title>
-<meta name="description" content="Chaar free desi browser games: Highway Raja car race, Kabadi Raja scrap trading, Mummy Aa Gayi! comedy aur Dhaayn Dhaayn! gun fight. Phone aur computer dono par.">
+<meta name="description" content="Paanch free desi browser games: Monsoon GT 3D car race, Highway Raja car race, Kabadi Raja scrap trading, Mummy Aa Gayi! comedy aur Dhaayn Dhaayn! gun fight. Phone aur computer dono par.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Desi browser games: free, bina install">
-<meta property="og:description" content="Highway Raja, Kabadi Raja, Mummy Aa Gayi! aur Dhaayn Dhaayn!. Phone aur computer dono par khelo.">
+<meta property="og:description" content="Monsoon GT, Highway Raja, Kabadi Raja, Mummy Aa Gayi! aur Dhaayn Dhaayn!. Phone aur computer dono par khelo.">
 <meta property="og:url" content="https://rohitgta77.github.io/games/">
 <meta property="og:image" content="https://rohitgta77.github.io/games/games-preview.png">
 <meta property="og:image:width" content="1280">
@@ -32,11 +32,14 @@ main div{position:relative;flex:1;background:#7d1044;padding:16px clamp(16px,4vw
 .k div{background:#0f5a5e}
 .m div{background:#4a2378}
 .d div{background:#17213f}
-@media(min-width:680px){main{grid-template-columns:1fr 1fr}}
+.g div{background:#231d25;border-color:#ff5a36}
+.g b{background:#ff5a36;color:#fff}
+.g video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+@media(min-width:680px){main{grid-template-columns:1fr 1fr}.g{grid-column:1/-1}.g span{aspect-ratio:21/9}}
 h2{margin:0;font-size:34px;line-height:1.1;font-weight:800}
 main p{margin:4px 0 14px}
 b{display:inline-block;background:#ffc53a;color:#3a0a22;border-radius:12px;padding:11px 24px;font-size:19px}
-a:hover b{background:#fff4dc}
+a:hover b{background:#fff4dc;color:#3a0a22}
 footer{padding:14px clamp(16px,4vw,48px);text-align:center;font-weight:700}
 a:focus-visible{outline:4px solid #fff;outline-offset:-6px}
 </style>
@@ -44,6 +47,10 @@ a:focus-visible{outline:4px solid #fff;outline-offset:-6px}
 <body>
 <header><h1>Desi browser games</h1><p>Free hai, kuch install nahi karna. Phone aur computer dono par khelo.</p></header>
 <main>
+<a class="g" href="monsoon.html">
+  <span><video data-src="monsoon.mp4" poster="monsoon-preview.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></span>
+  <div><h2>Monsoon GT</h2><p>Realistic 3D car race. Geeli ghat road, samundar kinare sunset, 5 rivals. Mod par brake, seedhe par nitro.</p><b>3D race khelo</b></div>
+</a>
 <a href="highway.html">
   <span><svg viewBox="0 0 600 392" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#1a8fa3"/><stop offset="1" stop-color="#ffdca6"/></linearGradient></defs>
@@ -128,9 +135,9 @@ a:focus-visible{outline:4px solid #fff;outline-offset:-6px}
 <script>
 // Gameplay GIF tabhi load hoti hai jab card screen par aaye. Data saver ya kam animation wale ko tasveer hi dikhti hai.
 (function(){
-  var im=document.querySelectorAll('main img'),c=navigator.connection;
+  var im=document.querySelectorAll('main img,main video'),c=navigator.connection;
   if(c&&c.saveData||matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
-  var o=new IntersectionObserver(function(l){l.forEach(function(e){if(!e.isIntersecting)return;var i=e.target;o.unobserve(i);i.onload=function(){i.className='on'};i.src=i.dataset.src})},{rootMargin:'120px'});
+  var o=new IntersectionObserver(function(l){l.forEach(function(e){if(!e.isIntersecting)return;var i=e.target;o.unobserve(i);if(i.play){i.src=i.dataset.src;i.muted=true;var p=i.play();if(p)p.catch(function(){});return}i.onload=function(){i.className='on'};i.src=i.dataset.src})},{rootMargin:'120px'});
   im.forEach(function(i){o.observe(i)});
 })();
 </script>
