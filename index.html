@@ -5,6 +5,7 @@
 <title>Desi browser games</title>
 <meta name="description" content="Chhe free desi browser games: Monsoon GT 3D car race, Baoli ka Raaz arcade adventure, Highway Raja car race, Kabadi Raja scrap trading, Mummy Aa Gayi! comedy aur Dhaayn Dhaayn! gun fight. Phone aur computer dono par.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#5fb4f0">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Desi browser games: free, bina install">
 <meta property="og:description" content="Monsoon GT, Baoli ka Raaz, Highway Raja, Kabadi Raja, Mummy Aa Gayi! aur Dhaayn Dhaayn!. Phone aur computer dono par khelo.">
@@ -16,48 +17,167 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
 <style>
 *{box-sizing:border-box;min-width:0}
+:root{color-scheme:light;--wall:#5fb4f0;--dado:#1d5f9e;--ink:#2a0d18;--cream:#fff4dc;--gold:#ffc53a;--red:#c8102e;--gap:clamp(8px,1.4vw,18px);--side:max(16px,4vw)}
 html,body{margin:0;min-height:100%}
-body{background:#3a0a22;color:#fff4dc;font:500 17px/1.4 "Baloo 2",system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh}
-header{padding:18px clamp(16px,4vw,48px)}
-h1{margin:0;font-size:clamp(30px,5vw,42px);line-height:1.05;font-weight:800}
-header p{margin:4px 0 0}
-main{flex:1;display:grid;grid-template-columns:1fr}
-main a{position:relative;display:flex;flex-direction:column;overflow:hidden;color:inherit;text-decoration:none}
-/* GIF ke neeche naam ki patti hai, 600:338 ka dabba use chhupa deta hai. SVG tab tak dikhta hai jab tak GIF aa na jaye */
-main span{position:relative;display:block;aspect-ratio:600/338;overflow:hidden}
-main svg{display:block;width:100%;height:100%}
-main img{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;transition:opacity .3s}
-main img.on{opacity:1}
-main div{position:relative;flex:1;background:#7d1044;padding:16px clamp(16px,4vw,48px) 24px;border-top:5px solid #ffc53a}
-.k div{background:#0f5a5e}
-.m div{background:#4a2378}
-.d div{background:#17213f}
-.g div{background:#231d25;border-color:#ff5a36}
-.g b{background:#ff5a36;color:#fff}
-.v div{background:#171d47;border-color:#e8274b}
-.g video,.v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
-@media(min-width:680px){main{grid-template-columns:1fr 1fr}.g,.v{grid-column:1/-1}.g span,.v span{aspect-ratio:21/9}}
-h2{margin:0;font-size:34px;line-height:1.1;font-weight:800}
-main p{margin:4px 0 14px}
-b{display:inline-block;background:#ffc53a;color:#3a0a22;border-radius:12px;padding:11px 24px;font-size:19px}
-a:hover b{background:#fff4dc;color:#3a0a22}
-footer{padding:14px clamp(16px,4vw,48px);text-align:center;font-weight:700}
-a:focus-visible{outline:4px solid #fff;outline-offset:-6px}
+body{background:var(--wall);color:var(--ink);font:500 17px/1.4 "Baloo 2",system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh;overflow-x:clip;transition:background-color .5s}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,p{margin:0}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+
+/* Genda phool ka toran */
+.toran{display:block;width:100%;height:clamp(36px,5vw,58px);flex:none}
+
+.room{flex:none;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:6px var(--side) 0;max-width:1640px;width:100%;margin:auto}
+header{text-align:center}
+.board{display:inline-block;background:var(--red);color:var(--cream);border:4px solid var(--gold);outline:4px solid var(--ink);border-radius:12px;padding:6px 20px 2px;margin:4px;box-shadow:6px 8px 0 #2a0d1840}
+h1{font-size:clamp(27px,4vw,48px);line-height:1.1;font-weight:800;text-shadow:3px 3px 0 #6d0719}
+header p{margin-top:8px;font-weight:700;line-height:1.25}
+
+/* TV */
+.set{position:relative;width:100%;max-width:620px;margin:0 auto}
+.ant{display:none}
+.tv{position:relative;display:grid;gap:12px;padding:14px;border-radius:26px;background:linear-gradient(#a8612f,#7a3f1b 55%,#5e2d11);box-shadow:inset 0 3px 0 #d08b52,inset 0 -8px 0 #45200b,0 12px 0 -2px #2a0d1833}
+.scr{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:#15100f;border:9px solid #1d1513;border-radius:34px/30px;box-shadow:0 0 0 3px #c9a06c}
+.scr svg,.scr img,.scr video,.scr canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* GIF ke neeche naam ki patti hai (400 mein se 62), isliye thodi badi dikha kar use kaat dete hain */
+.scr .gif{inset:0 auto auto 50%;width:auto;height:118.5%;max-width:none;transform:translateX(-50%)}
+.scr .live{opacity:0}.scr .live.on{opacity:1}
+.scr canvas{image-rendering:pixelated;display:none}
+.scr.noise canvas{display:block}
+.scr::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#ffffff38,#fff0 34%),radial-gradient(ellipse at center,#0000 58%,#00000080),repeating-linear-gradient(#0000 0 3px,#0000001f 3px 4px)}
+.osd{position:absolute;z-index:2;right:18px;top:10px;font-size:24px;font-weight:800;color:#7dff8a;text-shadow:0 0 6px #0a5a16,2px 2px 0 #062a0c}
+.panel{display:flex;align-items:center;gap:14px}
+.panel button{display:grid;justify-items:center;gap:2px;background:none;border:0;padding:0;color:var(--cream);font-size:14px;font-weight:700;line-height:1.2;min-width:58px}
+.panel i{display:block;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#f4e3c0,#a98a5c);border:3px solid #2b1509;position:relative;transform:rotate(var(--r,0deg));transition:transform .3s}
+.panel i::after{content:"";position:absolute;left:50%;top:3px;width:5px;height:16px;margin-left:-2.5px;border-radius:3px;background:var(--red)}
+.grill{flex:1;align-self:stretch;min-height:34px;border-radius:8px;background:repeating-linear-gradient(90deg,#3a1a08 0 5px,#8f5227 5px 10px)}
+/* Cassette wali machine */
+.con{position:relative;width:min(72%,420px);height:42px;margin:26px auto 0;border-radius:8px 8px 4px 4px;background:linear-gradient(#f3ead6,#cbbb9b);border-bottom:6px solid #8d7b5a;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:14px;font-weight:800;color:#7a1026}
+.con::before{content:"";position:absolute;z-index:-1;left:32%;right:32%;bottom:100%;height:20px;border-radius:6px 6px 0 0;background:repeating-linear-gradient(90deg,#0003 0 4px,#0000 4px 9px) 50% 5px/70% 6px no-repeat,var(--c,#1d5f9e);border:2px solid var(--ink);border-bottom:0}
+.con b{width:12px;height:12px;border-radius:50%;background:#ff2d2d;box-shadow:0 0 8px #ff2d2d}
+.drop .con::before{animation:drop .38s cubic-bezier(.3,1.5,.6,1)}
+@keyframes drop{from{transform:translateY(-34px)}}
+
+/* Game ki jaankari */
+.info{text-align:center}
+.info h2{font-size:clamp(34px,5vw,60px);line-height:1;font-weight:800}
+.info>p{margin:6px auto 12px;max-width:34em}
+.go{display:block;background:var(--red);color:#fff;text-decoration:none;font-size:24px;font-weight:800;line-height:1.2;text-align:center;border-radius:16px;padding:13px 26px;border:3px solid var(--ink);box-shadow:0 7px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.go:hover{background:#e3193a}
+.go:active{transform:translateY(6px);box-shadow:0 1px 0 var(--ink)}
+.more{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:center;margin-top:18px}
+.luck{min-height:46px;border:3px solid var(--ink);border-radius:14px;background:var(--gold);font-weight:800;padding:6px 18px;font-size:18px}
+.luck:hover{background:#ffdb7d}
+.note{background:#fffbe9;padding:6px 14px 5px;transform:rotate(-1.5deg);box-shadow:3px 4px 0 #2a0d1833;font-weight:700;line-height:1.25}
+
+/* Cassette ki shelf */
+.shelf{background:var(--dado);border-top:8px solid var(--ink);margin-top:22px;padding:26px var(--side) 34px;transition:background-color .5s}
+.row{list-style:none;margin:auto;padding:0;max-width:1240px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px var(--gap)}
+.row li{position:relative}
+.row li::after{content:"";position:absolute;left:calc(var(--gap)*-1);right:calc(var(--gap)*-1);top:100%;height:14px;background:linear-gradient(#c98147,#8a4a20);border-bottom:4px solid #4d250d}
+.cas{display:flex;flex-direction:column;height:100%;padding:18px 7px 7px;color:var(--ink);text-decoration:none;border-radius:12px 12px 4px 4px;border:3px solid var(--ink);background:repeating-linear-gradient(90deg,#0004 0 4px,#0000 4px 10px) 50% 5px/56% 8px no-repeat,var(--c);transition:transform .18s}
+.cas:hover{transform:translateY(-6px)}
+.cas[aria-current]{transform:translateY(-14px);box-shadow:0 0 0 4px var(--gold)}
+.cas:focus-visible{outline-color:#fff}
+.art{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:5px 5px 0 0}
+.art svg,.art img{display:block;width:100%;height:100%;object-fit:cover}
+.cas h3{flex:1;display:grid;place-items:center;margin:0;background:var(--cream);border-radius:0 0 5px 5px;padding:5px 3px 2px;font-size:clamp(15px,1.55vw,21px);line-height:1.05;font-weight:800;text-align:center}
+.cas p{background:var(--cream);padding:4px 8px}
+.js .cas p{display:none}
+html:not(.js) .room>:not(header){display:none}
+footer{background:var(--dado);color:#fff;padding:0 16px 18px;text-align:center;font-weight:700;transition:background-color .5s}
+
+@media(min-width:600px){.row{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(min-width:1000px){
+  .room{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:14px clamp(28px,4vw,72px);align-items:start;align-content:center}
+  /* TV ki chaudai screen ki oonchai se bandhi hai, taaki neeche ki cassettes bhi dikhein */
+  .set{grid-row:1/3;padding-top:44px;max-width:max(480px,calc((100vh - 420px)*1.6))}
+  h1{font-size:clamp(32px,3vw,52px);white-space:nowrap}
+  header,.info{text-align:left}
+  .info{min-height:290px}
+  .info h2{font-size:clamp(34px,4.1vw,56px)}
+  .info>p{margin:6px 0 14px;font-size:19px}
+  .go{display:inline-block;font-size:28px;padding:14px 38px}
+  .more{justify-content:flex-start;margin-top:22px}
+  .ant{display:block;position:absolute;left:50%;top:-6px;width:200px;margin-left:-100px;height:56px}
+  .tv{grid-template-columns:minmax(0,1fr) 78px;padding:18px}
+  .panel{flex-direction:column}
+  .grill{width:100%;background:repeating-linear-gradient(#3a1a08 0 5px,#8f5227 5px 10px)}
+}
+@media(max-width:999px){
+  /* Phone par pehli nazar mein hi cassettes dikhni chahiye */
+  .room{gap:10px}
+  .con,header p span{display:none}
+  .board{padding:3px 18px 0}
+  header p{margin-top:4px;font-size:16px}
+  .tv{padding:10px 10px 14px;gap:8px;border-radius:20px}
+  .panel i{width:34px;height:34px}
+  .panel i::after{height:12px}
+  .panel button{grid-template-columns:auto auto;align-items:center;gap:6px;min-height:44px}
+  .info>p{margin:2px auto 8px;font-size:16px;line-height:1.3}
+  .go{max-width:440px;margin:auto;padding:8px 20px;box-shadow:0 5px 0 var(--ink)}
+  .more{margin-top:14px;gap:8px 14px}
+  .note{font-size:16px}
+  .note.none{display:none}
+  .shelf{margin-top:14px;padding-top:24px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+<script>document.documentElement.className='js'</script>
 </head>
 <body>
-<header><h1>Desi browser games</h1><p>Free hai, kuch install nahi karna. Phone aur computer dono par khelo.</p></header>
-<main>
-<a class="g" href="monsoon.html">
-  <span><video data-src="monsoon.mp4" poster="monsoon-preview.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></span>
-  <div><h2>Monsoon GT</h2><p>Realistic 3D car race. Geeli ghat road, samundar kinare sunset, 5 rivals. Mod par brake, seedhe par nitro.</p><b>3D race khelo</b></div>
-</a>
-<a class="v" href="baoli.html">
-  <span><video data-src="baoli.mp4" poster="baoli-preview.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></span>
-  <div><h2>Baoli ka Raaz</h2><p>Arcade adventure, 10 level aur 2 boss. Pagdi ko rassi bana kar jhoolo, naag se bacho, gaon ka paani wapas lao.</p><b>Baoli mein utro</b></div>
-</a>
-<a href="highway.html">
-  <span><svg viewBox="0 0 600 392" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<svg class="toran" aria-hidden="true">
+  <defs><pattern id="t" width="84" height="58" patternUnits="userSpaceOnUse">
+    <path d="M0 4q42 40 84 0" fill="none" stroke="#2a0d18" stroke-width="2"/>
+    <path d="M0 6q-13 20 0 46 13-26 0-46zM84 6q-13 20 0 46 13-26 0-46z" fill="#1f7a3d"/><path d="M0 8v40M84 8v40" stroke="#8fd46a" stroke-width="1.5"/>
+    <g fill="#ff8a00"><circle cx="13" cy="13" r="8"/><circle cx="35" cy="23" r="8"/><circle cx="57" cy="21" r="8"/></g>
+    <g fill="#ffc53a"><circle cx="24" cy="19" r="8"/><circle cx="46" cy="24" r="8"/><circle cx="69" cy="15" r="8"/></g>
+    <g fill="#c94f00"><circle cx="13" cy="13" r="3"/><circle cx="35" cy="23" r="3"/><circle cx="57" cy="21" r="3"/></g>
+    <g fill="#f08a00"><circle cx="24" cy="19" r="3"/><circle cx="46" cy="24" r="3"/><circle cx="69" cy="15" r="3"/></g>
+  </pattern></defs>
+  <rect width="100%" height="58" fill="url(#t)"/><rect width="100%" height="5" fill="#c8102e"/>
+</svg>
+
+<div class="room">
+  <header>
+    <div class="board"><h1>Desi browser games</h1></div>
+    <p>Free hai, kuch install nahi karna. <span>Phone aur computer dono par khelo.</span></p>
+  </header>
+
+  <div class="set" id="set">
+    <svg class="ant" viewBox="0 0 200 56" aria-hidden="true"><path d="M100 54L22 6M100 54l74-46" stroke="#4a4048" stroke-width="4" stroke-linecap="round"/><circle cx="22" cy="6" r="5" fill="#c8102e"/><circle cx="174" cy="8" r="5" fill="#c8102e"/><path d="M76 56q24-24 48 0z" fill="#2b1509"/></svg>
+    <div class="tv">
+      <a class="scr" id="scr" href="monsoon.html"><span class="osd" id="osd" aria-hidden="true">CH 1</span><canvas id="nz" width="120" height="75" aria-hidden="true"></canvas></a>
+      <div class="panel">
+        <button id="ch" type="button" aria-label="Agla game"><i></i>Channel</button>
+        <button id="snd" type="button"><i></i><span id="sndT">Awaaz</span></button>
+        <span class="grill"></span>
+      </div>
+    </div>
+    <div class="con" aria-hidden="true"><span>6 in 1</span><b></b></div>
+  </div>
+
+  <section class="info" aria-live="polite">
+    <h2 id="nm">Monsoon GT</h2>
+    <p id="ds"></p>
+    <a class="go" id="go" href="monsoon.html">Khelo</a>
+    <div class="more">
+      <button class="luck" id="luck" type="button">Koi bhi chala do</button>
+      <p class="note" id="rec"></p>
+    </div>
+  </section>
+</div>
+
+<main class="shelf">
+<ul class="row" id="row">
+<li><a class="cas" href="monsoon.html" data-m="monsoon.mp4" data-w="#5fb4f0" data-d="#1d5f9e" data-b="3D race khelo" style="--c:#2b7fc9">
+  <span class="art"><img src="monsoon-preview.jpg" alt="" style="object-position:50% 80%"></span><h3>Monsoon GT</h3>
+  <p>Realistic 3D car race. Geeli ghat road, samundar kinare sunset, 5 rivals. Mod par brake, seedhe par nitro.</p></a></li>
+<li><a class="cas" href="baoli.html" data-m="baoli.mp4" data-w="#f58fc0" data-d="#7d1c5c" data-b="Baoli mein utro" style="--c:#c22a7c">
+  <span class="art"><img src="baoli-preview.jpg" alt="" style="transform:scale(1.75);transform-origin:44% 100%"></span><h3>Baoli ka Raaz</h3>
+  <p>Arcade adventure, 10 level aur 2 boss. Pagdi ko rassi bana kar jhoolo, naag se bacho, gaon ka paani wapas lao.</p></a></li>
+<li><a class="cas" href="highway.html" data-m="highway.gif" data-w="#4fc9be" data-d="#0c6463" data-b="Race khelo" style="--c:#12908b">
+  <span class="art"><svg viewBox="0 0 600 392" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#1a8fa3"/><stop offset="1" stop-color="#ffdca6"/></linearGradient></defs>
     <path fill="url(#s)" d="M0 0h600v210H0z"/><circle cx="420" cy="95" r="52" fill="#fff1c4"/>
     <path fill="#e79a94" d="M0 210v-40q90-50 180 0t170-10 250 10v40z"/><path fill="#e9ab5b" d="M0 208h600v320H0z"/>
@@ -68,11 +188,10 @@ a:focus-visible{outline:4px solid #fff;outline-offset:-6px}
     <path fill="#20151d" d="M208 340h38v36h-38zM354 340h38v36h-38z"/><path fill="#8f0f3c" d="M252 298l18-34h60l18 34z"/><path fill="#7fc3cf" d="M263 296l13-25h48l13 25z"/>
     <rect x="202" y="296" width="196" height="62" rx="18" fill="#d81e5b"/><rect x="202" y="328" width="196" height="30" rx="10" fill="#8f0f3c"/><rect x="212" y="276" width="176" height="11" rx="5" fill="#d81e5b"/>
     <path fill="#fff4dc" d="M284 262h12v66h-12zM304 262h12v66h-12z"/><path fill="#ff3b3b" d="M214 306h36v14h-36zM350 306h36v14h-36z"/><rect x="268" y="334" width="64" height="18" rx="3" fill="#ffd84a"/>
-  </svg><img data-src="highway.gif" alt="" width="600" height="400"></span>
-  <div><h2>Highway Raja</h2><p>5 sheher, 10 level, 5 gaadiyan. Truck se bacho, chai uthao, nitro maaro.</p><b>Race khelo</b></div>
-</a>
-<a class="k" href="kabadi.html">
-  <span><svg viewBox="0 0 600 392" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  </svg></span><h3>Highway Raja</h3>
+  <p>5 sheher, 10 level, 5 gaadiyan. Truck se bacho, chai uthao, nitro maaro.</p></a></li>
+<li><a class="cas" href="kabadi.html" data-m="kabadi.gif" data-w="#ff9f55" data-d="#8f3a12" data-b="Dhandha shuru karo" style="--c:#e0661c">
+  <span class="art"><svg viewBox="0 0 600 392" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <path fill="#ffc979" d="M0 0h600v520H0z"/><path fill="#f0a65a" d="M0 110h70V60h80v50h60V80h90v30h70V40h90v70h60V75h80v220H0z"/>
     <path fill="#b9603a" d="M0 255h600v265H0z"/><path fill="#d98a55" d="M0 255h600v14H0z"/>
     <ellipse cx="300" cy="376" rx="190" ry="10" fill="#3a0a22" opacity=".35"/>
@@ -85,11 +204,10 @@ a:focus-visible{outline:4px solid #fff;outline-offset:-6px}
     <path fill="#1f8a8c" d="M110 255h350v44H110z"/><path fill="#ffc53a" d="M110 255h350v9H110z"/><path stroke="#5a2536" stroke-width="10" stroke-linecap="round" d="M460 272l70-32"/>
     <g fill="none" stroke="#3a2a30" stroke-width="9"><circle cx="185" cy="330" r="42"/><circle cx="385" cy="330" r="42"/></g>
     <path stroke="#3a2a30" stroke-width="4" d="M185 290v80M145 330h80M385 290v80M345 330h80"/>
-  </svg><img data-src="kabadi.gif" alt="" width="600" height="400"></span>
-  <div><h2>Kabadi Raja</h2><p>Dukanon se kabad khareedo, factory mein becho, apna dhandha badhao.</p><b>Dhandha shuru karo</b></div>
-</a>
-<a class="m" href="mummy.html">
-  <span><svg viewBox="0 0 600 392" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  </svg></span><h3>Kabadi Raja</h3>
+  <p>Dukanon se kabad khareedo, factory mein becho, apna dhandha badhao.</p></a></li>
+<li><a class="cas" href="mummy.html" data-m="mummy.gif" data-w="#ffc53a" data-d="#4a2378" data-b="Phone uthao" style="--c:#6b35a8">
+  <span class="art"><svg viewBox="0 0 600 392" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <path fill="#2f9d8f" d="M0-140h600v480H0z"/><path fill="#16625f" d="M0 240h600v100H0z"/><path fill="#d9694a" d="M0 336h600v60H0z"/>
     <!-- darwaza aur mummy -->
     <path fill="#5a2a18" d="M118 26h150v312H118z"/><path fill="#ffd27a" d="M130 38h126v300H130z"/>
@@ -112,11 +230,10 @@ a:focus-visible{outline:4px solid #fff;outline-offset:-6px}
     <circle cx="383" cy="179" r="5" fill="#23122b"/><circle cx="417" cy="179" r="5" fill="#23122b"/><circle cx="393" cy="252" r="5" fill="#23122b"/><rect x="394" y="348" width="26" height="8" rx="4" fill="#ffc53a"/>
     <!-- udti chappal -->
     <g transform="translate(312 104) rotate(28)"><path fill="#d81e5b" stroke="#23122b" stroke-width="3" d="M-34-10q-4-6 16-4 24 3 42-1 18 2 18 15T24 15Q6 11-18 14q-20 2-16-4 3-10 0-20z"/><path fill="none" stroke="#ffc53a" stroke-width="6" stroke-linecap="round" d="M-4-13L24 0-4 13"/></g>
-  </svg><img data-src="mummy.gif" alt="" width="600" height="400"></span>
-  <div><h2>Mummy Aa Gayi!</h2><p>Chupke se reels dekho. Handle ghoome to phone chhupao, warna chappal!</p><b>Phone uthao</b></div>
-</a>
-<a class="d" href="dhaayn.html">
-  <span><svg viewBox="0 0 600 392" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  </svg></span><h3>Mummy Aa Gayi!</h3>
+  <p>Chupke se reels dekho. Handle ghoome to phone chhupao, warna chappal!</p></a></li>
+<li><a class="cas" href="dhaayn.html" data-m="dhaayn.gif" data-w="#ff8173" data-d="#1a2547" data-b="Gundon ko bhagao" style="--c:#2c3d73">
+  <span class="art"><svg viewBox="0 0 600 392" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <path fill="#ff9e5e" d="M0-140h600v400H0z"/><circle cx="478" cy="52" r="34" fill="#ffe9b8"/><path fill="#e08a55" d="M0 40h90V10h80v30h260V0h90v40h80v80H0z"/>
     <path fill="#e9a15b" d="M0 92h600v200H0z"/><path fill="#ffc98d" d="M0 86h600v10H0z"/><path fill="#c99a6b" d="M0 276h600v120H0z"/>
     <g stroke="#141a30" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
@@ -132,19 +249,102 @@ a:focus-visible{outline:4px solid #fff;outline-offset:-6px}
     <path fill="#c08347" stroke="#141a30" stroke-width="5" d="M196 296h244v110H196z"/><path fill="none" stroke="#8f5c2d" stroke-width="13" d="M206 306l224 90M196 306h244"/>
     <g transform="translate(26)"><path fill="#ffc53a" stroke="#141a30" stroke-width="5" stroke-linejoin="round" d="M498 118l16 34 36-12-12 36 34 16-34 16 12 36-36-12-16 34-16-34-36 12 12-36-34-16 34-16-12-36 36 12z"/><circle cx="498" cy="192" r="20" fill="#fff"/>
     <path fill="#59637f" stroke="#141a30" stroke-width="5" stroke-linejoin="round" d="M478 222h40v170h-40z"/><path fill="#c98a5b" stroke="#141a30" stroke-width="5" d="M454 336q2-28 44-26 42-2 44 26v70h-88z"/></g>
-  </svg><img data-src="dhaayn.gif" alt="" width="600" height="400"></span>
-  <div><h2>Dhaayn Dhaayn!</h2><p>Filmy gun fight. 5 level, 5 boss. Tap karke maaro, chhup ke bacho.</p><b>Gundon ko bhagao</b></div>
-</a>
+  </svg></span><h3>Dhaayn Dhaayn!</h3>
+  <p>Filmy gun fight. 5 level, 5 boss. Tap karke maaro, chhup ke bacho.</p></a></li>
+</ul>
 </main>
-<footer id="visits" hidden></footer>
+<footer><span id="visits" hidden></span></footer>
+
 <script>
-// Gameplay GIF tabhi load hoti hai jab card screen par aaye. Data saver ya kam animation wale ko tasveer hi dikhti hai.
-(function(){
-  var im=document.querySelectorAll('main img,main video'),c=navigator.connection;
-  if(c&&c.saveData||matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
-  var o=new IntersectionObserver(function(l){l.forEach(function(e){if(!e.isIntersecting)return;var i=e.target;o.unobserve(i);if(i.play){i.src=i.dataset.src;i.muted=true;var p=i.play();if(p)p.catch(function(){});return}i.onload=function(){i.className='on'};i.src=i.dataset.src})},{rootMargin:'120px'});
-  im.forEach(function(i){o.observe(i)});
-})();
+{
+const $=i=>document.getElementById(i),cas=[...document.querySelectorAll('.cas')],root=document.documentElement;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,save=navigator.connection&&navigator.connection.saveData;
+let cur=-1,spin=0,nzT=0,ac,mute=false;
+try{mute=localStorage.getItem('desi-mute')==='1'}catch(e){}
+
+// Player ka apna record: har game apna record isi browser mein rakhta hai
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const time=s=>(s/60|0)+':'+(s%60<10?'0':'')+(s%60).toFixed(1);
+const REC=[
+  ()=>{const t=[0,1,2].map(i=>+get('mgt-best'+i)).filter(x=>x>0);return t.length&&'Tumhara best time: '+time(Math.min(...t))},
+  ()=>{const n=Object.keys((get('baoli')||{}).d||{}).length;return n&&`Tumne 10 mein se ${n} level paar kiye`},
+  ()=>{const l=get('hraja-lv'),n=Array.isArray(l)?l.filter(p=>p>0&&p<4).length:0;return n&&`Tumne 10 mein se ${n} level jeete`},
+  ()=>{const s=get('kabadi-raja-v1');return s&&s.money>=0&&`Tumhari kamai: ₹${Math.round(s.money).toLocaleString('en-IN')}, din ${s.day}`},
+  ()=>{const b=+get('mummy.best');return b>0&&'Tumhara best score: '+b.toLocaleString('en-IN')},
+  ()=>{const l=get('dhaayn-st'),n=Array.isArray(l)?l.reduce((a,b)=>a+(b|0),0):0;return n&&`Tumhare 15 mein se ${n} star`}
+];
+
+// Chhoti awaazein: cassette ki khat aur TV ki sarsar
+function snd(k){
+  if(mute)return;
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+    const t=ac.currentTime,g=ac.createGain();g.connect(ac.destination);
+    if(k==='tick'){const o=ac.createOscillator();o.type='square';o.frequency.value=520;g.gain.setValueAtTime(.04,t);g.gain.exponentialRampToValueAtTime(.001,t+.06);o.connect(g);o.start(t);o.stop(t+.07);return}
+    const b=ac.createBuffer(1,ac.sampleRate*.3,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    const n=ac.createBufferSource();n.buffer=b;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);n.connect(g);n.start(t);
+    const o=ac.createOscillator(),h=ac.createGain();o.frequency.setValueAtTime(170,t);o.frequency.exponentialRampToValueAtTime(55,t+.12);h.gain.setValueAtTime(.25,t);h.gain.exponentialRampToValueAtTime(.001,t+.14);o.connect(h);h.connect(ac.destination);o.start(t);o.stop(t+.15);
+  }catch(e){}
+}
+function noise(on){
+  clearInterval(nzT);$('scr').classList.toggle('noise',on);if(!on)return;
+  const c=$('nz').getContext('2d'),im=c.createImageData(120,75);
+  const f=()=>{for(let i=0;i<im.data.length;i+=4){im.data[i]=im.data[i+1]=im.data[i+2]=50+Math.random()*120;im.data[i+3]=255}c.putImageData(im,0,0)};
+  f();nzT=setInterval(f,60);
+}
+function mark(i){
+  const a=cas[i];cas.forEach((x,j)=>j===i?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'));
+  root.style.setProperty('--wall',a.dataset.w);root.style.setProperty('--dado',a.dataset.d);
+  document.querySelector('meta[name=theme-color]').content=a.dataset.w;
+  $('ch').style.setProperty('--r',i*60+'deg');$('osd').textContent='CH '+(i+1);
+}
+function show(i,quiet){
+  i=(i+cas.length)%cas.length;if(i===cur)return;cur=i;mark(i);
+  const a=cas[i],s=$('scr'),url=a.getAttribute('href');
+  $('nm').textContent=a.querySelector('h3').textContent;$('ds').textContent=a.querySelector('p').textContent;
+  $('go').textContent=a.dataset.b;$('go').href=s.href=url;s.setAttribute('aria-label',$('nm').textContent+' khelo');
+  const rec=REC[i]();$('rec').textContent=rec||'Abhi tak nahi khela? Pehla record banao!';$('rec').classList.toggle('none',!rec);
+  $('set').style.setProperty('--c',getComputedStyle(a).getPropertyValue('--c'));
+  s.querySelectorAll('.pic,.live').forEach(x=>x.remove());
+  const pic=a.querySelector('.art').firstElementChild.cloneNode(true);pic.classList.add('pic');pic.style.transform='';s.prepend(pic);
+  if(!quiet){try{history.replaceState(null,'','#'+url.replace('.html',''))}catch(e){}snd('in');$('set').classList.remove('drop');void $('set').offsetWidth;$('set').classList.add('drop')}
+  if(calm||save)return;
+  // Sirf chune hue game ka gameplay load hota hai
+  if(!quiet){noise(true);setTimeout(()=>{if(cur===i)noise(false)},380)}
+  const vid=/mp4$/.test(a.dataset.m),m=document.createElement(vid?'video':'img');
+  m.className='live'+(vid?'':' gif');
+  const on=()=>m.classList.add('on');
+  if(vid){m.muted=m.loop=m.playsInline=true;m.onplaying=on;m.src=a.dataset.m;const p=m.play();if(p)p.catch(()=>{})}
+  else{m.alt='';m.onload=on;m.src=a.dataset.m}
+  pic.after(m);
+}
+function stop(){clearTimeout(spin);spin=0}
+cas.forEach((a,i)=>a.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||i===cur&&!spin)return; // TV par laga hua game dobara dabao to khul jata hai
+  e.preventDefault();stop();show(i);if(cur===i)mark(i);
+  const r=$('set').getBoundingClientRect();if(r.top<-60)scrollTo({top:0,behavior:calm?'auto':'smooth'});
+}));
+$('ch').onclick=()=>{stop();show(cur+1)};
+const sndUI=()=>{$('snd').style.setProperty('--r',mute?'-130deg':'40deg');$('sndT').textContent=mute?'Awaaz off':'Awaaz on'};
+$('snd').onclick=()=>{mute=!mute;try{localStorage.setItem('desi-mute',mute?'1':'0')}catch(e){}sndUI();snd('tick')};
+$('luck').onclick=()=>{
+  if(spin)return;
+  const to=(cur+1+Math.floor(Math.random()*(cas.length-1)))%cas.length;
+  if(calm)return show(to);
+  let left=cas.length+(to-cur+cas.length)%cas.length,k=cur;
+  const step=()=>{k=(k+1)%cas.length;left--;mark(k);snd('tick');if(left)spin=setTimeout(step,70+Math.max(0,7-left)*38);else spin=setTimeout(()=>{spin=0;show(to)},260)};
+  step();
+};
+addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d&&!e.altKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();stop();show(cur+d)}});
+// Phone par TV ko swipe karke game badlo
+let x0=0,y0=0;
+$('scr').addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+$('scr').addEventListener('touchend',e=>{const t=e.changedTouches[0],x=t.clientX-x0;if(Math.abs(x)>45&&Math.abs(x)>Math.abs(t.clientY-y0)*1.5){e.preventDefault();stop();show(cur+(x<0?1:-1))}});
+// Game se wapas aane par wahi cassette lagi mile aur record naya ho
+addEventListener('pageshow',e=>{const r=e.persisted&&cur>=0&&REC[cur]();if(r){$('rec').textContent=r;$('rec').classList.remove('none')}});
+sndUI();
+show(Math.max(0,cas.findIndex(a=>'#'+a.getAttribute('href').replace('.html','')===location.hash)),true);
+}
 </script>
 <script>
 // Kul visits tabhi dikhte hain jab itne ho jayein. Turant dikhana ho to 0 kar do.
