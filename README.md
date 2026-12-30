@@ -8,7 +8,7 @@
 
 ### [▶️ Abhi khelo: rohitgta77.github.io/games](https://rohitgta77.github.io/games/)
 
-[🏎️ Monsoon GT](#monsoon-gt) · [🏁 Highway Raja](#-highway-raja) · [🛒 Kabadi Raja](#-kabadi-raja) · [😱 Mummy Aa Gayi!](#-mummy-aa-gayi) · [💥 Dhaayn Dhaayn!](#-dhaayn-dhaayn)
+[🏎️ Monsoon GT](#monsoon-gt) · [🪔 Baoli ka Raaz](#baoli-ka-raaz) · [🏁 Highway Raja](#-highway-raja) · [🛒 Kabadi Raja](#-kabadi-raja) · [😱 Mummy Aa Gayi!](#-mummy-aa-gayi) · [💥 Dhaayn Dhaayn!](#-dhaayn-dhaayn)
 
 </div>
 
@@ -32,6 +32,27 @@ Realistic 3D car race. Baarish ke baad ki geeli ghat road, samundar kinare sunse
 Game atke to menu mein Graphics ko **Low** karo. Is game ko chalne ke liye internet chahiye.
 
 ### [▶️ Monsoon GT khelo](https://rohitgta77.github.io/games/monsoon.html)
+
+---
+
+<a id="baoli-ka-raaz"></a>
+
+## 🪔 Baoli ka Raaz
+
+<a href="https://rohitgta77.github.io/games/baoli.html"><img src="baoli-preview.jpg" alt="Laal pagdi se kade par jhoolta Veeru, peeche registan ka kila" width="100%"></a>
+
+Arcade adventure. Gaon ka paani sookh gaya hai. Veeru apni lambi pagdi ko rassi aur chaabuk bana kar purani baoli mein utarta hai.
+
+**10 level, 2 boss, 30 chhupe diye:** Registan, jungle ka mandir aur baoli ki gehraai.
+
+| Button | Kaam |
+|---|---|
+| `Arrow` / `A D` | Chalo |
+| `Space` | Koodo (daba ke rakho to zyada ooncha) |
+| `X` | Pagdi: kade se jhoolo ya dushman ko maaro |
+| `P` / `M` | Pause / sound |
+
+### [▶️ Baoli ka Raaz khelo](https://rohitgta77.github.io/games/baoli.html)
 
 ---
 
@@ -119,6 +140,7 @@ Har game ek hi HTML file hai: seedha HTML, CSS aur JavaScript. Koi build step na
 |---|---|
 | [`index.html`](index.html) | Home page |
 | [`monsoon.html`](monsoon.html) | Monsoon GT |
+| [`baoli.html`](baoli.html) | Baoli ka Raaz |
 | [`highway.html`](highway.html) | Highway Raja |
 | [`kabadi.html`](kabadi.html) | Kabadi Raja |
 | [`mummy.html`](mummy.html) | Mummy Aa Gayi! |
