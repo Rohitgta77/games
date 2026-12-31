@@ -134,7 +134,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   <h1 class="logo">Noida <b>Drive</b></h1>
   <p id="mtx">You are Kabir. A builder sold your mother a flat that was never built. Get in a car and get it back.</p>
   <div class="rowb"><button class="btn" id="play">Play</button><button class="btn b2" id="fresh">New game</button><button class="btn b2" id="opt">Controls and settings</button></div>
-  <p style="font-size:12px;opacity:.75;margin-top:12px">Roads, lanes and building outlines: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit">© OpenStreetMap contributors</a>, via OpenMapTiles and OpenFreeMap. The story and all characters are fictional.</p>
+  <p style="font-size:12px;opacity:.75;margin-top:12px">Roads, lanes and building outlines: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit">© OpenStreetMap contributors</a>, via OpenMapTiles and OpenFreeMap. The story and all characters are fictional.<span id="vcr"></span></p>
 </div>
 <div id="pause" class="hide"><div class="sheet">
   <h2>Paused</h2>
@@ -1806,8 +1806,12 @@ let cutOn=0,CUT=null,voT=0,voN=0;
 const VCH={Kabir:['m',.95,1.02],Bunty:['m',1.12,1.1],Amma:['f',.92,.88],'RJ Meher':['f',1.22,1.08],Bhatti:['m',.62,.9],Khurana:['m',.75,.94],Saxena:['m',.84,.92],'ACP Nalini':['f',1.02,1],Papa:['m',.7,.84],Goon:['m',.7,1.12],Guard:['m',.8,1.05]};
 let vHi=null;const voList=()=>{try{const l=speechSynthesis.getVoices();vHi=l.length?l.filter(v=>/^hi/i.test(v.lang)):null}catch(e){vHi=[]}};
 if('speechSynthesis'in window){voList();try{speechSynthesis.addEventListener('voiceschanged',voList)}catch(e){}}
-function voStop(){voT=0;voN++;try{speechSynthesis.cancel()}catch(e){}}
-function VO(who,h){if(window.NNT||!('speechSynthesis'in window)||SET.s<=0)return;if(!vHi)voList();if(!vHi||!vHi.length){if(vHi&&!VO.w){VO.w=1;note('No Hindi voice on this device. Subtitles are on')}return}
+/* recorded voices, one file made with voice-maker.html. Without it the device's own Hindi voice speaks */
+let VOX=null,voA=null;const vk=(w,h)=>{let a=2166136261;for(const c of(w==='Meher'?'RJ Meher':w)+'|'+h){a^=c.codePointAt(0);a=Math.imul(a,16777619)}return(a>>>0).toString(36)};
+if(location.protocol!=='file:')setTimeout(()=>fetch('noida-voice.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v){VOX=j.v;const e=$('vcr');if(e&&j.by)e.textContent=' Voices made with '+j.by+'.'}}).catch(()=>{}),1500);
+function voPlay(q){voStop();const a=voA=new Audio('data:audio/mpeg;base64,'+q),id=voN;voT=9;a.volume=Math.min(1,SET.s*1.25);a.onloadedmetadata=()=>{if(id===voN&&isFinite(a.duration))voT=a.duration+.3};a.onended=a.onerror=()=>{if(id===voN)voT=.12};a.play().catch(()=>{if(id===voN)voT=0})}
+function voStop(){voT=0;voN++;if(voA){voA.onended=voA.onerror=null;voA.pause();voA=null}try{speechSynthesis.cancel()}catch(e){}}
+function VO(who,h){const rq=VOX&&!window.NNT&&SET.s>0&&VOX[vk(who,h)];if(rq){voPlay(rq);return}if(window.NNT||!('speechSynthesis'in window)||SET.s<=0)return;if(!vHi)voList();if(!vHi||!vHi.length){if(vHi&&!VO.w){VO.w=1;note('No Hindi voice on this device. Subtitles are on')}return}
   const c=VCH[who]||['m',.9,1],fem=v=>/kalpana|swara|lekha|google|female|neerja|ananya|aarti|kavya/i.test(v.name),nat=v=>/natural|online/i.test(v.name)?-2:0,want=vHi.filter(v=>fem(v)===(c[0]==='f')).sort((a,b)=>nat(a)-nat(b)),pool=want.length?want:vHi,N=nat(pool[0])<0,v=N?pool.filter(v=>nat(v)<0)[(who.length*7)%Math.min(pool.filter(v=>nat(v)<0).length,2)]:pool[(who.length*7)%Math.min(pool.length,2)]||pool[0],u=new SpeechSynthesisUtterance(h.replace(/\.\.\./g,'। ').replace(/^[।\s]+/,'')),id=++voN;
   /* feeling: slow and low when sad, quick and high when shouting. Human-sounding voices are bent less, so they stay human */
   const md=cutOn&&CUT?CUT.m:'',ex=/!/.test(h),qs=/\?/.test(h),sl=/\.\.\./.test(h),k=N?.4:1,fr=(md==='sad'?.9:md==='tense'?.98:1)*(ex?1.08:1)*(sl?.88:1),fp=(md==='sad'?.94:1)*(ex?1.1:1)*(qs?1.04:1)*(sl?.95:1)*(1+(R0()-.5)*.05);
@@ -2353,8 +2357,8 @@ function tyres(v,s,c,so,dt){if(v!==PL.car)return;const V=spd(v),f=so?0:clamp(Mat
   if(SKD.d){SKD.d=0;SKD.m.geometry.attributes.position.needsUpdate=SKD.m.geometry.attributes.aA.needsUpdate=true}}
 const show=(id,on)=>$(id).classList.toggle('hide',!on);
 function unlock(){wasLock=false;if(document.pointerLockElement)document.exitPointerLock()}
-function pause(){if(mode!=='play')return;try{speechSynthesis.pause()}catch(e){}mode='pause';paused=true;unlock();save();show('pause',1);show('abort',mission&&!mission.free);$('stat').textContent=`Missions ${Math.min(SAVE.n,MS.length)} of ${MS.length}. Golden cassettes ${SAVE.cas.length} of ${CAS.length}.${SAVE.race?' Best race '+SAVE.race.toFixed(1)+' s.':''} Your progress is saved in this browser.`;$('res').textContent=started?'Resume':'Back'}
-function resume(){try{speechSynthesis.resume()}catch(e){}show('pause',0);if(!started){mode='menu';show('menu',1);return}mode='play';paused=false;audio()}
+function pause(){if(mode!=='play')return;try{speechSynthesis.pause()}catch(e){}if(voA)voA.pause();mode='pause';paused=true;unlock();save();show('pause',1);show('abort',mission&&!mission.free);$('stat').textContent=`Missions ${Math.min(SAVE.n,MS.length)} of ${MS.length}. Golden cassettes ${SAVE.cas.length} of ${CAS.length}.${SAVE.race?' Best race '+SAVE.race.toFixed(1)+' s.':''} Your progress is saved in this browser.`;$('res').textContent=started?'Resume':'Back'}
+function resume(){try{speechSynthesis.resume()}catch(e){}if(voA)voA.play().catch(()=>{});show('pause',0);if(!started){mode='menu';show('menu',1);return}mode='play';paused=false;audio()}
 function openMap(){mode='map';paused=true;unlock();show('map',1);bigMap()}function closeMap(){show('map',0);mode='play';paused=false}
 $('res').onclick=resume;$('mapb').onclick=()=>{if(!started)return;show('pause',0);openMap()};$('mapx').onclick=closeMap;$('abort').onclick=()=>{resume();failM('You called it off')};
 $('opt').onclick=()=>{show('menu',0);mode='play';pause()};
