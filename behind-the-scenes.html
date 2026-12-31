@@ -140,7 +140,7 @@ const D=[
 ];
 LK.back={...LK.day,d:V(-.35,.7,.62),i:2.2,a:.75};
 /* ---------- words for each example: title, summary, how it works, cost, status ---------- */
-const LIVE='Used in Noida Drive',NEXT='Built for the next Noida Drive update',NOT='Tested, not used in the game';
+const LIVE='Used in Noida Drive',NEXT='Used in Noida Drive',NOT='Tested, not used in the game';
 const TXT={
 'Bloom':['Bloom','Very bright light spills softly into the pixels around it, the way it does in a real lens.','The scene is rendered in high dynamic range, so a lamp can be many times brighter than white paint. A pass keeps only the pixels above a brightness threshold, shrinks and blurs them over four smaller buffers, then adds the result back.','Low. The blur runs on small buffers, so most of the work touches a fraction of the pixels.',NEXT],
 'Volumetric fog':['Volumetric fog','Haze that sunlight can pass through, so trees and buildings cast visible shafts of light.','For every pixel, a ray is marched from the camera to the surface found in the depth buffer. Each step adds haze that thins with height, and checks the sun’s shadow map to see whether that point in the air is lit. Dithering hides the small number of steps.','Medium to high. In the game it runs at reduced resolution and is switched off on low quality.',NEXT],
