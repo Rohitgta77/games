@@ -8,32 +8,9 @@
 
 ### [▶️ Abhi khelo: rohitgta77.github.io/games](https://rohitgta77.github.io/games/)
 
-[🏎️ Monsoon GT](#monsoon-gt) · [🚗 Noida Drive](#noida-drive) · [🪔 Baoli ka Raaz](#baoli-ka-raaz) · [🏁 Highway Raja](#-highway-raja) · [🛒 Kabadi Raja](#-kabadi-raja) · [😱 Mummy Aa Gayi!](#-mummy-aa-gayi) · [💥 Dhaayn Dhaayn!](#-dhaayn-dhaayn)
+[🚗 Noida Drive](#noida-drive) · [🏎️ Monsoon GT](#monsoon-gt) · [🪔 Baoli ka Raaz](#baoli-ka-raaz) · [🏁 Highway Raja](#-highway-raja) · [🛒 Kabadi Raja](#-kabadi-raja) · [😱 Mummy Aa Gayi!](#-mummy-aa-gayi) · [💥 Dhaayn Dhaayn!](#-dhaayn-dhaayn)
 
 </div>
-
----
-
-<a id="monsoon-gt"></a>
-
-## 🏎️ Monsoon GT
-
-<a href="https://rohitgta77.github.io/games/monsoon.html"><img src="monsoon-preview.jpg" alt="Raat ki baarish aur bijli mein Delhi ki sadak par nitro lagati sports car" width="100%"></a>
-
-Realistic 3D car race. 10 level, 10 jagah: Chennai, Konkan, Mumbai, Lonavala, Jaipur, Manali, Dwarka, Hyderabad, Ladakh aur Delhi. Kahin toofan aur bijli, kahin barf, kahin samundar ke neeche ka raasta. Takkar par kaach toot-ta hai, darwaze, bonnet aur bumper gir jaate hain, aur bahut zor ki takkar par chaaron tyre alag ho jaate hain.
-
-7 gaadiyan hain, jo level jeetne par khulti hain. Raste mein nitro, tunnel aur rukawatein milti hain, aur takkar par gaadi par scratch aate hain. Game English mein hai.
-
-| Button | Kaam |
-|---|---|
-| `Arrow` / `W A S D` | Gas, brake, mudna |
-| `Space` | Nitro |
-| `C` | Camera badlo |
-| `P` / `M` | Pause / sound |
-
-Game atke to menu mein Graphics ko **Low** karo. Is game ko chalne ke liye internet chahiye.
-
-### [▶️ Monsoon GT khelo](https://rohitgta77.github.io/games/monsoon.html)
 
 ---
 
@@ -58,6 +35,29 @@ Game atke to menu mein Graphics ko **Low** karo. Is game ko chalne ke liye inter
 Phone par button screen par aate hain. Game English mein hai aur internet chahiye. Atke to Graphics ko **Low** karo.
 
 ### [▶️ Noida Drive khelo](https://rohitgta77.github.io/games/noida.html)
+
+---
+
+<a id="monsoon-gt"></a>
+
+## 🏎️ Monsoon GT
+
+<a href="https://rohitgta77.github.io/games/monsoon.html"><img src="monsoon-preview.jpg" alt="Raat ki baarish aur bijli mein Delhi ki sadak par nitro lagati sports car" width="100%"></a>
+
+Realistic 3D car race. 10 level, 10 jagah: Chennai, Konkan, Mumbai, Lonavala, Jaipur, Manali, Dwarka, Hyderabad, Ladakh aur Delhi. Kahin toofan aur bijli, kahin barf, kahin samundar ke neeche ka raasta. Takkar par kaach toot-ta hai, darwaze, bonnet aur bumper gir jaate hain, aur bahut zor ki takkar par chaaron tyre alag ho jaate hain.
+
+7 gaadiyan hain, jo level jeetne par khulti hain. Raste mein nitro, tunnel aur rukawatein milti hain, aur takkar par gaadi par scratch aate hain. Game English mein hai.
+
+| Button | Kaam |
+|---|---|
+| `Arrow` / `W A S D` | Gas, brake, mudna |
+| `Space` | Nitro |
+| `C` | Camera badlo |
+| `P` / `M` | Pause / sound |
+
+Game atke to menu mein Graphics ko **Low** karo. Is game ko chalne ke liye internet chahiye.
+
+### [▶️ Monsoon GT khelo](https://rohitgta77.github.io/games/monsoon.html)
 
 ---
 
@@ -165,8 +165,8 @@ Har game ek hi HTML file hai: seedha HTML, CSS aur JavaScript. Koi build step na
 | File | Kya hai |
 |---|---|
 | [`index.html`](index.html) | Home page |
-| [`monsoon.html`](monsoon.html) | Monsoon GT |
 | [`noida.html`](noida.html) | Noida Drive |
+| [`monsoon.html`](monsoon.html) | Monsoon GT |
 | [`baoli.html`](baoli.html) | Baoli ka Raaz |
 | [`highway.html`](highway.html) | Highway Raja |
 | [`kabadi.html`](kabadi.html) | Kabadi Raja |
