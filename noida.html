@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>Noida Drive: open-world 3D city game</title>
-<meta name="description" content="Noida Drive is a free open-world 3D browser game. Drive real roads and lanes within 10 km of Sector 132, play a 15 mission story with Hindi dialogue and outrun the police. Works on phone and computer.">
+<meta name="description" content="Noida Drive is a free open-world 3D browser game. Drive real roads and lanes within 10 km of Sector 132, play a 16 mission story with Hindi dialogue and outrun the police. Works on phone and computer.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#191c20">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Noida Drive: open-world 3D city game">
-<meta property="og:description" content="Drive the real roads of Noida, 10 km in every direction, with a 15 mission story and Hindi dialogue. Free to play, nothing to install.">
+<meta property="og:description" content="Drive the real roads of Noida, 10 km in every direction, with a 16 mission story and Hindi dialogue. Free to play, nothing to install.">
 <meta property="og:url" content="https://rohitgta77.github.io/games/noida.html">
 <meta property="og:image" content="https://rohitgta77.github.io/games/noida-preview.jpg">
 <meta property="og:image:width" content="1200">
@@ -1088,16 +1088,16 @@ function props(dt){for(let i=falling.length-1;i>=0;i--){const f=falling[i];f.t+=
   if(f.t>25&&hyp(f.o.x-PL.x,f.o.z-PL.z)>120){f.o.dead=0;falling.splice(i,1);if(f.o.lamp!=null){const L=LAMPS[f.o.lamp];setI(lampI,f.o.lamp,TRS(L[0],.12,L[1],0,L[2],0));haG.attributes.position.setY(f.o.lamp,7.5);haG.attributes.position.needsUpdate=true;setI(cones,f.o.lamp,TRS(L[0]+Math.sin(L[2])*2.7,7.45,L[1]+Math.cos(L[2])*2.7))}}}}
 function carWorld(v){const T=v.T,s=Math.sin(v.h),c=Math.cos(v.h),r=T.W/2;
   for(const o of offs(T)){const X=v.x+s*o*T.L,Z=v.z+c*o*T.L,h=touch(X,Z,r+.05);if(!h)continue;const vn=-(v.vx*h.nx+v.vz*h.nz);
-    if(h.o.prop&&!h.o.pole&&spd(v)>5){knock(h.o,v.vx,v.vz);v.vx*=.9;v.vz*=.9;v.vp+=.3;if(v===PL.car){sfx('clank',.6);shake=Math.max(shake,.15)}continue}if(h.o.pole&&spd(v)>2)continue;
+    if(h.o.prop&&!h.o.pole&&spd(v)>5){knock(h.o,v.vx,v.vz);v.vx*=.9;v.vz*=.9;v.vp+=.3;if(v===PL.car){sfx('clank',.6);shake=Math.max(shake,.15);bmpHit('wall',7)}continue}if(h.o.pole&&spd(v)>2)continue;
     v.x+=h.nx*h.d;v.z+=h.nz*h.d;if(vn>0){v.vx+=h.nx*vn*1.18;v.vz+=h.nz*vn*1.18;const side=h.nx*c-h.nz*s;v.w+=side*Math.sign(o||.001)*Math.min(vn,12)*.12;const k=1-Math.min(.25,vn*.012);v.vx*=k;v.vz*=k;v.vp+=(o>0?1:-1)*Math.min(vn,14)*.06;v.hitW=vn;
-      if(vn>4&&v.near){sparks(X-h.nx*r,.6,Z-h.nz*r,Math.min(14,vn|0));if(v===PL.car){sfx('crash',clamp(vn/22,.15,1));shake=Math.max(shake,Math.min(.8,vn*.03))}}hurtCar(v,vn);bash(v,X-h.nx*r,Z-h.nz*r,vn)}}
+      if(vn>4&&v.near){sparks(X-h.nx*r,.6,Z-h.nz*r,Math.min(14,vn|0));if(v===PL.car){sfx('crash',clamp(vn/22,.15,1));bmpHit('wall',vn);shake=Math.max(shake,Math.min(.8,vn*.03))}}hurtCar(v,vn);bash(v,X-h.nx*r,Z-h.nz*r,vn)}}
   const[lx,lz]=bound(v);if(lx!==v.x){v.x=lx;v.vx*=-.1}if(lz!==v.z){v.z=lz;v.vz*=-.1}}
 function carCar(dt){for(let i=0;i<cars.length;i++){const a=cars[i];if(!a.near&&a.mode!=='ai')continue;for(let j=0;j<cars.length;j++){if(i===j)continue;const b=cars[j];if(b.near&&j<i)continue;const R_=(a.T.L+b.T.L)*.5;if(Math.abs(a.x-b.x)>R_||Math.abs(a.z-b.z)>R_)continue;
   const as=Math.sin(a.h),ac=Math.cos(a.h),bs=Math.sin(b.h),bc=Math.cos(b.h),rr_=(a.T.W+b.T.W)/2*.98;let best=0,nx,nz,oa=0,ob=0;for(const p of offs(a.T))for(const q of offs(b.T)){const dx=a.x+as*p*a.T.L-b.x-bs*q*b.T.L,dz=a.z+ac*p*a.T.L-b.z-bc*q*b.T.L,d=hyp(dx,dz)||.01;if(rr_-d>best){best=rr_-d;nx=dx/d;nz=dz/d;oa=p;ob=q}}
   if(!best)continue;const ma=a.T.m,mb=b.T.m,ka=mb/(ma+mb),kb=1-ka;a.x+=nx*best*ka;a.z+=nz*best*ka;b.x-=nx*best*kb;b.z-=nz*best*kb;const vn=-((a.vx-b.vx)*nx+(a.vz-b.vz)*nz);if(vn<=0)continue;const J=vn*1.2;a.vx+=nx*J*ka;a.vz+=nz*J*ka;b.vx-=nx*J*kb;b.vz-=nz*J*kb;
   const sa=nx*ac-nz*as,sb=-(nx*bc-nz*bs);a.w+=sa*oa*Math.min(vn,14)*ka*.5;b.w+=sb*ob*Math.min(vn,14)*kb*.5;a.vp+=(oa>0?.05:-.05)*vn*ka;b.vp+=(ob>0?.05:-.05)*vn*kb;
   bash(a,a.x+as*oa*a.T.L-nx*a.T.W/2,a.z+ac*oa*a.T.L-nz*a.T.W/2,vn*(.5+ka));bash(b,b.x+bs*ob*b.T.L+nx*b.T.W/2,b.z+bc*ob*b.T.L+nz*b.T.W/2,vn*(.5+kb));
-  for(const[v,o]of[[a,b],[b,a]]){if(v.mode==='traffic'&&vn>2.5){v.mode='loose';v.loose=0}hurtCar(v,o.villain?vn*.55:vn);if(v===PL.car){if(vn>3){sfx('crash',clamp(vn/20,.15,1));shake=Math.max(shake,Math.min(.7,vn*.03))}if(vn>4)hitCarCrime(o,vn)}}
+  for(const[v,o]of[[a,b],[b,a]]){if(v.mode==='traffic'&&vn>2.5){v.mode='loose';v.loose=0}hurtCar(v,o.villain?vn*.55:vn);if(v===PL.car){if(vn>3){sfx('crash',clamp(vn/20,.15,1));shake=Math.max(shake,Math.min(.7,vn*.03))}if(vn>4){hitCarCrime(o,vn);bmpHit('car',vn,o)}}}
   if(vn>4)sparks((a.x+b.x)/2,.7,(a.z+b.z)/2,Math.min(12,vn|0))}}}
 
 /* ---- traffic on the real road net. India drives on the left ---- */
@@ -1250,7 +1250,7 @@ const peds=[];
 const PL=Object.assign(mkP(-440,755,{L:{k:0,ku:false,sh:'#46647f',pa:'#2a3346',ha:'#15100d',so:'#d8d4cc',sl:false,hr:'hair0',sc:1.04,fat:1.06}}),{hp:100,car:null,pun:0,aim:0,hurt:0,cash:0,wep:0,ammo:0,vy:0,h:0,st:'walk',near:1,hitT:9});
 function moveP(p,dx,dz,dt,r=.33){p.x+=dx*dt;p.z+=dz*dt;for(let i=0;i<2;i++){const h=touch(p.x,p.z,r);if(h){p.x+=h.nx*h.d;p.z+=h.nz*h.d;p.bump=1}}[p.x,p.z]=bound(p);
   for(const v of cars){const X=p.x-v.x,Z=p.z-v.z;if(Math.abs(X)>7||Math.abs(Z)>7)continue;const s=Math.sin(v.h),c=Math.cos(v.h),f=X*s+Z*c,l=X*c-Z*s,hl=v.T.L/2+r,hw=v.T.W/2+r;if(Math.abs(f)<hl&&Math.abs(l)<hw){const a=hl-Math.abs(f),b=hw-Math.abs(l),vf=spd(v);
-    if(vf>4&&p.y-gy(p.x,p.z)<.9&&p.st!=='down'){const im=Math.abs(v.vx*X+v.vz*Z)/(hyp(X,Z)||1);if(im>3){hitPed(p,im*4.2,v.vx*.55,v.vz*.55,v===PL.car?'player':v.cop?'cop':'car')}}
+    if(vf>4&&p.y-gy(p.x,p.z)<.9&&p.st!=='down'){const im=Math.abs(v.vx*X+v.vz*Z)/(hyp(X,Z)||1);if(im>3){if(v===PL.car)bmpHit('ped',im+3);hitPed(p,im*4.2,v.vx*.55,v.vz*.55,v===PL.car?'player':v.cop?'cop':'car')}}
     if(b<a){const k=Math.sign(l)*b;p.x+=c*k;p.z-=s*k}else{const k=Math.sign(f)*a;p.x+=s*k;p.z+=c*k}}}}
 function hitPed(p,d,kx,kz,by){
   if(p===PL){if(PL.god)return;PL.hp-=d*(by==='cop'?.55:.8);PL.hitT=0;if(PL.hp<=0&&!PL.car){PL.kx=kx;PL.kz=kz;PL.rag=[kx,kz]}PL.kx=kx*.8;PL.kz=kz*.8;hurtFx=1;PL.hurt=.12;sfx('thud',.6);return}
@@ -1575,7 +1575,7 @@ function eShoot(p,D){if(!p.cv_&&atPal(p))return;const W=GUN[p.gk||1],hd=.02;muzz
   for(let i=0;i<(W.pel?5:1);i++){const a=R0()*TAU,q=Math.sqrt(R0())*(W.pel?.06:er);let x=(PL.x-MZ.x)/L0,y=(ty-MZ.y)/L0,z=(PL.z-MZ.z)/L0;const X=x,Z=z;x+=Math.cos(a)*q*Z;y+=Math.sin(a)*q;z-=Math.cos(a)*q*X;const H=cast(MZ.x,MZ.y,MZ.z,x,y,z,W.rg,p);trail(MZ.x,MZ.y,MZ.z,H);if(H.k!=='pl')impact(H,x,y,z,p.gk);
     if(H.k==='pl'){hitPed(PL,(p.dmg||7)*(W.pel?.55:p.gk===2?.62:p.gk===4?.95:1)*(H.part==='head'?1.5:1),x*.6,z*.6,p.ai);dirH=ANG(p.x-PL.x,p.z-PL.z);dirT=1.1;impact(H,x,y,z,1)}else if(H.k==='car'&&H.r===PL.car){shotCar(PL.car,W.pel?1.2:2);dirH=ANG(p.x-PL.x,p.z-PL.z);dirT=.8}else if(H.t>L0-3&&R0()<.35)tink(PL.x,PL.z,.25)}
   flash(MZ.x,MZ.y,MZ.z,Math.sin(p.h),Math.cos(p.h),p.gk);gSnd(p.gk||1,p.x,p.z)}
-let dirH=0,dirT=0,barkT=0;const BARK=[['पकड़ो इसे! जाने मत देना!','Pakdo ise! Jaane mat dena!'],['उधर है! गोली चलाओ!','Udhar hai! Goli chalao!'],['घेर लो इसको!','Gher lo isko!'],['मैं आगे जा रहा हूँ, कवर दो!','Main aage ja raha hoon, cover do!'],['भाटी साहब को पता चला तो छोड़ेंगे नहीं!','Bhatti sahab ko pata chala toh chhodenge nahi!']],BARKH=[['लग गई रे!','Lag gayi re!'],['अरे मार दिया!','Arre maar diya!'],['पीछे हटो, पीछे!','Peeche hato, peeche!']];
+let dirH=0,dirT=0,barkT=0;const BARK=[['<shout>पकड़ो इसे! जाने मत देना!','Pakdo ise! Jaane mat dena!'],['<shout>उधर है! गोली चलाओ!','Udhar hai! Goli chalao!'],['<shout>कुत्ते कमीने! बाहर निकल!','Kutte kameene! Bahar nikal!'],['<angry>आज तेरा पकौड़ा बनेगा!','Aaj tera pakauda banega!'],['<shout>साले चोर! भाटी साहब का माल लौटा!','Saale chor! Bhatti sahab ka maal lauta!'],['<shout>घेर लो इसको!','Gher lo isko!'],['मैं आगे जा रहा हूँ, कवर दो!','Main aage ja raha hoon, cover do!'],['भाटी साहब को पता चला तो छोड़ेंगे नहीं!','Bhatti sahab ko pata chala toh chhodenge nahi!']],BARKH=[['<scare>लग गई रे!','Lag gayi re!'],['<cry>अरे मार दिया!','Arre maar diya!'],['<scare>पीछे हटो, पीछे!','Peeche hato, peeche!']];
 const bark=(p,l,c=.5)=>{if(barkT>0||R0()>c||p.ai!=='goon'||hyp(p.x-PL.x,p.z-PL.z)>40)return;barkT=rr2(5,9);const b=l[R0()*l.length|0];if(sub.q.length===0&&sub.t<=0&&!cutOn){sayH('Goon',b[0],b[1])}};
 function stepTo(p,x,z,v,dt){const d=hyp(x-p.x,z-p.z);if(d<.3){p.v=damp(p.v,0,12,dt);return[0,0]}let h=ANG(x-p.x,z-p.z);p.v=damp(p.v,Math.min(v,d*3+.6),9,dt);if(p.bmp>0){p.bmp-=dt;h+=p.sd*1.3}else if(hyp(p.x-(p.ox??0),p.z-(p.oz??0))<p.v*dt*.3){p.bmp=.55;p.sd=R0()<.5?1:-1;p.stk=(p.stk||0)+1}p.ox=p.x;p.oz=p.z;return[Math.sin(h)*p.v,Math.cos(h)*p.v]}
 function fighter(p,D,dt){if(p.ai==='pal')return palStep(p,dt);
@@ -1702,7 +1702,7 @@ const CUFF={tL:0,tR:0,kL:.05,kR:.05,aL:.62,aR:.62,eL:-.75,eR:-.75,zL:-.34,zR:.34
 const doorSide=v=>{const d=doorSpec(v.k),ok=s=>{const p=cL(v,s*(d.W+.55),d.zr-.1);return!touch(p[0],p[1],.3)&&!cars.some(c=>c!==v&&hyp(c.x-p[0],c.z-p[1])<1.3)};return ok(-1)?-1:ok(1)?1:0};
 function seatPL(){const{v,d,s}=ACT,q=cL(v,(d.sx?s*d.sx:0),d.sz-.08);PL.x=q[0];PL.z=q[1];PL.y=v.y;PL.h=v.h;PL.v=0;PL.po={...SIT,hip:d.sy/PL.L.sc,w:1}}
 function startExit(){const v=PL.car;if(!v)return;palSnap();const s=doorSide(v);if(!s||v.hp<=0||ACT){leave();return}const y=camYaw;leave(true);camYaw=y;v.keep=1;ACT={v,d:doorSpec(v.k),s,f:10,t:0,m0:'parked',k0:v.keep,out:1};v.door={a:0,s};seatPL();PL.kx=PL.kz=0}
-function startBust(p,s){palSnap();const v=PL.car,y=camYaw;leave(true);camYaw=y;ACT={v,d:doorSpec(v.k),s,f:20,t:0,m0:'parked',k0:v.keep,cp:p,p,out:1};v.door={a:0,s};seatPL();const i=peds.indexOf(p);if(i>=0)peds.splice(i,1);p.gun=0;p.aim=0;p.cr=p.crW=0;PL.wep=0;talk('Police','Bahar nikal! Haath peeche!');sub.q[sub.q.length-1][2]='बाहर निकल! हाथ पीछे!'}
+function startBust(p,s){palSnap();const v=PL.car,y=camYaw;leave(true);camYaw=y;ACT={v,d:doorSpec(v.k),s,f:20,t:0,m0:'parked',k0:v.keep,cp:p,p,out:1};v.door={a:0,s};seatPL();const i=peds.indexOf(p);if(i>=0)peds.splice(i,1);p.gun=0;p.aim=0;p.cr=p.crW=0;PL.wep=0;talk('Police','Bahar nikal! Haath peeche!');sub.q[sub.q.length-1][2]='<shout>बाहर निकल! हाथ पीछे!'}
 /* a policeman walks round the stopped car to the driver's door */
 function copDoor(p,dt){const v=PL.car,d=doorSpec(v.k),s=police.sd||(police.sd=doorSide(v)||9);if(s===9)return null;const S=Math.sin(v.h),C=Math.cos(v.h),X=p.x-v.x,Z=p.z-v.z,a=(X*C-Z*S)*s,b=X*S+Z*C,W=v.T.W/2,E=v.T.L/2+.8,g=b<0?-1:1;let q;if(a<W+.2)q=Math.abs(b)<E-.25?cL(v,(a<0?Math.min(a,-W-.5):W+.5)*s,E*g):cL(v,(W+.8)*s,E*g);else q=cL(v,s*(d.W+.55),d.zr);
   if(a>W&&hyp(q[0]-p.x,q[1]-p.z)<.6){startBust(p,s);return[0,0]}p.cr=0;p.aim=0;return stepTo(p,q[0],q[1],4.6,dt)}
@@ -1764,7 +1764,7 @@ function palWalk(q,dt){const p=q.p,v=PL.car;if(!v||ACT){q.f=0;return[0,0]}const 
   const s=q.s,S=Math.sin(v.h),C=Math.cos(v.h),X=p.x-v.x,Z=p.z-v.z,a=(X*C-Z*S)*s,b=X*S+Z*C,W=v.T.W/2,E=v.T.L/2+.8,g=b<0?-1:1;let t;if(a<W+.2)t=Math.abs(b)<E-.25?cL(v,(a<0?Math.min(a,-W-.5):W+.5)*s,E*g):cL(v,(W+.8)*s,E*g);else t=cL(v,s*(d.W+.55),d.zr);
   p.aim=0;p.cr=0;if(a>W&&hyp(t[0]-p.x,t[1]-p.z)<.6){if(PLD||spd(v)>1.5){p.v=0;return[0,0]}if(d.open){palSit(q,v);return[0,0]}palOut_(p);PLD=q;q.v=v;q.f=10;q.t=0;q.n=0;v.door={a:0,s}}
   return stepTo(p,t[0],t[1],5.2,dt)}
-function palTick(dt){for(let i=FRS.length-1;i>=0;i--){const q=FRS[i],p=q.p,c=PL.car;if(!p.mis){palFree(q);FRS.splice(i,1);continue}q.t+=dt;
+function palTick(dt){chat_(dt);for(let i=FRS.length-1;i>=0;i--){const q=FRS[i],p=q.p,c=PL.car;if(!p.mis){palFree(q);FRS.splice(i,1);continue}q.t+=dt;
     if(cutOn||fading){if(q.f>9&&q.f!==20)palSnap();continue}
     if(q.f<2){if(c&&!ACT&&c.hp>0&&!q.lv){if(!q.f){q.f=1;q.t=0;q.s=0}if(q.t>8||hyp(p.x-c.x,p.z-c.z)>34)palSit(q,c)}else{q.f=0;if(!q.lv&&hyp(p.x-PL.x,p.z-PL.z)>46)palStand(q,PL.x-Math.sin(camYaw)*4,PL.z-Math.cos(camYaw)*4)}continue}
     const v=q.v,d=doorSpec(v.k),s=q.s=q.s===9||!q.s?1:q.s,t=q.t;
@@ -1796,14 +1796,14 @@ function palStep(p,dt){const q=palOf(p);p.cd=(p.cd||0)-dt;p.guard=0;p.crW=damp(p
   p.aim=0;p.cr=p.stay||PL.cr&&D<7?1:0;if(p.stay){p.v=0;return[0,0]}const s=PL.h+2.3,x=PL.x+Math.sin(s)*1.7,z=PL.z+Math.cos(s)*1.7;if(D<3.1||hyp(x-p.x,z-p.z)<.5){p.v=damp(p.v,0,10,dt);if(p.v<.4)p.h+=wrap(ANG(X,Z)-p.h)*Math.min(1,dt*3);return[Math.sin(p.h)*p.v,Math.cos(p.h)*p.v]}return stepTo(p,x,z,D>7||PL.v>4?6.3:3,dt)}
 /* enemies sometimes shoot at the friend instead */
 function atPal(p){if(p.ai!=='goon'||PL.car||R0()>.3)return 0;const q=FRS.find(q=>q.f===0&&!q.lv&&!(q.p.wd>0)&&!q.p.stay&&hyp(q.p.x-p.x,q.p.z-p.z)<45);if(!q)return 0;const f=q.p;if(sight(p.x,1.4,p.z,f.x,f.y+1.1,f.z)<1)return 0;muzz(p,MZ);const h=R0()<.4,o=h?0:rr2(.3,.8)*(R0()<.5?-1:1);trL.push({a:[MZ.x,MZ.y,MZ.z,f.x+o,f.y+1.1,f.z+o],t:.045});flash(MZ.x,MZ.y,MZ.z,Math.sin(p.h),Math.cos(p.h),p.gk);gSnd(p.gk||1,p.x,p.z);if(h)hitPed(f,(p.dmg||7)*.9,0,0,'goon');return 1}
-function palHit(p,d,by){if(by==='player'||p.wd>0||cutOn)return;p.hp-=d;p.hurt=.14;sfxAt('thud',p.x,p.z,.6);if(p.hp<=0){p.hp=1;p.wd=12;const q=palOf(p);if(q){sayH(q.nm,'आह! लग गई... कबीर, इधर आ!','Aah! Lag gayi... Kabir, idhar aa!');note(q.nm+' is hurt. Stand close to help')}}}
+function palHit(p,d,by){if(by==='player'||p.wd>0||cutOn)return;p.hp-=d;p.hurt=.14;sfxAt('thud',p.x,p.z,.6);if(p.hp<=0){p.hp=1;p.wd=12;const q=palOf(p);if(q){sayH(q.nm,'<scare>आह! लग गई... कबीर, इधर आ!','Aah! Lag gayi... Kabir, idhar aa!');note(q.nm+' is hurt. Stand close to help')}}}
 // make both door shaders ready while the game loads, so the first door does not stutter
 {const D=doorKit('hatch');D.ho.setMatrixAt(0,dZ);D.dr.setMatrixAt(0,dZ);D.ho.visible=D.dr.visible=true}
 
 /* ================= THE STORY: cutscenes, Hindi voices, music =================
    Every line is written twice: Devanagari for the voice, Roman letters for the subtitle. */
 let cutOn=0,CUT=null,voT=0,voN=0;
-const VCH={Kabir:['m',.95,1.02],Bunty:['m',1.12,1.1],Amma:['f',.92,.88],'RJ Meher':['f',1.22,1.08],Bhatti:['m',.62,.9],Khurana:['m',.75,.94],Saxena:['m',.84,.92],'ACP Nalini':['f',1.02,1],Papa:['m',.7,.84],Goon:['m',.7,1.12],Guard:['m',.8,1.05]};
+const VCH={Kabir:['m',.95,1.02],Bunty:['m',1.12,1.1],Amma:['f',.92,.88],'RJ Meher':['f',1.22,1.08],Bhatti:['m',.62,.9],Khurana:['m',.75,.94],Saxena:['m',.84,.92],'ACP Nalini':['f',1.02,1],Papa:['m',.7,.84],Goon:['m',.7,1.12],Guard:['m',.8,1.05],Driver:['m',.86,1.08],'Auto driver':['m',1.05,1.1],Passerby:['f',1.1,1.08],Police:['m',.7,1],'Chai waala':['m',.78,.96],Aunty:['f',.98,1.1]};
 let vHi=null;const voList=()=>{try{const l=speechSynthesis.getVoices();vHi=l.length?l.filter(v=>/^hi/i.test(v.lang)):null}catch(e){vHi=[]}};
 if('speechSynthesis'in window){voList();try{speechSynthesis.addEventListener('voiceschanged',voList)}catch(e){}}
 /* recorded voices, one file made with voice-maker.html. Without it the device's own Hindi voice speaks */
@@ -1811,12 +1811,14 @@ let VOX=null,voA=null;const vk=(w,h)=>{let a=2166136261;for(const c of(w==='Mehe
 if(location.protocol!=='file:')setTimeout(()=>fetch('noida-voice.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v){VOX=j.v;const e=$('vcr');if(e&&j.by)e.textContent=' Voices made with '+j.by+'.'}}).catch(()=>{}),1500);
 function voPlay(q){voStop();const a=voA=new Audio('data:audio/mpeg;base64,'+q),id=voN;voT=9;a.volume=Math.min(1,SET.s*1.25);a.onloadedmetadata=()=>{if(id===voN&&isFinite(a.duration))voT=a.duration+.3};a.onended=a.onerror=()=>{if(id===voN)voT=.12};a.play().catch(()=>{if(id===voN)voT=0})}
 function voStop(){voT=0;voN++;if(voA){voA.onended=voA.onerror=null;voA.pause();voA=null}try{speechSynthesis.cancel()}catch(e){}}
-function VO(who,h){const rq=VOX&&!window.NNT&&SET.s>0&&VOX[vk(who,h)];if(rq){voPlay(rq);return}if(window.NNT||!('speechSynthesis'in window)||SET.s<=0)return;if(!vHi)voList();if(!vHi||!vHi.length){if(vHi&&!VO.w){VO.w=1;note('No Hindi voice on this device. Subtitles are on')}return}
-  const c=VCH[who]||['m',.9,1],fem=v=>/kalpana|swara|lekha|google|female|neerja|ananya|aarti|kavya/i.test(v.name),nat=v=>/natural|online/i.test(v.name)?-2:0,want=vHi.filter(v=>fem(v)===(c[0]==='f')).sort((a,b)=>nat(a)-nat(b)),pool=want.length?want:vHi,N=nat(pool[0])<0,v=N?pool.filter(v=>nat(v)<0)[(who.length*7)%Math.min(pool.filter(v=>nat(v)<0).length,2)]:pool[(who.length*7)%Math.min(pool.length,2)]||pool[0],u=new SpeechSynthesisUtterance(h.replace(/\.\.\./g,'। ').replace(/^[।\s]+/,'')),id=++voN;
+const EMO={cry:[.8,.95,.85],laugh:[1.08,1.14,1],scare:[1.2,1.2,.95],shout:[1.12,1.14,1.2],angry:[1.04,.88,1.1],whisper:[.92,.97,.5]};
+function VO(who,h){let em='';h=h.replace(/^<(\w+)>/,(_,e)=>{em=e;return''});const rq=VOX&&!window.NNT&&SET.s>0&&VOX[vk(who,h)];if(rq){voPlay(rq);return}if(window.NNT||!('speechSynthesis'in window)||SET.s<=0)return;if(!vHi)voList();if(!vHi||!vHi.length){if(vHi&&!VO.w){VO.w=1;note('No Hindi voice on this device. Subtitles are on')}return}
+  const c=VCH[who]||['m',.9,1],fem=v=>/kalpana|swara|lekha|google|female|neerja|ananya|aarti|kavya/i.test(v.name),nat=v=>/natural|online/i.test(v.name)?-2:0,want=vHi.filter(v=>fem(v)===(c[0]==='f')).sort((a,b)=>nat(a)-nat(b)),pool=want.length?want:vHi,N=nat(pool[0])<0,v=N?pool.filter(v=>nat(v)<0)[(who.length*7)%Math.min(pool.filter(v=>nat(v)<0).length,2)]:pool[(who.length*7)%Math.min(pool.length,2)]||pool[0],id=++voN;
   /* feeling: slow and low when sad, quick and high when shouting. Human-sounding voices are bent less, so they stay human */
   const md=cutOn&&CUT?CUT.m:'',ex=/!/.test(h),qs=/\?/.test(h),sl=/\.\.\./.test(h),k=N?.4:1,fr=(md==='sad'?.9:md==='tense'?.98:1)*(ex?1.08:1)*(sl?.88:1),fp=(md==='sad'?.94:1)*(ex?1.1:1)*(qs?1.04:1)*(sl?.95:1)*(1+(R0()-.5)*.05);
   if(!N&&!TOUCH&&!VO.e){VO.e=1;setTimeout(()=>note('Tip: Microsoft Edge has the most natural Hindi voices'),9000)}
-  u.voice=v;u.lang='hi-IN';u.pitch=clamp((want.length||c[0]==='f'?1+(c[1]-1)*k:Math.max(.4,c[1]*.62))*(1+(fp-1)*(N?.7:1)),.3,1.7);u.rate=(1+(c[2]-1)*(N?.6:1))*fr;u.volume=Math.min(1,SET.s*1.3);voT=2.5+h.length*.11;const end=()=>{if(id===voN)voT=.12};u.onend=u.onerror=end;try{speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){voT=0}}
+  const E_=EMO[em]||[1,1,1],parts=h.replace(/\.\.\./g,'।').split(/(?<=[।!?])\s*/).map(s=>s.replace(/^[।\s]+/,'')).filter(s=>/[\u0900-\u097F]/.test(s));if(!parts.length)return;
+  const end=()=>{if(id===voN)voT=.12};voT=2.5+h.length*.13;try{speechSynthesis.cancel();parts.forEach((s,i)=>{const u=new SpeechSynthesisUtterance(s),w=1+(R0()-.5)*.07;u.voice=v;u.lang='hi-IN';u.pitch=clamp(E_[1]*w*((want.length||c[0]==='f'?1+(c[1]-1)*k:Math.max(.4,c[1]*.62))*(1+(fp-1)*(N?.7:1))),.3,1.8);u.rate=E_[0]*(2-w)*(1+(c[2]-1)*(N?.6:1))*fr;u.volume=Math.min(1,SET.s*1.1*E_[2]);u.onerror=end;if(i===parts.length-1)u.onend=end;speechSynthesis.speak(u)})}catch(e){voT=0}}
 const sayH=(a,h,r)=>sub.q.push([a,r,h]);
 
 /* ---- score: a small orchestra for scenes and fights ---- */
@@ -1854,9 +1856,9 @@ function* tCut(m,A,l,o={}){
   if(o.car)palRide();else palFoot();for(const q of FRS)q.p.cr=q.p.crW=0;sub.q=[];sub.t=0;voStop();const W={Kabir:PL,...A},all=Object.values(W);for(const p of all){p.fc0=p.face;p.face=0;p.v=0}
   if(!o.fr)for(const n in A){const p=A[n];if(p!==PL&&!p.nof)p.h=ANG(PL.x-p.x,PL.z-p.z)}const f0=Object.values(A)[0];if(f0&&f0!==PL&&!PL.car&&!o.fr){PL.h=ANG(f0.x-PL.x,f0.z-PL.z);let k=0;for(const p of Object.values(A)){if(p===PL||p.nof||p.crW)continue;const D=hyp(p.x-PL.x,p.z-PL.z);if(D>2.6||D<1.1){const q=near2(k?2.1:1.7,k?k%2?.75:-.75:0);p.x=q[0];p.z=q[1];p.y=gy(p.x,p.z);p.h=ANG(PL.x-p.x,PL.z-p.z)}k++}PL.h=ANG(f0.x-PL.x,f0.z-PL.z)}let last=null;
   for(const q of l){if(CUT.sk){if(q.f)q.f();continue}CUT.nx=0;CUT.t=0;
-    if(!Array.isArray(q)){if(q.f)q.f();if(q.c)setC(typeof q.c==='function'?q.c():q.c);let t=q.s??2;while(t>0&&!CUT.sk&&!CUT.nx){const dt=yield;t-=dt;CUT.t+=dt}continue}
-    const S=W[q[0]]||null,B=S===PL?(last&&last!==PL?last:f0):S&&S!==PL?(q[4]&&W[q[4]]||PL):null;if(q[3])setC(typeof q[3]==='function'?q[3]():q[3]);else if(S&&!PL.car)setC(autoC(S,B,CUT.n++));else if(!CUT.c&&S)setC(autoC(S,B,0));if(S){S.tk=1;for(const p of all)if(p!==S&&p!==PL&&S!==p&&!p.nof&&!o.fr)p.hT=ANG(S.x-p.x,S.z-p.z);last=S}
-    sayH(q[0],q[1],q[2]);yield;yield;while((sub.q.length||sub.t>0||voT>0)&&!CUT.sk&&!CUT.nx){const dt=yield;CUT.t+=dt;for(const p of all)if(p.hT!=null)p.h+=wrap(p.hT-p.h)*Math.min(1,dt*4)}if(CUT.nx||CUT.sk){sub.q=[];sub.t=0;voStop()}if(S)S.tk=0}
+    if(!Array.isArray(q)){if(q.f)q.f();if(q.c)setC(typeof q.c==='function'?q.c():q.c);let t=q.s??2;while(t>0&&!CUT.sk&&!CUT.nx){const dt=yield;t-=dt;CUT.t+=dt;if(CUT.u)CUT.u(dt)}continue}
+    const S=W[q[0]]||null,B=S===PL?(last&&last!==PL?last:f0):S&&S!==PL?(q[4]&&W[q[4]]||PL):null;if(q[3])setC(typeof q[3]==='function'?q[3]():q[3]);else if(CUT.u&&RUN_);else if(S&&!PL.car)setC(autoC(S,B,CUT.n++));else if(!CUT.c&&S)setC(autoC(S,B,0));if(S){S.tk=1;for(const p of all)if(p!==S&&p!==PL&&S!==p&&!p.nof&&!o.fr)p.hT=ANG(S.x-p.x,S.z-p.z);last=S}
+    sayH(q[0],q[1],q[2]);yield;yield;while((sub.q.length||sub.t>0||voT>0)&&!CUT.sk&&!CUT.nx){const dt=yield;CUT.t+=dt;if(CUT.u)CUT.u(dt);for(const p of all)if(p.hT!=null)p.h+=wrap(p.hT-p.h)*Math.min(1,dt*4)}if(CUT.nx||CUT.sk){sub.q=[];sub.t=0;voStop()}if(S)S.tk=0}
   for(const p of all){p.face=p.fc0;p.tk=0;p.hT=null}sub.q=[];sub.t=0;voStop();document.body.classList.remove('cut');cutOn=0;CUT=null;K.Space=0;if(wp&&PL.G[wp])PL.wep=wp;ammoUp();if(!PL.car)camYaw=PL.h;else camYaw=PL.car.h;camP=.16;cInit=1;cD=3}
 function* tFade(f){fading=1;if(mission)mission.fd=1;fd.style.opacity=1;yield*wait(.45);f();yield*wait(.35);fd.style.opacity=0;fading=0;if(mission)mission.fd=0}
 /* move Kabir, with the car if he is in one */
@@ -1868,13 +1870,51 @@ function* tRide(to,rest,m,l){const v=PL.car,R=route(PL.x,PL.z,to[0],to[1],3.2),i
   flw={upd(dt){if(v.path&&v.path.length>1)follow(v,15,dt)}};yield*tCut(m,{},l.map((q,k)=>Array.isArray(q)?[q[0],q[1],q[2],q[3]||cs[k%5]]:q),{car:1,fr:1});flw=null;v.auto=0;v.god=g0;v.path=null;camYaw=v.h}
 
 /* a long drive with the wheel in your hands. Talk is spread along the road, and the passenger notices how you drive */
-const RCT={hit:[['अरे! गाड़ी है, बुलडोज़र नहीं!','Arre! Gaadi hai, bulldozer nahi!'],['मेरा बंपर! किश्तें बाकी हैं भाई!','Mera bumper! Kishtein baaki hain bhai!'],['लाइसेंस चिप्स के पैकेट में मिला था क्या?','Licence chips ke packet mein mila tha kya?'],['हाय राम! मेरी तो आँखें ही बंद थीं!','Haay Ram! Meri toh aankhein hi band thi!']],fast:[['धीरे भाई! मुझे अभी शादी करनी है!','Dheere bhai! Mujhe abhi shaadi karni hai!'],['एक्सप्रेसवे पर कैमरे लगे हैं! चालान मेरे घर आएगा!','Expressway par camere lage hain! Challan mere ghar aayega!'],['वाह! अब मज़ा आ रहा है! पर थोड़ा सा धीरे।','Waah! Ab maza aa raha hai! Par thoda sa dheere.']],stop:[['सो गया क्या? हरी बत्ती का इंतज़ार है?','So gaya kya? Hari batti ka intezaar hai?'],['धक्का लगाऊँ?','Dhakka lagaun?']],off:[['ये रास्ता गूगल को भी नहीं पता होगा!','Yeh raasta Google ko bhi nahi pata hoga!'],['भाई, उल्टा जा रहे हैं हम। नक्शा देख!','Bhai, ulta ja rahe hain hum. Naksha dekh!']],drift:[['ओ तेरी! फिर से कर, फिर से!','O teri! Phir se kar, phir se!']]};
-function* rideTalk(to,txt,v,nm,B){const Q=()=>!sub.q.length&&sub.t<=0&&voT<=0,rem=()=>hyp(PL.x-to[0],PL.z-to[1]),L0=rem(),n={};let i=0,k=0,gap=1.5,cd=8,hp=v.hp,st=0,mn=L0,dr=0;setGoal(to[0],to[1],12,txt,{});
-  const re=t=>{if(cd>0)return;const l=RCT[t],q=l[(n[t]=(n[t]??-1)+1)%l.length];cd=t==='hit'?9:22;sub.q.unshift([nm,q[1],q[0]]);gap=1.2};
+/* ---- crash talk: who speaks depends on who sits in the car, what was hit and how hard. No line repeats until its group is used up ---- */
+const BMP={
+BuntyJ:[[['Bunty','<angry>उसको देख! इंडिकेटर बाएँ, मुड़ा दाएँ! गधा! उल्लू का पट्ठा!','Usko dekh! Indicator baayen, muda daayen! Gadha! Ullu ka pattha!'],['Kabir','तू भी तो यही करता है।','Tu bhi toh yahi karta hai.'],['Bunty','<laugh>हा हा हा! हाँ, पर स्टाइल से!','Ha ha ha! Haan, par style se!']],
+[['Bunty','<angry>अबे ओ! हॉर्न क्यों मार रहा है? मेरा केला खाएगा?','Abe o! Horn kyun maar raha hai? Mera kela khayega?'],['Kabir','बंटी, वो एम्बुलेंस है।','Bunty, woh ambulance hai.'],['Bunty','<whisper>सॉरी। जाने दे, जाने दे।','Sorry. Jaane de, jaane de.']],
+[['Bunty','पता है मेरा रिश्ता क्यों टूटा? लड़की ने पूछा, गाड़ी चलाते हो? मैंने बोला, नहीं, धक्का लगाता हूँ।','Pata hai mera rishta kyun toota? Ladki ne poocha, gaadi chalate ho? Maine bola, nahi, dhakka lagata hoon.'],['Kabir','<laugh>हा हा हा! तेरी माँ की जय हो!','Ha ha ha! Teri maa ki jai ho!']],
+[['Bunty','<angry>भाटी मिल जाए ना! साला चोर! ऐसा पकौड़ा बनाऊँगा, चटनी भी साथ में!','Bhatti mil jaaye na! Saala chor! Aisa pakauda banaunga, chutney bhi saath mein!'],['Kabir','तुझे हर बात में खाना ही याद आता है।','Tujhe har baat mein khaana hi yaad aata hai.'],['Bunty','<laugh>हा हा हा! भूखा शेर हूँ भाई!','Ha ha ha! Bhookha sher hoon bhai!']],
+[['Bunty','<laugh>हा हा हा!','Ha ha ha!'],['Kabir','क्या हुआ? किस बात पर हँस रहा है?','Kya hua? Kis baat par hans raha hai?'],['Bunty','<laugh>तेरी शक्ल देखी शीशे में! हा हा हा!','Teri shakal dekhi sheeshe mein! Ha ha ha!']],
+[['Bunty','वो देख, नया टावर। नाम है पैराडाइज़। अंदर लिफ्ट नहीं, पानी नहीं, और मालिक भी नहीं!','Woh dekh, naya tower. Naam hai Paradise. Andar lift nahi, paani nahi, aur maalik bhi nahi!'],['Bunty','<laugh>हा हा हा! इसकी माँ का पटाखा!','Ha ha ha! Iski maa ka pataakha!']]],
+BuntyF:[['Bunty','<shout>आ जा, कुत्ते कमीने! आ जा!','Aa ja, kutte kameene! Aa ja!'],['Bunty','<shout>इसकी माँ का पटाखा मारूँ! पीछे देख, कबीर!','Iski maa ka pataakha maarun! Peeche dekh, Kabir!'],['Bunty','<shout>साले चोर! अम्मा के पैसे वापस कर!','Saale chor! Amma ke paise wapas kar!'],['Bunty','<scare>इसकी माँ की जय हो! गोली कान के पास से गई!','Iski maa ki jai ho! Goli kaan ke paas se gayi!'],['Bunty','<laugh>हा हा हा! गधे! निशाना लगाना भी नहीं आता!','Ha ha ha! Gadhe! Nishaana lagana bhi nahi aata!'],['Bunty','<laugh>हा हा हा! मेरा केला खाएगा? ये ले!','Ha ha ha! Mera kela khayega? Yeh le!'],['Bunty','<shout>आज सबका पकौड़ा बनेगा!','Aaj sabka pakauda banega!']],
+MeherJ:[[['RJ Meher','तुम हमेशा इतने चुप रहते हो?','Tum hamesha itne chup rehte ho?'],['Kabir','नहीं। कभी कभी सोता भी हूँ।','Nahi. Kabhi kabhi sota bhi hoon.'],['RJ Meher','<laugh>हा हा हा! ये मैं रेडियो पर बोलूँगी!','Ha ha ha! Yeh main radio par bolungi!']]],
+BuntyL:[['Bunty','<angry>अबे गधे! उल्लू के पट्ठे! देख के!','Abe gadhe! Ullu ke patthe! Dekh ke!'],['Bunty','<shout>इसकी माँ का पटाखा! गया मेरा शीशा!','Iski maa ka pataakha! Gaya mera sheesha!'],['Bunty','<shout>अरे! गाड़ी है, बुलडोज़र नहीं!','Arre! Gaadi hai, bulldozer nahi!'],['Bunty','<shout>मेरा बंपर! किश्तें बाकी हैं भाई!','Mera bumper! Kishtein baaki hain bhai!'],['Bunty','लाइसेंस चिप्स के पैकेट में मिला था क्या?','Licence chips ke packet mein mila tha kya?'],['Bunty','<laugh>हा हा हा! पार्किंग सेंसर की ज़रूरत ही नहीं, आवाज़ से पता चल जाता है!','Ha ha ha! Parking sensor ki zaroorat hi nahi, awaaz se pata chal jaata hai!'],['Bunty','<cry>मत मार यार... ये गाड़ी मेरे बच्चे जैसी है।','Mat maar yaar... yeh gaadi mere bachche jaisi hai.'],['Bunty','ये डेंट मैं तेरी सैलरी से काटूँगा। जब सैलरी होगी।','Yeh dent main teri salary se kaatunga. Jab salary hogi.']],
+BuntyH:[['Bunty','<scare>इसकी माँ की जय हो! उड़ गए हम!','Iski maa ki jai ho! Ud gaye hum!'],['Bunty','<laugh>हा हा हा! इसका तो पकौड़ा बन गया!','Ha ha ha! Iska toh pakauda ban gaya!'],['Bunty','<scare>हाय राम! मेरी तो आँखें ही बंद थीं!','Haay Ram! Meri toh aankhein hi band thi!'],['Bunty','<shout>बचाओ! कोई मुझे उतारो इस गाड़ी से!','Bachao! Koi mujhe utaaro is gaadi se!'],['Bunty','<scare>मम्मी! मैंने अभी बीमा भी नहीं कराया!','Mummy! Maine abhi beema bhi nahi karaya!'],['Bunty','<cry>मेरी गाड़ी... अभी तो पॉलिश करवाई थी...','Meri gaadi... abhi toh polish karwayi thi...'],['Bunty','<shout>ब्रेक! ब्रेक बीच वाला है, भाई!','Brake! Brake beech waala hai, bhai!'],[['Bunty','<scare>मैं ज़िंदा हूँ? कबीर, मैं ज़िंदा हूँ?','Main zinda hoon? Kabir, main zinda hoon?'],['Kabir','चिल्ला रहा है, तो ज़िंदा ही है।','Chilla raha hai, toh zinda hi hai.']]],
+BuntyW:[['Bunty','<angry>वो दीवार सालों से वहीं खड़ी है! तू ही नया आया है!','Woh deewar saalon se wahin khadi hai! Tu hi naya aaya hai!'],['Bunty','<laugh>हा हा हा! दीवार ने गलत ओवरटेक किया क्या?','Ha ha ha! Deewar ne galat overtake kiya kya?'],['Bunty','बढ़िया। अब अथॉरिटी वाले भी हमें ढूँढेंगे।','Badhiya. Ab Authority waale bhi hamein dhoondhenge.'],['Bunty','<shout>सामने देख! सामने! ... लग गया।','Saamne dekh! Saamne! ... Lag gaya.'],[['Bunty','तुझे गाड़ी चलाना किसने सिखाया?','Tujhe gaadi chalana kisne sikhaya?'],['Kabir','तूने।','Tune.'],['Bunty','<laugh>हा हा हा! तभी तो।','Ha ha ha! Tabhi toh.']]],
+BuntyP:[['Bunty','<scare>अरे आदमी है! आदमी! देख के!','Arre aadmi hai! Aadmi! Dekh ke!'],['Bunty','<shout>सड़क पर लोग भी चलते हैं, भाई!','Sadak par log bhi chalte hain, bhai!']],
+MeherL:[['RJ Meher','<laugh>ट्रैफिक अपडेट। नोएडा में एक पागल ड्राइवर है, और मैं उसी की गाड़ी में हूँ!','Traffic update. Noida mein ek paagal driver hai, aur main usi ki gaadi mein hoon!'],['RJ Meher','<shout>कबीर! मुझे शो पर पहुँचना है, अस्पताल नहीं!','Kabir! Mujhe show par pahunchna hai, aspataal nahi!']],
+MeherH:[['RJ Meher','<scare>हे भगवान! धीरे! प्लीज़ धीरे!','He Bhagwan! Dheere! Please dheere!'],['RJ Meher','<laugh>हा हा हा! ये वाला तो लाइव जाना चाहिए था!','Ha ha ha! Yeh waala toh live jaana chahiye tha!']],
+MeherW:[['RJ Meher','वो दीवार थी, कबीर। शॉर्टकट नहीं।','Woh deewar thi, Kabir. Shortcut nahi.'],['RJ Meher','<angry>मेरा माइक टूटा ना, तो तुम्हारी खैर नहीं!','Mera mic toota na, toh tumhari khair nahi!']],
+MeherP:[['RJ Meher','<scare>कबीर, लोग हैं! ब्रेक! ब्रेक!','Kabir, log hain! Brake! Brake!']],
+SaxenaL:[['Saxena','<scare>बेटा... मेरा दिल कमज़ोर है!','Beta... mera dil kamzor hai!'],['Saxena','मैं इंजीनियर हूँ, बेटा। ये गाड़ी इतने झटकों के लिए नहीं बनी।','Main engineer hoon, beta. Yeh gaadi itne jhatkon ke liye nahi bani.']],
+SaxenaH:[['Saxena','<cry>गोली से बच गया... अब गाड़ी से मरूँगा।','Goli se bach gaya... ab gaadi se marunga.'],['Saxena','<shout>रोको! मुझे मेट्रो से ही जाना था!','Roko! Mujhe metro se hi jaana tha!']],
+KabirL:[['Kabir','<laugh>हा हा हा! इसकी माँ की जय हो!','Ha ha ha! Iski maa ki jai ho!'],['Kabir','माफ़ करना भाई!','Maaf karna bhai!'],['Kabir','अरे यार! ध्यान कहाँ है मेरा?','Arre yaar! Dhyaan kahan hai mera?'],['Kabir','<angry>ये खुद बीच में आया था!','Yeh khud beech mein aaya tha!'],['Kabir','इस शहर में लेन बदलना भी एक लड़ाई है।','Is sheher mein lane badalna bhi ek ladaai hai.']],
+KabirH:[['Kabir','<shout>संभल! संभल!','Sambhal! Sambhal!'],['Kabir','<scare>बाल बाल बचा... बाल बाल।','Baal baal bacha... baal baal.'],['Kabir','<angry>धत्! बंटी मार डालेगा मुझे।','Dhat! Bunty maar daalega mujhe.'],['Kabir','<scare>अम्मा को मत बताना कोई।','Amma ko mat batana koi.']],
+KabirW:[['Kabir','माफ़ करना पापा। किसी मिस्त्री ने तीन दिन में बनाई होगी ये दीवार।','Maaf karna Papa. Kisi mistri ne teen din mein banayi hogi yeh deewar.'],['Kabir','<laugh>हा हा... शुक्र है किसी ने देखा नहीं।','Ha ha... shukar hai kisi ne dekha nahi.'],['Kabir','<angry>ये यहाँ कब बना?','Yeh yahan kab bana?'],['Kabir','रिवर्स। रिवर्स ही सही है।','Reverse. Reverse hi sahi hai.']],
+KabirP:[['Kabir','<scare>हे भगवान! आप ठीक हो?','He Bhagwan! Aap theek ho?'],['Kabir','<shout>हटो! हटो सामने से!','Hato! Hato saamne se!']],
+Drv:[['Driver','<shout>अरे कुत्ते कमीने! रुक, अभी बताता हूँ!','Are kutte kameene! Ruk, abhi batata hoon!'],['Driver','<angry>साले चोर! लाइसेंस चुराया है क्या?','Saale chor! Licence churaya hai kya?'],['Driver','<angry>अबे गधे! उल्लू के पट्ठे!','Abe gadhe! Ullu ke patthe!'],['Driver','<shout>रुक! आज तेरा पकौड़ा बनाऊँगा!','Ruk! Aaj tera pakauda banaunga!'],['Driver','<angry>घूर क्या रहा है? मेरा केला खाएगा?','Ghoor kya raha hai? Mera kela khayega?'],['Driver','<shout>ओए! अंधा है क्या?','Oye! Andha hai kya?'],['Driver','<angry>मेरी नई गाड़ी! कल ही शोरूम से निकाली थी!','Meri nayi gaadi! Kal hi showroom se nikaali thi!'],['Driver','<cry>पंद्रह साल की कमाई है ये गाड़ी... पंद्रह साल की...','Pandrah saal ki kamai hai yeh gaadi... pandrah saal ki...'],['Driver','<shout>नीचे उतर! अभी नीचे उतर!','Neeche utar! Abhi neeche utar!'],['Driver','<angry>जानता नहीं मैं कौन हूँ? मेरा साला पुलिस में है!','Jaanta nahi main kaun hoon? Mera saala police mein hai!'],['Driver','<laugh>हा हा हा! भाई, तू भी नोएडा में नया है ना?','Ha ha ha! Bhai, tu bhi Noida mein naya hai na?'],['Driver','<angry>पैसे कौन देगा? तेरा फूफा?','Paise kaun dega? Tera phoopha?'],['Driver','<scare>मारो मत! गाड़ी ले लो, बस मारो मत!','Maaro mat! Gaadi le lo, bas maaro mat!'],['Driver','<shout>इंडिकेटर नाम की चीज़ सुनी है?','Indicator naam ki cheez suni hai?'],['Driver','कोई बात नहीं भाई। आज सबका दिन खराब है।','Koi baat nahi bhai. Aaj sabka din kharaab hai.']],
+Auto:[['Auto driver','<angry>भैया, हम मीटर से चलते हैं, टक्कर से नहीं!','Bhaiya, hum meter se chalte hain, takkar se nahi!'],['Auto driver','<cry>मेरा ऑटो... अब बच्चों की फीस कहाँ से आएगी...','Mera auto... ab bachchon ki fees kahan se aayegi...'],['Auto driver','<laugh>हा हा हा! तीन पहिए हैं मेरे, फिर भी तुझसे सीधा चलता हूँ!','Ha ha ha! Teen pahiye hain mere, phir bhi tujhse seedha chalta hoon!']],
+Cop:[['Police','<shout>गाड़ी साइड में लगाओ! अभी!','Gaadi side mein lagao! Abhi!'],['Police','<angry>सरकारी गाड़ी को टक्कर? अब चल थाने!','Sarkaari gaadi ko takkar? Ab chal thaane!']],
+Ped:[['Passerby','<scare>बचाओ! बचाओ!','Bachao! Bachao!'],['Passerby','<shout>अरे! मार डालेगा क्या?','Arre! Maar daalega kya?'],['Passerby','<cry>हाय... मेरा पैर...','Haay... mera pair...'],['Passerby','<angry>सड़क तेरे बाप की है क्या?','Sadak tere baap ki hai kya?'],['Passerby','<scare>भागो! पागल है ये!','Bhaago! Paagal hai yeh!']]};
+let bmpT=0,rideOn=0;const bmpB={};
+function bmpGet(k){const l=BMP[k];if(!l)return null;let b=bmpB[k];if(!b||!b.length){const la=b&&b.la;b=bmpB[k]=l.map((_,i)=>i);for(let i=b.length-1;i>0;i--){const j=R0()*(i+1)|0;[b[i],b[j]]=[b[j],b[i]]}if(b.length>1&&b[b.length-1]===la)b.reverse()}const i=b.pop();b.la=i;return l[i]}
+/* w: 'car', 'wall' or 'ped'. o: the car that was hit */
+function bmpHit(w,vn,o){const t=performance.now()/1e3;if(!PL.car||cutOn||fading||paused||vn<5||t<bmpT)return;const busy=sub.q.length||sub.t>0||voT>0;if(busy&&!rideOn)return;
+  const F=FRS.find(q=>q.f===20&&q.v===PL.car),nm=F?(F.nm==='RJ Meher'?'Meher':F.nm):'',hv=vn>13,r=R0(),other=o&&(o.cop?'Cop':o.drv?o.k==='auto'?'Auto':'Drv':'');let k='';
+  if(w==='ped')k=r<.45?'Ped':(nm&&BMP[nm+'P']?nm:'Kabir')+'P';else if(w==='car'&&other&&r<(F?.35:.6))k=other;else{const a=F&&r<.88&&BMP[nm+'L']?nm:'Kabir';k=a+(w==='wall'&&R0()<.6&&BMP[a+'W']?'W':hv?'H':'L')}
+  const q=bmpGet(k);if(!q)return;bmpT=t+(rideOn?8:5.5);const l=Array.isArray(q[0])?q:[q];for(let i=l.length-1;i>=0;i--)sub.q.unshift([l[i][0],l[i][2],l[i][1]])}
+
+/* friends joke and laugh on the way, and shout in a fight */
+let chT=14;function chat_(dt){if(cutOn||fading||paused||rideOn||!mission){chT=Math.max(chT,5);return}chT-=dt;if(chT>0||sub.q.length||sub.t>0||voT>0)return;const F=FRS.find(q=>!q.lv&&!(q.p.wd>0));if(!F){chT=4;return}const nm=F.nm==='RJ Meher'?'Meher':F.nm,war=hunt_>0||peds.some(p=>p.ai==='goon'&&p.mad&&p.st!=='down'&&hyp(p.x-PL.x,p.z-PL.z)<40),k=nm+(war?'F':'J');chT=war?rr2(7,12):rr2(16,26);if(!war&&!(PL.car&&F.f===20&&F.v===PL.car))return;const q=bmpGet(k);if(!q)return;for(const l of Array.isArray(q[0])?q:[q])sayH(l[0],l[1],l[2])}
+const RCT={fast:[['<shout>धीरे भाई! मुझे अभी शादी करनी है!','Dheere bhai! Mujhe abhi shaadi karni hai!'],['एक्सप्रेसवे पर कैमरे लगे हैं! चालान मेरे घर आएगा!','Expressway par camere lage hain! Challan mere ghar aayega!'],['<scare>भाई! मेरी आत्मा पीछे रह गई है!','Bhai! Meri aatma peechhe reh gayi hai!'],['<laugh>हा हा हा! उड़ा दे! उड़ा दे!','Ha ha ha! Uda de! Uda de!'],['वाह! अब मज़ा आ रहा है! पर थोड़ा सा धीरे।','Waah! Ab maza aa raha hai! Par thoda sa dheere.']],stop:[['सो गया क्या? हरी बत्ती का इंतज़ार है?','So gaya kya? Hari batti ka intezaar hai?'],['धक्का लगाऊँ?','Dhakka lagaun?']],off:[['ये रास्ता गूगल को भी नहीं पता होगा!','Yeh raasta Google ko bhi nahi pata hoga!'],['भाई, उल्टा जा रहे हैं हम। नक्शा देख!','Bhai, ulta ja rahe hain hum. Naksha dekh!']],drift:[['<laugh>ओ तेरी! फिर से कर, फिर से!','O teri! Phir se kar, phir se!']]};
+function* rideTalk(to,txt,v,nm,B){const Q=()=>!sub.q.length&&sub.t<=0&&voT<=0,rem=()=>hyp(PL.x-to[0],PL.z-to[1]),L0=rem(),n={};let i=0,k=0,gap=1.5,cd=8,st=0,mn=L0,dr=0;setGoal(to[0],to[1],12,txt,{});
+  const re=t=>{if(cd>0)return;const l=RCT[t],q=l[(n[t]=(n[t]??-1)+1)%l.length];cd=22;sub.q.unshift([nm,q[1],q[0]]);gap=1.2};
   for(;;){const dt=yield,V=PL.car===v?spd(v):0,D=rem();cd-=dt;goal.off=PL.car!==v;if(PL.car!==v){hint('Get back in the '+v.T.nm);continue}
-    if(hp-v.hp>1.2)re('hit');hp=v.hp;if(V>36)re('fast');st=V<.6?st+dt:0;if(st>14){st=0;re('stop')}mn=Math.min(mn,D);if(D>mn+450){mn=D;re('off')}dr=v.slip>5?dr+dt:0;if(dr>.8)re('drift');
+    rideOn=1;if(performance.now()/1e3<bmpT-6)gap=Math.max(gap,1.2);if(V>36)re('fast');st=V<.6?st+dt:0;if(st>14){st=0;re('stop')}mn=Math.min(mn,D);if(D>mn+450){mn=D;re('off')}dr=v.slip>5?dr+dt:0;if(dr>.8)re('drift');
     if(Q()){gap-=dt;if(gap<=0&&i<B.length){sayH(...B[i][k++]);gap=.25;if(k>=B[i].length){k=0;i++;gap=2.6}}}
-    if(D<14&&V<7){sfx('good',.5);while(!Q())yield;goal=null;return}}}
+    if(D<14&&V<7){rideOn=0;sfx('good',.5);while(!Q())yield;goal=null;return}}}
 
 /* ---- who they are ---- */
 const LK={Bunty:{k:2,sh:'#b08a45',pa:'#2b2f3a',hr:'turb',tc:'#9c3444',fat:1.2,sl:false},Amma:{sh:'#7d5c86',pa:'#d8d0c4',ku:true,hr:'hair1',ha:'#77716c',sc:.94,k:5},'RJ Meher':{sh:'#b84a72',pa:'#22242c',hr:'hair1',ha:'#1a0f18',k:4,ku:false,sl:true},Bhatti:{sh:'#ece9df',pa:'#e6e2d6',hr:'hair0',ha:'#8d8a88',fat:1.35,k:3,sl:true,ku:false},Khurana:{sh:'#b99a62',pa:'#8a7048',hr:'cap',tc:'#1d2a55',fat:1.25,k:1,sl:true,ku:false},Saxena:{sh:'#8d9a86',pa:'#4a4438',hr:'hair0',ha:'#8d8a88',k:3,sl:true,ku:false,fat:.95},'ACP Nalini':{sh:'#b99a62',pa:'#8a7048',hr:'bun',ha:'#17110e',k:4,sl:true,ku:false},Papa:{sh:'#8a7a5c',pa:'#5a4a3a',hr:'hair0',ha:'#3a3430',k:2,sl:true,ku:false}};
@@ -1891,6 +1931,22 @@ let hunt_=0;function hunter(v,dt){hunt_=1.5;const px=PL.x,pz=PL.z,D=hyp(v.x-px,v
   v.gcd=(v.gcd??1.5)-dt;if(v.gcd<=0&&v.los&&D<42&&!cutOn){v.gb=(v.gb||0)>0?v.gb-1:rr2(2,6)|0;v.gcd=v.gb>0?.12:rr2(1.1,2.4);const g={x:v.x,z:v.z,y:v.y-.1,h:ANG(px-v.x,pz-v.z),gk:2,ai:'goon',acc:2.1,cv_:v,dmg:5,L:{sc:1}};eShoot(g,D)}}
 
 /* ---- the plot ---- */
+/* ---- pranks in the scenes: a slap on the head, then a run ---- */
+const RUNP=(a,k=1)=>{const s=Math.sin(a),c=Math.cos(a);return{tL:-.2-s*.5*k,tR:-.2+s*.5*k,kL:.25+1.15*Math.max(0,c)*k,kR:.25+1.15*Math.max(0,-c)*k,aL:s*.85,aR:-s*.85,eL:-1.35,eR:-1.35,zL:.12,zR:-.12,lean:.2,yaw:s*.13,hx:0,hip:.885,w:1}};
+const PUFF={tL:-.25,tR:-.2,kL:.4,kR:.35,aL:-.75,aR:-.75,eL:-.5,eR:-.5,zL:.12,zR:-.12,lean:.62,yaw:0,hx:-.12,hip:.86,w:1};
+function slap(a,b){const X=b.x-Math.sin(b.h)*.55+Math.cos(b.h)*.45,Z=b.z-Math.cos(b.h)*.55-Math.sin(b.h)*.45;a.x=X;a.z=Z;a.y=gy(X,Z);a.h=ANG(b.x-X,b.z-Z);let t=0,hit=0;setC({f:40,d:9,fn:()=>[rel(b,2.5,1.3,1.6),rel(b,-.1,0,1.45)]});
+  CUT.u=dt=>{t+=dt;const up=sst(0,.45,t),dn=sst(.5,.62,t),bk=sst(.75,1.1,t);a.po={tL:-.1,tR:.15,kL:.1,kR:.12,aL:.1,aR:-2.55*up+.62*dn+1.7*bk,eL:-.3,eR:-.9*up+.7*dn,zL:.1,zR:-.15,lean:.06+.14*dn-.1*bk,yaw:-.3*up+.65*dn,hx:.05,hip:.885,w:1};if(!hit&&t>.58){hit=1;sfx('thud',.7);shake=Math.max(shake,.12)}
+    const j=hit?Math.exp(-(t-.58)*4)*Math.sin(Math.min(1,(t-.58)*9)*PI/2):0;b.po={tL:0,tR:0,kL:.05,kR:.05,aL:-.15*j,aR:-.15-.9*j,eL:-.3,eR:-.3-1.2*j,zL:.1,zR:-.12,lean:.03+.3*j,yaw:.2*j,hx:.5*j,hip:.885,w:1}}}
+/* a run in a circle with room around it. l: people from front to back, gap in metres */
+function runIt(l,gap){const o=[l[0].x,l[0].z];let best=null,bs=-1;for(let k=0;k<16;k++){const a=k*TAU/16,cx=o[0]+Math.sin(a)*4.2,cz=o[1]+Math.cos(a)*4.2;let s=0;for(let i=0;i<20;i++){const b=i*TAU/20;if(!touch(cx+Math.sin(b)*4.2,cz+Math.cos(b)*4.2,.5))s++}if(s>bs){bs=s;best=[cx,cz,ANG(o[0]-cx,o[1]-cz)]}}
+  const[cx,cz,a0]=best;let d=0,v=0;RUN_={cx,cz};CUT.u=dt=>{v=damp(v,4.6,3,dt);d+=v*dt;l.forEach((p,i)=>{const r=4.2-i*.25,a=a0+(d-Math.min(i*gap,d*.4+i*.7))/4.2,x=cx+Math.sin(a)*r,z=cz+Math.cos(a)*r,k=1-Math.exp(-9*dt);p.x+=(x-p.x)*k;p.z+=(z-p.z)*k;p.y=gy(p.x,p.z);p.h=a+PI/2;p.hT=null;p.po=RUNP(d*2.35+i*1.9)})}}
+let RUN_=null;
+function runCam(a,b,n=0){if(!CUT.u||!RUN_||CUT.rl!==a){CUT.rl=a;if(!CUT.run3)runIt([a,b],2.3)}const R=RUN_;return{f:n?56:46,d:9,fn:()=>{const mx=(a.x+b.x)/2,mz=(a.z+b.z)/2;return n?[[R.cx,gy(R.cx,R.cz)+1.5,R.cz],[mx,gy(mx,mz)+1.15,mz]]:[[R.cx+(mx-R.cx)*2.1,gy(mx,mz)+1.35,R.cz+(mz-R.cz)*2.1],[mx,gy(mx,mz)+1.05,mz]]}}}
+function chase3(a,b,c){runIt([a,b,c],1.9);CUT.run3=1;CUT.rl=a}
+function runEnd(a,b){if(CUT){CUT.u=null;CUT.rl=null;CUT.run3=0}RUN_=null;const q=near2(1.5);a.x=q[0];a.z=q[1];a.y=gy(q[0],q[1]);a.h=ANG(b.x-a.x,b.z-a.z);b.h=ANG(a.x-b.x,a.z-b.z);b.po=null;a.po=CUT?{...PUFF}:null}
+/* two small glasses of tea */
+function cups(){const g=new THREE.Group(),m=[0,1].map(()=>{const o=new THREE.Group(),a=new THREE.Mesh(new THREE.CylinderGeometry(.036,.028,.09,14),new THREE.MeshStandardMaterial({color:'#dfe6e6',roughness:.2,transparent:true,opacity:.45})),b=new THREE.Mesh(new THREE.CylinderGeometry(.031,.026,.068,14),new THREE.MeshStandardMaterial({color:'#a8652f',roughness:.5}));b.position.y=-.006;o.add(b,a);g.add(o);return o});g.visible=false;scene.add(g);
+  return{at(...l){g.visible=true;l.forEach((p,i)=>{const k=.5+.5*Math.sin(U.uT.value*.9+i*2.2),s=sst(.55,.95,k),A=.55+.5*s,B=A+1.25+.75*s,c_=p.L.sc,q=rel(p,(.29*Math.sin(A)+.36*Math.sin(B)+.03)*c_,(-.2+.06*s)*c_,(1.4-.29*Math.cos(A)-.36*Math.cos(B))*c_);p.po={tL:0,tR:0,kL:.04,kR:.04,aL:.05,aR:-.55-.5*s,eL:-.25,eR:-1.25-.75*s,zL:.1,zR:-.05+.2*s,lean:.03,yaw:0,hx:-.08*s,hip:.885,w:.999};m[i].position.set(...q)})},off(){scene.remove(g);g.traverse(o=>{if(o.geometry){o.geometry.dispose();o.material.dispose()}})}}}
 const MPT={mall:[-1232,449],gal:[-8602,-1452],met:[-7296,-2021],film:[-9389,-1923.5],bird:[-9235,1067],navya:[2782,-526],far:[3478,23]};
 const aer=(x,z,y,X,Z,Y,d=7,f=50)=>({p:[x,y,z],q:[X,Y,Z],t:null,raw:1,d,f});
 const look2=(p,q,t,d=7,f=46)=>({p,q,t,raw:1,d,f});
@@ -1906,7 +1962,7 @@ const RACE_=MS.find(m=>m.n==='Sector road race');MS.length=0;MS.push(
     ['Kabir','मेरे पापा राजमिस्त्री थे। इस शहर की आधी इमारतें उन्होंने अपने हाथों से बनाईं।','Mere papa raj-mistri the. Is sheher ki aadhi imaaratein unhone apne haathon se banayin.',look2([X+58,7,Z+64],[X+44,16,Z+56],[X-30,24,Z-60],8,50)],
     ['Kabir','उनका एक ही सपना था। जिस शहर को वो बनाते हैं, उसमें एक घर अपना भी हो।','Unka ek hi sapna tha. Jis sheher ko woh banate hain, usme ek ghar apna bhi ho.',face_(PL,3.2,1.6,1.15,2.3,1.1,1.4)],
     ['Kabir','बारह साल पहले उन्होंने सारी कमाई भाटी बिल्डर को दे दी। फ्लैट नहीं मिला। फिर एक दिन... पापा भी नहीं रहे।','Barah saal pehle unhone saari kamai Bhatti Builder ko de di. Flat nahi mila. Phir ek din... Papa bhi nahi rahe.',face_(PL,1.7,-.8,1.5,1.25,-.5,1.55,30)],
-    ['Bunty','ओए कबीर! आ गया मेरा शेर! बस में सोया या खड़ा आया?','Oye Kabir! Aa gaya mera sher! Bus mein soya ya khada aaya?'],
+    ['Bunty','<shout>ओए कबीर! आ गया मेरा शेर! बस में सोया या खड़ा आया?','Oye Kabir! Aa gaya mera sher! Bus mein soya ya khada aaya?'],
     ['Kabir','खड़ा आया, बंटी। पर इस बार वापस जाने के लिए नहीं आया।','Khada aaya, Bunty. Par is baar wapas jaane ke liye nahi aaya.'],
     ['Bunty','नौकरी चाहिए? गैराज में जगह है।','Naukri chahiye? Garage mein jagah hai.'],
     ['Kabir','नौकरी नहीं। पहले अम्मा के हाथ में घर की चाबी। फिर मेरी अपनी टैक्सी कंपनी, जहाँ किसी ड्राइवर का हक न मारा जाए।','Naukri nahi. Pehle Amma ke haath mein ghar ki chaabi. Phir meri apni taxi company, jahan kisi driver ka haq na maara jaye.'],
@@ -1919,7 +1975,7 @@ const RACE_=MS.find(m=>m.n==='Sector road race');MS.length=0;MS.push(
     ['Amma','तू तो मेरे हिस्से के पराँठे भी खा जाता है, बंटी।','Tu toh mere hisse ke paranthe bhi kha jaata hai, Bunty.','','Bunty'],
     ['Kabir','अम्मा, ये थैला लेकर रोज़ यहाँ क्यों बैठती हो?','Amma, yeh thaila lekar roz yahan kyun baithti ho?'],
     ['Amma','इसमें तेरे पापा की रसीदें हैं। बारह साल की। भाटी का दफ्तर रोज़ कहता है, अगले महीने आना।','Isme tere papa ki raseedein hain. Barah saal ki. Bhatti ka daftar roz kehta hai, agle mahine aana.'],
-    ['Amma','तेरे पापा आखिरी दिन भी यही थैला लेकर निकले थे। बोले थे, शाम को चाबी दिखाऊँगा... मैंने खाना दो थालियों में लगाया था।','Tere papa aakhiri din bhi yahi thaila lekar nikle the. Bole the, shaam ko chaabi dikhaunga... Maine khaana do thaaliyon mein lagaya tha.'],
+    ['Amma','<cry>तेरे पापा आखिरी दिन भी यही थैला लेकर निकले थे। बोले थे, शाम को चाबी दिखाऊँगा... वो शाम आई ही नहीं, बेटा... मैंने खाना दो थालियों में लगाया था।','Tere papa aakhiri din bhi yahi thaila lekar nikle the. Bole the, shaam ko chaabi dikhaunga... Woh shaam aayi hi nahi, beta... Maine khaana do thaaliyon mein lagaya tha.'],
     ['Kabir','अब हम नहीं जाएँगे, अम्मा। अब भाटी खुद आएगा। चाबी लेकर।','Ab hum nahi jaayenge, Amma. Ab Bhatti khud aayega. Chaabi lekar.'],
     ['Amma','गुस्से से नहीं, बेटा। तेरे पापा कहते थे, दीवार सब्र से खड़ी होती है।','Gusse se nahi, beta. Tere papa kehte the, deewar sabr se khadi hoti hai.']]);
   yield*goTo(GAR,"Drive back to Bunty's garage",{car:1,r:7});yield*say(['Bunty','भाटी बड़ी मछली है, भाई। पहले पैसा और दोस्त, फिर पंगा।','Bhatti badi machhli hai, bhai. Pehle paisa aur dost, phir panga.']);yield*wait(3)}},
@@ -1946,7 +2002,7 @@ const RACE_=MS.find(m=>m.n==='Sector road race');MS.length=0;MS.push(
     ['RJ Meher','नोएडा नया शहर है, कबीर। यहाँ हर कोई कुछ बनने आता है।','Noida naya sheher hai, Kabir. Yahan har koi kuch banne aata hai.'],
     ['Kabir','मेरे पापा इसे बनाने आए थे। फ्लैट के पैसे भाटी को दिए थे।','Mere papa ise banane aaye the. Flat ke paise Bhatti ko diye the.'],
     ['RJ Meher','भाटी? वो हर चैनल की चुप्पी खरीदता है। मेरी नहीं खरीद पाया।','Bhatti? Woh har channel ki chuppi khareedta hai. Meri nahi khareed paya.'],
-    ['RJ Meher','नब्बे सेकंड! दबाओ एक्सीलरेटर!','Nabbe second! Dabao accelerator!']]);
+    ['RJ Meher','<shout>नब्बे सेकंड! दबाओ एक्सीलरेटर!','Nabbe second! Dabao accelerator!']]);
   clock_(118);mission.watch=()=>v.hp<=0?'The car is finished':null;yield*goTo(MPT.film,'Take Meher to Film City before the show',{car:v,r:9});mtime=0;mission.watch=null;
   yield*say(['RJ Meher','दो सेकंड बाकी! कर्ज़ रहा मुझ पर, कबीर। सबूत ला दो, आवाज़ मैं दूँगी।','Do second baaki! Karz raha mujh par, Kabir. Saboot la do, awaaz main doongi.']);palOf(m).lv=1;yield*wait(6)}},
 /* 4 */{n:'Grand opening',at:[MPT.mall,'Bunty'],pay:1500,*run(){
@@ -1961,20 +2017,62 @@ const RACE_=MS.find(m=>m.n==='Sector road race');MS.length=0;MS.push(
   yield*tCut('tense',{Bhatti:V},[
     ['Bhatti','आइए आइए! ड्रीम हाइट्स फेज़ टू! सिर्फ दस प्रतिशत देकर बुक कीजिए।','Aaiye aaiye! Dream Heights Phase Two! Sirf dus pratishat dekar book kijiye.'],
     ['Kabir','फेज़ वन कहाँ है, भाटी साहब? बारह साल से मेरी माँ ढूँढ रही है।','Phase One kahan hai, Bhatti sahab? Barah saal se meri maa dhoondh rahi hai.'],
-    ['Bhatti','तू... रमेश मिस्त्री का लड़का है? वो गिर गया था ना, बेचारा।','Tu... Ramesh mistri ka ladka hai? Woh gir gaya tha na, bechara.'],
-    ['Kabir','गिरा था, या गिराया गया था?','Gira tha, ya giraya gaya tha?'],
-    ['Bhatti','लड़के को बाहर छोड़ आओ। प्यार से। हड्डियाँ गिनकर।','Ladke ko bahar chhod aao. Pyaar se. Haddiyan ginkar.']]);
+    ['Bhatti','<laugh>तू... रमेश मिस्त्री का लड़का है? वो गिर गया था ना, बेचारा।','Tu... Ramesh mistri ka ladka hai? Woh gir gaya tha na, bechara.'],
+    ['Kabir','<angry>गिरा था, या गिराया गया था?','Gira tha, ya giraya gaya tha?'],
+    ['Bhatti','<angry>लड़के को बाहर छोड़ आओ। प्यार से। हड्डियाँ गिनकर।','Ladke ko bahar chhod aao. Pyaar se. Haddiyan ginkar.']]);
   drop(V);PL.wep=0;const gs=squad(-1232,428,[[-9,-4,0,70],[9,-4,0,70],[-7,7,0,70],[7,8,0,110]],{mad:1});note(TOUCH?'HIT to punch. Every third blow is a kick':'Left click to punch. Every third blow is a kick');yield*clearG(gs,"Beat Bhatti's bouncers",'Bouncers left');
-  yield*say(['Kabir','भाटी को बोलना, फेज़ वन का हिसाब अब शुरू हुआ है।','Bhatti ko bolna, Phase One ka hisaab ab shuru hua hai.'],['Bunty','एक को मैंने गिराया! एक को! अब भाग भाई, पुलिस आ रही है!','Ek ko maine giraya! Ek ko! Ab bhaag bhai, police aa rahi hai!']);if(!PL.car&&!cars.some(c=>hyp(c.x-PL.x,c.z-PL.z)<40&&c.mode==='parked'))mCar('hatch',-1222,449,PI/2);setStars(2);yield*loseCops();yield*wait(1)}},
+  yield*say(['Kabir','भाटी को बोलना, फेज़ वन का हिसाब अब शुरू हुआ है।','Bhatti ko bolna, Phase One ka hisaab ab shuru hua hai.'],['Bunty','<laugh>हा हा हा! एक को मैंने गिराया! एक को! अब भाग भाई, पुलिस आ रही है!','Ha ha ha! Ek ko maine giraya! Ek ko! Ab bhaag bhai, police aa rahi hai!']);if(!PL.car&&!cars.some(c=>hyp(c.x-PL.x,c.z-PL.z)<40&&c.mode==='parked'))mCar('hatch',-1222,449,PI/2);setStars(2);yield*loseCops();yield*wait(1)}},
 /* 5 */{n:'The red one',at:[HOME,'Bunty'],pay:1500,*run(){
   const bt=bGar(),p=kerb(0,4,'e'),v=mCar('sport',p[0],p[1],p[2],{col:'#e01a2e'}),g=squad(p[0]-5,p[1],[[0,-3,0],[0,4,0]]);yield*tCut('hope',{Bunty:bt},[
     ['Bunty','भाटी के भतीजे ने मुझसे लाल बिजली जीटी ली थी। आज तक एक रुपया नहीं दिया।','Bhatti ke bhatije ne mujhse laal Bijli GT li thi. Aaj tak ek rupaya nahi diya.'],
     ['Kabir','मतलब गाड़ी तेरी है।','Matlab gaadi teri hai.'],
     ['Bunty','कागज़ पर भी, दिल में भी। नदी किनारे खड़ी है। ले आ। तेरी रेस में काम आएगी।','Kaagaz par bhi, dil mein bhi. Nadi kinaare khadi hai. Le aa. Teri race mein kaam aayegi.'],
     ['Bunty','और सुन, सीट पर मेरा टिफिन रखा था। दो साल पहले। खोलना मत।','Aur sun, seat par mera tiffin rakha tha. Do saal pehle. Kholna mat.']]);
-  yield*getIn(v,'Take the red Bijli GT near the river');setStars(2);yield*say(['Guard','चोर! चोर! पुलिस बुलाओ!','Chor! Chor! Police bulao!'],['Kabir','चोरी नहीं, वसूली है!','Chori nahi, vasooli hai!']);
+  yield*getIn(v,'Take the red Bijli GT near the river');setStars(2);yield*say(['Guard','<shout>चोर! चोर! पुलिस बुलाओ!','Chor! Chor! Police bulao!'],['Kabir','<shout>चोरी नहीं, वसूली है!','Chori nahi, vasooli hai!']);
   mission.watch=()=>v.hp<=0?'The Bijli GT is wrecked':null;yield*loseCops();yield*goTo(GAR,'Bring the Bijli GT to the garage',{car:v,r:7});yield*say(['Bunty','देख इसको! अब ये तेरी। जब चाहे चला।','Dekh isko! Ab yeh teri. Jab chahe chala.']);v.own=1;yield*wait(3)}},
-/* 6 */Object.assign(RACE_,{pay:2500}),
+/* 6 */{n:'Chai and a movie',at:[HOME,'Bunty'],pay:1200,*run(){
+  const bt=bGar();PL.hp=100;yield*tCut('hope',{Bunty:bt},[
+    ['Bunty','<shout>आज कोई काम नहीं! आज छुट्टी!','Aaj koi kaam nahi! Aaj chhutti!'],
+    ['Kabir','तू तो रोज़ छुट्टी पर ही रहता है।','Tu toh roz chhutti par hi rehta hai.'],
+    ['Bunty','<whisper>हिलना मत। तेरे सिर पर मच्छर बैठा है।','Hilna mat. Tere sir par machchhar baitha hai.'],
+    ['Kabir','कहाँ?','Kahan?'],
+    {s:1.25,f:()=>slap(bt,PL)},
+    ['Bunty','<laugh>हा हा हा! मार दिया! भाग बंटी, भाग!','Ha ha ha! Maar diya! Bhaag Bunty, bhaag!',()=>runCam(bt,PL)],
+    ['Kabir','<shout>रुक! कुत्ते कमीने! गधे! उल्लू के पट्ठे!','Ruk! Kutte kameene! Gadhe! Ullu ke patthe!'],
+    ['Bunty','<laugh>पकड़ के दिखा! इसकी माँ का पटाखा! हा हा हा!','Pakad ke dikha! Iski maa ka pataakha! Ha ha ha!',()=>runCam(bt,PL,1)],
+    ['Kabir','<angry>हाथ आ गया ना, तेरा पकौड़ा बना दूँगा!','Haath aa gaya na, tera pakauda bana dunga!'],
+    {s:.3,f:()=>runEnd(bt,PL)},
+    ['Bunty','<scare>बस! बस भाई! साँस फूल गई... माफ़ कर दे!','Bas! Bas bhai! Saans phool gayi... maaf kar de!'],
+    ['Kabir','<laugh>हा हा हा! दस कदम में पंक्चर! चल, चाय पिला।','Ha ha ha! Dus kadam mein puncture! Chal, chai pila.']],{fr:1,re:0});runEnd(bt,PL);PL.po=bt.po=null;
+  if(!PL.car&&!cars.some(c=>hyp(c.x-PL.x,c.z-PL.z)<30&&c.mode==='parked'))mCar('hatch',...kerb(4,4,'s',-14),{col:'#d83a3a'});join(bt,{nm:'Bunty'});
+  const T=STALLS.map(s=>[s,hyp(s[0]-PL.x,s[1]-PL.z)]).filter(q=>q[1]>160).sort((a,b)=>a[1]-b[1])[0][0];yield*goTo(T,'Go to the chai stall with Bunty',{r:4.5,foot:1});goal=null;mtext='';
+  const c0=free_p(T[0]+1.6,T[1]+1.2,.5,4),cw=guy(c0[0],c0[1],{L:{sh:'#8a8f78',pa:'#4a443a',hr:'hair0',ha:'#5a5650',k:3,ku:false,sl:false,fat:1.1}}),cup=cups();yield*tCut('hope',{Bunty:bt,'Chai waala':cw},[
+    ['Bunty','<shout>भैया! दो कड़क चाय! एक में चीनी ज़्यादा, एक में उधार ज़्यादा!','Bhaiya! Do kadak chai! Ek mein cheeni zyada, ek mein udhaar zyada!',()=>autoC(bt,cw,1)],
+    ['Chai waala','<angry>उधार तो तेरा पिछले महीने का भी बाकी है, बंटी।','Udhaar toh tera pichhle mahine ka bhi baaki hai, Bunty.','','Bunty'],
+    ['Bunty','<whisper>धीरे बोल यार। इज़्ज़त का सवाल है।','Dheere bol yaar. Izzat ka sawaal hai.','','Chai waala'],
+    ['Kabir','<laugh>हा हा हा! तेरी इज़्ज़त दस रुपये में बिक रही है!','Ha ha ha! Teri izzat dus rupaye mein bik rahi hai!'],
+    {s:1.6,c:face_(PL,2.3,-1.3,1.55,2.1,-1,1.5,42),f:()=>{CUT.u=()=>cup.at(PL,bt)}},
+    ['Kabir','पापा भी ऐसी ही टपरी पर चाय पिलाते थे। आधी खुद पीते, आधी मुझे दे देते।','Papa bhi aisi hi tapri par chai pilaate the. Aadhi khud peete, aadhi mujhe de dete.',face_(PL,1.7,-.75,1.6,1.5,-.6,1.55,38)],
+    ['Bunty','तो आज से आधी तेरी, आधी मेरी।','Toh aaj se aadhi teri, aadhi meri.'],
+    ['Kabir','<angry>तूने तो पूरी पी ली!','Tune toh poori pee li!'],
+    ['Bunty','<laugh>हा हा हा! आदत है भाई!','Ha ha ha! Aadat hai bhai!'],
+    ['Bunty','चल, पिक्चर देखते हैं! गुलमोहर मॉल में। टिकट तेरी, पॉपकॉर्न भी तेरा।','Chal, picture dekhte hain! Gulmohar Mall mein. Ticket teri, popcorn bhi tera.']],{re:0});cup.off();PL.po=bt.po=null;PL.hp=100;PL.cash=Math.max(0,PL.cash-20);
+  yield*goTo(MPT.mall,'Drive to Gulmohar Mall for the movie',{r:9});goal=null;mtext='';yield*tFade(()=>{if(PL.car)leave(true);const p=free_p(MPT.mall[0]+3,MPT.mall[1]+3,.5,6);place(p[0],p[1],0);palFoot();const q=near2(1.8);bt.x=q[0];bt.z=q[1]});yield*tCut('hope',{Bunty:bt},[
+    ['Kabir','वही मॉल है, जहाँ पिछली बार पिटे थे।','Wahi mall hai, jahan pichhli baar pite the.'],
+    ['Bunty','इस बार टिकट लेकर जाएँगे। सबसे आगे वाली सीट! गर्दन टूटे तो टूटे, पैसे बचने चाहिए!','Is baar ticket lekar jaayenge. Sabse aage waali seat! Gardan toote toh toote, paise bachne chahiye!'],
+    ['Kabir','पिक्चर का नाम क्या है?','Picture ka naam kya hai?'],
+    ['Bunty','नाम नहीं पता। पोस्टर पर धमाका है, बस।','Naam nahi pata. Poster par dhamaka hai, bas.']],{re:0});
+  let an;yield*tFade(()=>{const q=near2(4.6,2.6);an=guy(q[0],q[1],{L:{...LK.Amma,sh:'#a2493f',ha:'#2a2420',sc:.96}});an.h=ANG(PL.x-an.x,PL.z-an.z)});chap('Three hours later','AFTER THE MOVIE');yield*tCut('hope',{Bunty:bt,Aunty:an},[
+    ['Bunty','<cry>क्या पिक्चर थी यार... हीरो मर गया... मैं तो रो पड़ा...','Kya picture thi yaar... hero mar gaya... main toh ro pada...',()=>autoC(bt,PL,1)],
+    ['Kabir','तू इंटरवल से ही सो रहा था, बंटी।','Tu interval se hi so raha tha, Bunty.',()=>autoC(PL,bt,1)],
+    ['Bunty','<cry>सोते सोते रोया था...','Sote sote roya tha...',()=>autoC(bt,PL,0)],
+    ['Kabir','<laugh>हा हा हा! तेरे खर्राटे पिक्चर से तेज़ थे!','Ha ha ha! Tere kharraate picture se tez the!',()=>autoC(PL,bt,2)],
+    ['Aunty','<shout>यही है वो! खर्राटे वाला! मेरे पूरे पैसे बर्बाद कर दिए! रुक तू!','Yahi hai woh! Kharraate waala! Mere poore paise barbaad kar diye! Ruk tu!',()=>face_(an,2.5,.7,1.35,1.9,.4,1.4,40)(),'Bunty'],
+    ['Bunty','<scare>आंटी के हाथ में चप्पल है! भाग कबीर! भाग!','Aunty ke haath mein chappal hai! Bhaag Kabir! Bhaag!',()=>{chase3(bt,PL,an);return runCam(bt,an)}],
+    ['Aunty','<angry>रुक जा, उल्लू के पट्ठे!','Ruk jaa, ullu ke patthe!'],
+    ['Kabir','<laugh>हा हा हा! इसकी माँ की जय हो! भाग!','Ha ha ha! Iski maa ki jai ho! Bhaag!',()=>runCam(PL,an,1)]],{fr:1,re:0});
+  yield*tFade(()=>{runEnd(bt,PL);PL.po=bt.po=an.po=null;drop(an);const q=near2(1.7);bt.x=q[0];bt.z=q[1];bt.y=gy(q[0],q[1])});yield*say(['Bunty','<laugh>बच गए! हा हा हा! पैसे हों ना हों, हँसी तो मुफ़्त है भाई।','Bach gaye! Ha ha ha! Paise ho na ho, hansi toh muft hai bhai.'],['Kabir','चल घर। कल से असली काम शुरू।','Chal ghar. Kal se asli kaam shuru.']);yield*wait(5)}},
+/* 7 */Object.assign(RACE_,{pay:2500}),
 /* 7 */{n:'Dream Heights',at:[walk(6,0,'s'),'Amma'],pay:2000,*run(){
   const[cx,cz]=mid(6,0),w=walk(6,0,'s',5),am=who('Amma',w[0],w[1]);yield*tCut('sad',{Amma:am},[
     {c:look2([cx-60,30,cz+66],[cx-44,16,cz+58],[cx,12,cz],7,50),s:3.4},
@@ -1982,11 +2080,11 @@ const RACE_=MS.find(m=>m.n==='Sector road race');MS.length=0;MS.push(
     ['Kabir','असली कागज़ अंदर हैं, अम्मा। आप यहीं रुकना।','Asli kaagaz andar hain, Amma. Aap yahin rukna.'],
     ['Amma','संभल कर। अंदर अब मज़दूर नहीं, बंदूक वाले रहते हैं।','Sambhal kar. Andar ab mazdoor nahi, bandook waale rehte hain.']]);
   const pts=[[-30,12],[-2,-2],[30,-30],[-34,-34],[26,34]].map(([a,b])=>{const p=free_p(cx+a,cz+b,.8,7);return{x:p[0],z:p[1]}}),gs=squad(cx,cz,[[-26,8,0],[4,-4,0],[27,-27,1],[24,29,1]],{see:12});
-  itemsShow(pts);let left=pts.length,got=0;while(left){mtext='Find the property files. Take a guard’s pistol';mcount=`Files: ${5-left} of 5`;yield;if(PL.wep===1&&!got){got=1;mission.loud=1;note(TOUCH?'AIM then HIT to shoot. COVER to duck':'Right mouse aims, left shoots, R reloads, X ducks')}if(!got&&!gs.some(g=>g.gun&&g.st!=='down')&&!PL.gunOwn){giveGun(1,36);got=1}let b=null,bd=1e9;for(const p of pts)if(!p.got){const d=hyp(PL.x-p.x,PL.z-p.z);if(d<1.7&&!PL.car){p.got=1;left--;sfx('coin',.7);itemsShow(pts);if(left===2)yield*say(['Kabir','ये तो पापा की लिखावट है... "रस्सियाँ सड़ी हुई हैं। भाटी साहब को तीन बार बताया।"','Yeh toh Papa ki likhawat hai... "Rassiyan sadi hui hain. Bhatti sahab ko teen baar bataya."'])}else if(d<bd){bd=d;b=p}}goal=b?{x:b.x,z:b.z,r:1.5,foot:1}:null}
+  itemsShow(pts);let left=pts.length,got=0;while(left){mtext='Find the property files. Take a guard’s pistol';mcount=`Files: ${5-left} of 5`;yield;if(PL.wep===1&&!got){got=1;mission.loud=1;note(TOUCH?'AIM then HIT to shoot. COVER to duck':'Right mouse aims, left shoots, R reloads, X ducks')}if(!got&&!gs.some(g=>g.gun&&g.st!=='down')&&!PL.gunOwn){giveGun(1,36);got=1}let b=null,bd=1e9;for(const p of pts)if(!p.got){const d=hyp(PL.x-p.x,PL.z-p.z);if(d<1.7&&!PL.car){p.got=1;left--;sfx('coin',.7);itemsShow(pts);if(left===2)yield*say(['Kabir','<cry>ये तो पापा की लिखावट है... "रस्सियाँ सड़ी हुई हैं। भाटी साहब को तीन बार बताया।"','Yeh toh Papa ki likhawat hai... "Rassiyan sadi hui hain. Bhatti sahab ko teen baar bataya."'])}else if(d<bd){bd=d;b=p}}goal=b?{x:b.x,z:b.z,r:1.5,foot:1}:null}
   if(!PL.gunOwn)giveGun(1,36);mcount='';yield*goTo([w[0],w[1]],'Take the files to Amma',{r:3.4,foot:1});yield*tCut('sad',{Amma:am},[
-    ['Kabir','अम्मा... पापा गिरे नहीं थे। रस्सी सड़ी हुई थी। भाटी को सब पता था।','Amma... Papa gire nahi the. Rassi sadi hui thi. Bhatti ko sab pata tha.'],
-    ['Amma','...बारह साल मैंने भगवान से पूछा था, क्यों।','...Barah saal maine Bhagwan se poocha tha, kyun.'],
-    ['Amma','लोगों ने कहा, रमेश का पैर फिसला होगा। मैंने भी मान लिया था, बेटा। मैंने भी...','Logon ne kaha, Ramesh ka pair phisla hoga. Maine bhi maan liya tha, beta. Maine bhi...'],
+    ['Kabir','<cry>अम्मा... पापा गिरे नहीं थे। रस्सी सड़ी हुई थी। भाटी को सब पता था।','Amma... Papa gire nahi the. Rassi sadi hui thi. Bhatti ko sab pata tha.'],
+    ['Amma','<cry>...बारह साल मैंने भगवान से पूछा था, क्यों।','...Barah saal maine Bhagwan se poocha tha, kyun.'],
+    ['Amma','<cry>लोगों ने कहा, रमेश का पैर फिसला होगा। मैंने भी मान लिया था, बेटा। मैंने भी...','Logon ne kaha, Ramesh ka pair phisla hoga. Maine bhi maan liya tha, beta. Maine bhi...'],
     ['Kabir','और यही एक फ्लैट उसने नौ परिवारों को बेचा है। नौ।','Aur yahi ek flat usne nau parivaron ko becha hai. Nau.'],
     ['Amma','तो अब सिर्फ हमारी चाबी नहीं, बेटा। नौ चाबियाँ।','Toh ab sirf hamari chaabi nahi, beta. Nau chaabiyan.']])}},
 /* 8 */{n:'Platform one',at:[MPT.met,'RJ Meher'],pay:2600,*run(){
@@ -1996,16 +2094,16 @@ const RACE_=MS.find(m=>m.n==='Sector road race');MS.length=0;MS.push(
     ['Kabir','वो गवाही देंगे?','Woh gawahi denge?'],
     ['RJ Meher','अगर ज़िंदा पहुँचे तो। भाटी के लोग भी यहीं हैं।','Agar zinda pahunche toh. Bhatti ke log bhi yahin hain.']]);drop(m);
   const A=ARN.met,s0=free_p(A[0]-3,A[1]+2,.5,5),sx=who('Saxena',s0[0],s0[1],{hp:160});yield*goTo([sx.x,sx.z],'Find Saxena outside the station',{r:4,foot:1});yield*tCut('tense',{Saxena:sx},[
-    ['Saxena','तुम रमेश के बेटे हो? मैंने उसकी शिकायत वाली चिट्ठी दबा दी थी। माफ़ कर दो।','Tum Ramesh ke bete ho? Maine uski shikayat waali chitthi daba di thi. Maaf kar do.'],
-    ['Kabir','माफ़ी बाद में। अभी सिर नीचे!','Maafi baad mein. Abhi sir neeche!']]);if(!PL.gunOwn)giveGun(1,48);PL.wep=PL.wep||1;PL.G[1]&&(PL.G[1].a=Math.max(PL.G[1].a,48));ammoUp();mission.loud=1;sx.cr=1;sx.crW=1;
-  mission.watch=()=>sx.st==='down'?'Saxena did not make it':null;const g1=squad(A[0],A[1],[[24,-8,1],[27,6,1],[20,13,2],[-24,9,1]],{mad:1,see:60});yield*clearG(g1,'Protect Saxena. Duck behind the barriers','Gunmen');const g2=squad(A[0],A[1],[[-28,-7,2],[-26,8,1],[25,-12,3],[29,10,1,130]],{mad:1,see:60});yield*say(['Saxena','और आ रहे हैं! पीछे से!','Aur aa rahe hain! Peeche se!']);yield*clearG(g2,'Second group. Keep Saxena alive','Gunmen');
+    ['Saxena','<cry>तुम रमेश के बेटे हो? मैंने उसकी शिकायत वाली चिट्ठी दबा दी थी। माफ़ कर दो।','Tum Ramesh ke bete ho? Maine uski shikayat waali chitthi daba di thi. Maaf kar do.'],
+    ['Kabir','<shout>माफ़ी बाद में। अभी सिर नीचे!','Maafi baad mein. Abhi sir neeche!']]);if(!PL.gunOwn)giveGun(1,48);PL.wep=PL.wep||1;PL.G[1]&&(PL.G[1].a=Math.max(PL.G[1].a,48));ammoUp();mission.loud=1;sx.cr=1;sx.crW=1;
+  mission.watch=()=>sx.st==='down'?'Saxena did not make it':null;const g1=squad(A[0],A[1],[[24,-8,1],[27,6,1],[20,13,2],[-24,9,1]],{mad:1,see:60});yield*clearG(g1,'Protect Saxena. Duck behind the barriers','Gunmen');const g2=squad(A[0],A[1],[[-28,-7,2],[-26,8,1],[25,-12,3],[29,10,1,130]],{mad:1,see:60});yield*say(['Saxena','<scare>और आ रहे हैं! पीछे से!','Aur aa rahe hain! Peeche se!']);yield*clearG(g2,'Second group. Keep Saxena alive','Gunmen');
   sx.cr=0;sx.crW=0;mission.watch=null;join(sx,{nm:'Saxena',hp:200});const k0=onRd(MPT.met[0],MPT.met[1]),v=mCar('suv',k0.x+k0.tx*9,k0.z+k0.tz*9,ANG(k0.tx,k0.tz),{col:'#24382c',tough:.5});yield*getIn(v,'Get Saxena away: take the SUV');yield*palIn();
   const hs_=[0,1].map(i=>{const S=onRd(PL.x-(i?90:70),PL.z+(i?50:-30));return mCar(i?'suv':'sedan',S.x,S.z,ANG(PL.x-S.x,PL.z-S.z),{col:'#17181b',mode:'ai',drv:1,villain:1,lat:15,sid:i?1:-1,hp:75})});flw={upd(dt){for(const h of hs_)if(h.hp>0)hunter(h,dt)}};
   note(PL.G[1]?'You can shoot from the car with the pistol or SMG':'Ram them off the road');const far=onRd(PL.x+1500,PL.z+900,BIGR);mission.watch=()=>v.hp<=0?'The SUV is wrecked':null;setGoal(far.x,far.z,14,'Shake off or wreck the two cars',{});let t=0;for(;;){t+=yield;const L=hs_.filter(h=>h.hp>0);mcount=`Cars behind you: ${L.length}`;goal.off=0;if(!L.length)break;if(hyp(PL.x-far.x,PL.z-far.z)<22&&L.every(h=>hyp(h.x-PL.x,h.z-PL.z)>90))break;if(t>150)break}
   flw=null;hunt_=0;mcount='';goal=null;mission.watch=null;for(const h of hs_)if(h.hp>0)drop(h);yield*say(['Saxena','असली बहीखाता गोदाम सात में है। हर परिवार, हर रुपया।','Asli bahi-khaata Godown saat mein hai. Har parivaar, har rupaya.'],['Kabir','तो भाटी के पीछे चलते हैं। वो खुद रास्ता दिखाएगा।','Toh Bhatti ke peeche chalte hain. Woh khud raasta dikhayega.'],['Saxena','बेटा, एक बात बोलूँ? अगली बार मैं मेट्रो से ही जाऊँगा।','Beta, ek baat bolun? Agli baar main metro se hi jaaunga.']);yield*wait(9)}},
 /* 9 */{n:'Follow the builder',at:[walk(3,2,'s'),'RJ Meher'],pay:2200,*run(){
   const w=walk(3,2,'s',4),m=who('RJ Meher',w[0],w[1]);if(!PL.car)mCar('sedan',...kerb(3,2,'s',-14),{col:'#39546e'});yield*tCut('tense',{'RJ Meher':m},[
-    ['RJ Meher','काली स्कॉर्पियो, दफ्तर के गेट से। भाटी खुद चला रहा है।','Kaali Scorpio, daftar ke gate se. Bhatti khud chala raha hai.'],
+    ['RJ Meher','<whisper>काली स्कॉर्पियो, दफ्तर के गेट से। भाटी खुद चला रहा है।','Kaali Scorpio, daftar ke gate se. Bhatti khud chala raha hai.'],
     ['Kabir','गोदाम सात। आज देख लेते हैं कहाँ है।','Godown saat. Aaj dekh lete hain kahan hai.'],
     ['RJ Meher','ज़्यादा पास मत जाना। वो शीशे में फिल्मी विलेन की तरह देखता है।','Zyada paas mat jaana. Woh sheeshe mein filmi villain ki tarah dekhta hai.']]);
   yield*needCar();const s=kerb(3,2,'e',-46),v=mCar('suv',s[0],s[1],s[2],{col:'#101014',mode:'ai',drv:1,villain:1,god:1,lat:17});v.path=route(v.x,v.z,...kerb(7,5,'w').slice(0,2),4).slice(1);v.h=ANG(v.path[0][0]-v.x,v.path[0][1]-v.z);
@@ -2023,8 +2121,8 @@ const RACE_=MS.find(m=>m.n==='Sector road race');MS.length=0;MS.push(
   yield*tCut('tense',{Khurana:I,Bhatti:B},[
     ['Khurana','भाटी साहब, लिफ़ाफ़ा हल्का है इस बार।','Bhatti sahab, lifafa halka hai is baar.',()=>autoC(I,B,1)],
     ['Bhatti','लड़के को उठा लो, अगली बार भारी होगा। अरे... वो कौन है वहाँ, फ़ोन लेकर?','Ladke ko utha lo, agli baar bhaari hoga. Arre... woh kaun hai wahan, phone lekar?',()=>autoC(B,I,1)],
-    ['Khurana','कबीर! सब यूनिट, सेक्टर अठारह! पकड़ो इसे!','Kabir! Sab unit, Sector atharah! Pakdo ise!',()=>autoC(I,B,2)]],{fr:1});drop(I);drop(B);
-  PL.wep=W&&PL.G[W]?W:0;ammoUp();if(!PL.car)mCar('creta',...free_p(PL.x+4,PL.z+2,1.4,8),0,{col:'#d8d8d4'});setStars(3);heat=3;yield*loseCops('Escape with the video. Get out of sight');yield*say(['RJ Meher','वीडियो आ गया! खुराना अब हमारी जेब में है।','Video aa gaya! Khurana ab hamari jeb mein hai.']);yield*wait(4)}},
+    ['Khurana','<shout>कबीर! सब यूनिट, सेक्टर अठारह! पकड़ो इसे!','Kabir! Sab unit, Sector atharah! Pakdo ise!',()=>autoC(I,B,2)]],{fr:1});drop(I);drop(B);
+  PL.wep=W&&PL.G[W]?W:0;ammoUp();if(!PL.car)mCar('creta',...free_p(PL.x+4,PL.z+2,1.4,8),0,{col:'#d8d8d4'});setStars(3);heat=3;yield*loseCops('Escape with the video. Get out of sight');yield*say(['RJ Meher','<laugh>हा हा हा! वीडियो आ गया! खुराना अब हमारी जेब में है।','Ha ha ha! Video aa gaya! Khurana ab hamari jeb mein hai.']);yield*wait(4)}},
 /* 11 */{n:'The long drive',at:[HOME,'Bunty'],pay:3000,*run(){
   const bt=bGar();yield*tCut('hope',{Bunty:bt},[
     ['Bunty','चल, गाड़ी निकाल। कल गोदाम है। आज सिर्फ तू, मैं और एक्सप्रेसवे।','Chal, gaadi nikaal. Kal godown hai. Aaj sirf tu, main aur Expressway.'],
@@ -2034,50 +2132,50 @@ const RACE_=MS.find(m=>m.n==='Sector road race');MS.length=0;MS.push(
     ['Bunty','नोएडा है भाई। तू पलक झपक, एक टावर खड़ा।','Noida hai bhai. Tu palak jhapak, ek tower khada.']]);
   join(bt,{nm:'Bunty'});let v=PL.car||cars.find(c=>c.hp>60&&!c.drv&&!c.lock&&!c.parkC&&c.T.max>30&&hyp(c.x-PL.x,c.z-PL.z)<24);if(!v)v=mCar('fortuner',52+GDX,-49+GDZ,-PI/2,{col:'#0b0b0d'});own(v);if(PL.car!==v)yield*getIn(v,'Get in the car with Bunty');yield*palIn();v.hp=Math.max(v.hp,100);
   mission.watch=()=>v.hp<=0?'The car is finished':null;yield*rideTalk(MPT.far,'Take a long drive with Bunty. No hurry',v,'Bunty',[
-    [['Bunty','सीट पीछे कर लूँ? आराम से चलना। आज किसी का पीछा नहीं करना।','Seat peeche kar loon? Aaram se chalna. Aaj kisi ka peechha nahi karna.'],['Kabir','सीट टूटी तो पैसे तेरे।','Seat tooti toh paise tere.'],['Bunty','गाड़ी भी मेरी है, भाई।','Gaadi bhi meri hai, bhai.']],
-    [['Bunty','एक सवाल है। नोएडा में सेक्टर अठारह के बाद उन्नीस आता है, फिर सत्ताईस। बीच वाले कहाँ गए?','Ek sawaal hai. Noida mein Sector atharah ke baad unnees aata hai, phir sattaees. Beech waale kahan gaye?'],['Kabir','पार्किंग ढूँढने गए होंगे।','Parking dhoondhne gaye honge.'],['Bunty','हा हा! ये सही था।','Ha ha! Yeh sahi tha.']],
-    [['Bunty','मैंने एक बार जिम जॉइन किया था। सेक्टर बासठ में।','Maine ek baar gym join kiya tha. Sector baasath mein.'],['Kabir','कितने दिन गया?','Kitne din gaya?'],['Bunty','फॉर्म भरने गया था। लिफ्ट बंद थी, वापस आ गया।','Form bharne gaya tha. Lift band thi, wapas aa gaya.']],
+    [['Bunty','सीट पीछे कर लूँ? आराम से चलना। आज किसी का पीछा नहीं करना।','Seat peeche kar loon? Aaram se chalna. Aaj kisi ka peechha nahi karna.'],['Kabir','सीट टूटी तो पैसे तेरे।','Seat tooti toh paise tere.'],['Bunty','<laugh>हा हा हा! साला कंजूस!','Ha ha ha! Saala kanjoos!'],['Bunty','गाड़ी भी मेरी है, भाई।','Gaadi bhi meri hai, bhai.']],
+    [['Bunty','एक सवाल है। नोएडा में सेक्टर अठारह के बाद उन्नीस आता है, फिर सत्ताईस। बीच वाले कहाँ गए?','Ek sawaal hai. Noida mein Sector atharah ke baad unnees aata hai, phir sattaees. Beech waale kahan gaye?'],['Kabir','पार्किंग ढूँढने गए होंगे।','Parking dhoondhne gaye honge.'],['Bunty','<laugh>हा हा! ये सही था।','Ha ha! Yeh sahi tha.']],
+    [['Bunty','मैंने एक बार जिम जॉइन किया था। सेक्टर बासठ में।','Maine ek baar gym join kiya tha. Sector baasath mein.'],['Kabir','कितने दिन गया?','Kitne din gaya?'],['Bunty','<laugh>फॉर्म भरने गया था। हा हा! लिफ्ट बंद थी, वापस आ गया।','Form bharne gaya tha. Ha ha! Lift band thi, wapas aa gaya.']],
     [['Kabir','बंटी, तुझे पापा याद हैं?','Bunty, tujhe Papa yaad hain?'],['Bunty','याद? मेरी पहली साइकिल उन्होंने ही तो ठीक की थी। पैसे नहीं लिए। बोले, बड़ा होकर किसी और की ठीक कर देना।','Yaad? Meri pehli cycle unhone hi toh theek ki thi. Paise nahi liye. Bole, bada hokar kisi aur ki theek kar dena.'],['Bunty','गैराज इसीलिए खोला था मैंने।','Garage isiliye khola tha maine.']],
-    [['Kabir','तूने कभी बताया नहीं।','Tune kabhi bataya nahi.'],['Bunty','तू कभी रुका ही नहीं, कबीर। बारह साल... एक फ़ोन भी नहीं किया।','Tu kabhi ruka hi nahi, Kabir. Barah saal... ek phone bhi nahi kiya.'],['Kabir','क्या बोलता? माँ का घर नहीं दिला पाया, ये?','Kya bolta? Maa ka ghar nahi dila paaya, yeh?'],['Bunty','बस इतना बोल देता... कि ज़िंदा हूँ।','Bas itna bol deta... ki zinda hoon.']],
-    [['Bunty','छोड़ यार, रुला देगा। भूख लगी है।','Chhod yaar, rula dega. Bhookh lagi hai.'],['Kabir','अभी तो छोले भटूरे खाए थे। चार प्लेट।','Abhi toh chhole bhature khaaye the. Chaar plate.'],['Bunty','तीन। एक तो तेरी थी, बस मैंने खा ली।','Teen. Ek toh teri thi, bas maine kha li.']],
-    [['Bunty','मेहर अच्छी लड़की है।','Meher achhi ladki hai.'],['Kabir','हम्म।','Hmm.'],['Bunty','हम्म? हम्म क्या होता है? भाई, रेडियो पर तेरा नाम लेते हुए उसकी आवाज़ बदल जाती है।','Hmm? Hmm kya hota hai? Bhai, radio par tera naam lete hue uski awaaz badal jaati hai.'],['Kabir','नेटवर्क होगा।','Network hoga.']],
-    [['Kabir','पता है, टैक्सी कंपनी का पहला ड्राइवर कौन होगा?','Pata hai, taxi company ka pehla driver kaun hoga?'],['Bunty','मैं? मैं तो मालिक बनूँगा!','Main? Main toh maalik banunga!'],['Kabir','मालिक अम्मा हैं। तू उनका मुनीम।','Maalik Amma hain. Tu unka muneem.'],['Bunty','फिर तो चाय भी मुझे ही बनानी पड़ेगी।','Phir toh chai bhi mujhe hi banani padegi.']],
-    [['Bunty','कबीर... अगर कोई अपना, बहुत बड़ी गलती कर दे... तो तू क्या करेगा?','Kabir... agar koi apna, bahut badi galti kar de... toh tu kya karega?'],['Kabir','अपना है तो पहले पूछूँगा, क्यों।','Apna hai toh pehle poochhunga, kyun.'],['Bunty','...और अगर उसके पास जवाब न हो?','...Aur agar uske paas jawaab na ho?'],['Kabir','तू ठीक है ना, बंटी?','Tu theek hai na, Bunty?'],['Bunty','हाँ हाँ... भूख में ऐसी बातें निकल जाती हैं। आगे देख, आगे!','Haan haan... bhookh mein aisi baatein nikal jaati hain. Aage dekh, aage!']]]);
+    [['Kabir','तूने कभी बताया नहीं।','Tune kabhi bataya nahi.'],['Bunty','तू कभी रुका ही नहीं, कबीर। बारह साल... एक फ़ोन भी नहीं किया।','Tu kabhi ruka hi nahi, Kabir. Barah saal... ek phone bhi nahi kiya.'],['Kabir','क्या बोलता? माँ का घर नहीं दिला पाया, ये?','Kya bolta? Maa ka ghar nahi dila paaya, yeh?'],['Bunty','<cry>बस इतना बोल देता... कि ज़िंदा हूँ।','Bas itna bol deta... ki zinda hoon.']],
+    [['Bunty','छोड़ यार, रुला देगा। भूख लगी है।','Chhod yaar, rula dega. Bhookh lagi hai.'],['Kabir','<laugh>अभी तो छोले भटूरे खाए थे। चार प्लेट।','Abhi toh chhole bhature khaaye the. Chaar plate.'],['Bunty','तीन। एक तो तेरी थी, बस मैंने खा ली।','Teen. Ek toh teri thi, bas maine kha li.']],
+    [['Bunty','मेहर अच्छी लड़की है।','Meher achhi ladki hai.'],['Kabir','हम्म।','Hmm.'],['Bunty','हम्म? हम्म क्या होता है? भाई, रेडियो पर तेरा नाम लेते हुए उसकी आवाज़ बदल जाती है।','Hmm? Hmm kya hota hai? Bhai, radio par tera naam lete hue uski awaaz badal jaati hai.'],['Kabir','नेटवर्क होगा।','Network hoga.'],['Bunty','<laugh>हा हा हा! नेटवर्क! गधा है तू, पूरा उल्लू का पट्ठा!','Ha ha ha! Network! Gadha hai tu, poora ullu ka pattha!']],
+    [['Kabir','पता है, टैक्सी कंपनी का पहला ड्राइवर कौन होगा?','Pata hai, taxi company ka pehla driver kaun hoga?'],['Bunty','मैं? मैं तो मालिक बनूँगा!','Main? Main toh maalik banunga!'],['Kabir','मालिक अम्मा हैं। तू उनका मुनीम।','Maalik Amma hain. Tu unka muneem.'],['Bunty','फिर तो चाय भी मुझे ही बनानी पड़ेगी।','Phir toh chai bhi mujhe hi banani padegi.'],['Kabir','<laugh>हा हा हा! और पकौड़े भी!','Ha ha ha! Aur pakaude bhi!']],
+    [['Bunty','<whisper>कबीर... अगर कोई अपना, बहुत बड़ी गलती कर दे... तो तू क्या करेगा?','Kabir... agar koi apna, bahut badi galti kar de... toh tu kya karega?'],['Kabir','अपना है तो पहले पूछूँगा, क्यों।','Apna hai toh pehle poochhunga, kyun.'],['Bunty','...और अगर उसके पास जवाब न हो?','...Aur agar uske paas jawaab na ho?'],['Kabir','तू ठीक है ना, बंटी?','Tu theek hai na, Bunty?'],['Bunty','हाँ हाँ... भूख में ऐसी बातें निकल जाती हैं। आगे देख, आगे!','Haan haan... bhookh mein aisi baatein nikal jaati hain. Aage dekh, aage!']]]);
   mission.watch=null;yield*tFade(()=>{leave(true);const p=free_p(MPT.far[0]+7,MPT.far[1]+7,.5,9);place(p[0],p[1],0);palFoot()});yield*tCut('sad',{Bunty:bt},[
     ['Bunty','यही जगह थी। पापा जी यहीं खड़े होकर बोले थे, एक दिन इस शहर की हर खिड़की में रोशनी होगी।','Yahi jagah thi. Papa ji yahin khade hokar bole the, ek din is sheher ki har khidki mein roshni hogi.'],
     ['Kabir','रोशनी तो है। बस हमारी खिड़की नहीं है।','Roshni toh hai. Bas hamari khidki nahi hai.'],
     ['Bunty','होगी, भाई। होगी।','Hogi, bhai. Hogi.'],
     ['Kabir','शुक्रिया, बंटी। बारह साल में पहली बार हँसा हूँ आज।','Shukriya, Bunty. Barah saal mein pehli baar hansa hoon aaj.'],
-    ['Bunty','...ऐसे मत बोल, यार।','...Aise mat bol, yaar.'],
+    ['Bunty','<cry>...ऐसे मत बोल, यार।','...Aise mat bol, yaar.'],
     ['Kabir','तेरा फ़ोन बज रहा है। किसका है?','Tera phone baj raha hai. Kiska hai?'],
-    ['Bunty','कोई नहीं। बैंक वाले हैं। चल... चलते हैं।','Koi nahi. Bank waale hain. Chal... chalte hain.']]);yield*wait(1)}},
+    ['Bunty','<scare>कोई नहीं। बैंक वाले हैं। चल... चलते हैं।','Koi nahi. Bank waale hain. Chal... chalte hain.']]);yield*wait(1)}},
 /* 12 */{n:'Godown 7',at:[HOME,'Bunty'],pay:3500,*run(){
   const bt=bGar();yield*tCut('tense',{Bunty:bt},[
-    ['Bunty','कबीर... मत जा। भाटी से मैं बात कर लूँगा।','Kabir... mat jaa. Bhatti se main baat kar loonga.'],
+    ['Bunty','<scare>कबीर... मत जा। भाटी से मैं बात कर लूँगा।','Kabir... mat jaa. Bhatti se main baat kar loonga.'],
     ['Kabir','तू? तू भाटी से क्या बात करेगा?','Tu? Tu Bhatti se kya baat karega?'],
     ['Bunty','कुछ नहीं। ये ले, रखवाली के लिए। और वापस आना, समझा?','Kuch nahi. Yeh le, rakhwali ke liye. Aur wapas aana, samjha?']]);giveGun(2,150);if(!PL.G[1])giveGun(1,60,1);note(TOUCH?'New: SMG. SWAP changes weapon':'New: SMG. Q or the wheel changes weapon');
   if(!PL.car&&!cars.some(c=>c.own&&hyp(c.x-PL.x,c.z-PL.z)<30))mCar('suv',52+GDX,-49+GDZ,-PI/2,{col:'#24382c'});yield*goTo(kerb(7,5,'w'),'Drive to Godown 7',{r:9});const[cx,cz]=mid(7,5);mission.loud=1;
   yield*say(['Kabir','पापा की रस्सी, अम्मा के आँसू। सब इसी दीवार के पीछे है।','Papa ki rassi, Amma ke aansoo. Sab isi deewar ke peeche hai.']);const gs=squad(cx,cz,[[-3,-2,1],[4,1,2],[14,14,1],[20,20,2,150],[12,26,1],[-4,16,3],[26,12,1],[2,30,2]],{see:24});yield*clearG(gs,'Clear the warehouse yard');
   const lp=free_p(cx+20,cz+20,.6,8),L={x:lp[0],z:lp[1]};itemsShow([L]);dropG(4,L.x+1.6,L.z,90);yield*goTo([L.x,L.z],'Take the ledger',{r:2.2,foot:1});itemsShow([]);sfx('coin',.8);mission.loud=0;
-  yield*phoneUp([['Kabir','मेहर, बहीखाता मिल गया। हर परिवार, हर रुपया, सब लिखा है।','Meher, bahi-khaata mil gaya. Har parivaar, har rupaya, sab likha hai.'],['Bhatti','मेहर नहीं, बेटा। भाटी बोल रहा हूँ। तेरी अम्मा मेरे साथ चाय पी रही हैं।','Meher nahi, beta. Bhatti bol raha hoon. Teri Amma mere saath chai pee rahi hain.'],['Kabir','...अम्मा?','...Amma?'],['Bhatti','बहीखाता लेकर आ। अकेला। वरना एक और रस्सी टूटेगी।','Bahi-khaata lekar aa. Akela. Warna ek aur rassi tootegi.']]);yield*wait(1)}},
+  yield*phoneUp([['Kabir','मेहर, बहीखाता मिल गया। हर परिवार, हर रुपया, सब लिखा है।','Meher, bahi-khaata mil gaya. Har parivaar, har rupaya, sab likha hai.'],['Bhatti','<angry>मेहर नहीं, बेटा। भाटी बोल रहा हूँ। तेरी अम्मा मेरे साथ चाय पी रही हैं।','Meher nahi, beta. Bhatti bol raha hoon. Teri Amma mere saath chai pee rahi hain.'],['Kabir','<scare>...अम्मा?','...Amma?'],['Bhatti','<angry>बहीखाता लेकर आ। अकेला। वरना एक और रस्सी टूटेगी।','Bahi-khaata lekar aa. Akela. Warna ek aur rassi tootegi.']]);yield*wait(1)}},
 /* 12 */{n:'The river bank',at:[HOME,'Bunty'],pay:4000,*run(){
   const bt=bGar();yield*tCut('sad',{Bunty:bt},[
-    ['Kabir','उसे अम्मा का पता किसने दिया, बंटी?','Use Amma ka pata kisne diya, Bunty?'],
-    ['Bunty','...मैंने। गैराज का कर्ज़ भाटी का है। उसने कहा था सिर्फ नज़र रखनी है। मुझे नहीं पता था, कबीर!','...Maine. Garage ka karz Bhatti ka hai. Usne kaha tha sirf nazar rakhni hai. Mujhe nahi pata tha, Kabir!'],
-    ['Kabir','बचपन से भाई कहा तुझे।','Bachpan se bhai kaha tujhe.'],
-    ['Bunty','तो भाई की तरह एक मौका दे। अम्मा ओखला के पक्षी विहार पर हैं। मैं साथ चलूँगा।','Toh bhai ki tarah ek mauka de. Amma Okhla ke pakshi vihaar par hain. Main saath chalunga.']]);giveGun(4,150);if(!PL.G[2])giveGun(2,120,1);PL.hp=100;join(bt,{nm:'Bunty',gk:2});
+    ['Kabir','<angry>उसे अम्मा का पता किसने दिया, बंटी?','Use Amma ka pata kisne diya, Bunty?'],
+    ['Bunty','<cry>...मैंने। गैराज का कर्ज़ भाटी का है। उसने कहा था सिर्फ नज़र रखनी है। मुझे नहीं पता था, कबीर!','...Maine. Garage ka karz Bhatti ka hai. Usne kaha tha sirf nazar rakhni hai. Mujhe nahi pata tha, Kabir!'],
+    ['Kabir','<angry>बचपन से भाई कहा तुझे।','Bachpan se bhai kaha tujhe.'],
+    ['Bunty','<cry>तो भाई की तरह एक मौका दे। अम्मा ओखला के पक्षी विहार पर हैं। मैं साथ चलूँगा।','Toh bhai ki tarah ek mauka de. Amma Okhla ke pakshi vihaar par hain. Main saath chalunga.']]);giveGun(4,150);if(!PL.G[2])giveGun(2,120,1);PL.hp=100;join(bt,{nm:'Bunty',gk:2});
   let v=PL.car||cars.find(c=>c.hp>60&&!c.drv&&!c.lock&&!c.parkC&&hyp(c.x-PL.x,c.z-PL.z)<24);if(!v)v=mCar('fortuner',52+GDX,-49+GDZ,-PI/2,{col:'#0b0b0d'});if(PL.car!==v)yield*getIn(v,'Get in the car with Bunty');own(v);yield*palIn();if(!PL.car)yield*getIn(v,'Get back in the car');palRide();
   yield*tRide(MPT.bird,520,'tense',[
-    ['Bunty','नदी के किनारे आठ आदमी हैं। रायफल वाले भी।','Nadi ke kinaare aath aadmi hain. Rifle waale bhi.'],
+    ['Bunty','<whisper>नदी के किनारे आठ आदमी हैं। रायफल वाले भी।','Nadi ke kinaare aath aadmi hain. Rifle waale bhi.'],
     ['Kabir','तू मेरे साथ चलेगा। कंधे से कंधा।','Tu mere saath chalega. Kandhe se kandha.'],
     ['Bunty','याद है, सेक्टर पंद्रह की झुग्गी में एक ही कंबल था? तू हमेशा मेरी तरफ सरका देता था।','Yaad hai, Sector pandrah ki jhuggi mein ek hi kambal tha? Tu hamesha meri taraf sarka deta tha.'],
     ['Kabir','क्योंकि तू खर्राटे मारता था। कंबल से मुँह ढकना पड़ता था तेरा।','Kyunki tu kharraate maarta tha. Kambal se munh dhakna padta tha tera.'],
     ['Bunty','और अगर मैं न निकल पाऊँ तो... गैराज तेरा।','Aur agar main na nikal paaun toh... garage tera.']]);
   yield*goTo(MPT.bird,'Drive to the bird sanctuary by the river',{r:16,sp:9});const A=ARN.bird,am=who('Amma',...free_p(A[0]+A[2]*19,A[1]+A[3]*19,.5,4),{face:0});mission.loud=1;
-  const g=squad(A[0],A[1],[[-8,-6,1],[7,-8,2],[-12,6,1],[12,5,2],[0,10,3]],{see:30});yield*clearG(g,'Fight your way to Amma. Move from cover to cover','Gunmen');yield*say(['Bunty','दाईं तरफ से और आ रहे हैं!','Daayin taraf se aur aa rahe hain!']);const g2=squad(A[0],A[1],[[16,-12,4],[-17,10,2],[14,13,1],[-6,17,4,170]],{mad:1,see:60});if(PL.hp<70)dropG(0,PL.x+2,PL.z+2);yield*clearG(g2,'Stop the last group','Gunmen');
+  const g=squad(A[0],A[1],[[-8,-6,1],[7,-8,2],[-12,6,1],[12,5,2],[0,10,3]],{see:30});yield*clearG(g,'Fight your way to Amma. Move from cover to cover','Gunmen');yield*say(['Bunty','<shout>दाईं तरफ से और आ रहे हैं!','Daayin taraf se aur aa rahe hain!']);const g2=squad(A[0],A[1],[[16,-12,4],[-17,10,2],[14,13,1],[-6,17,4,170]],{mad:1,see:60});if(PL.hp<70)dropG(0,PL.x+2,PL.z+2);yield*clearG(g2,'Stop the last group','Gunmen');
   yield*goTo([am.x,am.z],'Reach Amma',{r:2.6,foot:1});mission.loud=0;yield*tCut('sad',{Amma:am,Bunty:bt},[
     ['Amma','मुझे पता था तू आएगा। चाय ठंडी थी उनकी।','Mujhe pata tha tu aayega. Chai thandi thi unki.'],
-    ['Bunty','अम्मा... ये सब मेरी वजह से हुआ।','Amma... yeh sab meri wajah se hua.'],
+    ['Bunty','<cry>अम्मा... ये सब मेरी वजह से हुआ।','Amma... yeh sab meri wajah se hua.'],
     ['Amma','गलती मान ली, तो आधी मिट गई। बाकी आधी साथ मिलकर मिटाओ।','Galti maan li, toh aadhi mit gayi. Baaki aadhi saath milkar mitao.','','Bunty'],
     ['Kabir','बंटी, मेहर को फ़ोन कर। आज रात पूरा नोएडा सुनेगा।','Bunty, Meher ko phone kar. Aaj raat poora Noida sunega.']])}},
 /* 13 */{n:'Live from the tower',at:[MPT.navya,'RJ Meher'],pay:5000,*run(){
@@ -2088,49 +2186,50 @@ const RACE_=MS.find(m=>m.n==='Sector road race');MS.length=0;MS.push(
     ['RJ Meher','तो बाकी दो मिनट तुम्हारे।','Toh baaki do minute tumhare.'],
     ['Bunty','हमारे! मैं भी हूँ यहाँ। हर बार मुझे भूल जाते हो।','Hamare! Main bhi hoon yahan. Har baar mujhe bhool jaate ho.'],
     ['Kabir','पढ़ना शुरू करो। नीचे हम हैं।','Padhna shuru karo. Neeche hum hain.']]);drop(m);join(bt,{nm:'Bunty',gk:4,hp:200});if(!PL.gunOwn)giveGun(4,120);for(const g of PL.G)if(g)g.a=Math.max(g.a,60);ammoUp();mission.loud=1;PL.hp=100;yield*goTo([A[0],A[1]],'Take position in the plaza',{r:5,foot:1});dropG(0,A[0]+4,A[1]+1);dropG(4,A[0]-4,A[1]+1,120);dropG(3,A[0]-2,A[1]-3,24);DRP.slice(-3).forEach(d=>d.keep=1);
-  let pc=0;const wv=[[[-26,-9,1],[-24,8,2],[26,-6,1],[23,9,1]],[[27,8,2],[24,-10,4],[-27,-8,3],[-22,11,2],[4,24,1]],[[-28,4,4],[28,-4,4],[0,26,3],[-20,-12,2],[21,12,2,170]]],TXT=[['RJ Meher','ये सिटी एफ एम है। आज गाने नहीं, सच बजेगा।','Yeh City FM hai. Aaj gaane nahi, sach bajega.'],['RJ Meher','परिवार नंबर चार। श्रीमती वर्मा। बाईस लाख रुपये।','Parivaar number chaar. Shrimati Verma. Baees lakh rupaye.'],['RJ Meher','और आखिरी नाम... रमेश, राजमिस्त्री। बारह साल।','Aur aakhiri naam... Ramesh, raj-mistri. Barah saal.']];
+  let pc=0;const wv=[[[-26,-9,1],[-24,8,2],[26,-6,1],[23,9,1]],[[27,8,2],[24,-10,4],[-27,-8,3],[-22,11,2],[4,24,1]],[[-28,4,4],[28,-4,4],[0,26,3],[-20,-12,2],[21,12,2,170]]],TXT=[['RJ Meher','ये सिटी एफ एम है। आज गाने नहीं, सच बजेगा।','Yeh City FM hai. Aaj gaane nahi, sach bajega.'],['RJ Meher','परिवार नंबर चार। श्रीमती वर्मा। बाईस लाख रुपये।','Parivaar number chaar. Shrimati Verma. Baees lakh rupaye.'],['RJ Meher','<cry>और आखिरी नाम... रमेश, राजमिस्त्री। बारह साल।','Aur aakhiri naam... Ramesh, raj-mistri. Barah saal.']];
   for(let w=0;w<3;w++){yield*say(TXT[w]);const g=squad(A[0],A[1],wv[w],{mad:1,see:70});for(const p of g){p.mad=1}for(;;){const dt=yield,l=g.filter(p=>p.st!=='down');pc=Math.min((w+1)*33.4,pc+dt*1.1);mtext='Hold the plaza while Meher is on air';mcount=`On air: ${pc|0}% · attackers ${l.length}`;if(!l.length)break;let b=l[0],bd=1e9;for(const p of l){const d=hyp(p.x-PL.x,p.z-PL.z);if(d<bd){bd=d;b=p}}goal={x:b.x,z:b.z,r:1,e:b}}pc=(w+1)*33.4;sfx('good',.4);yield*wait(1.6)}
   mcount='';goal=null;mission.loud=0;const n0=near2(2),N=who('ACP Nalini',n0[0],n0[1]),k1=near2(2.7,.9),I=who('Khurana',k1[0],k1[1]);yield*tCut('hero',{'ACP Nalini':N,Khurana:I},[
     ['ACP Nalini','कबीर? मैं एसीपी नलिनी रावत। बंदूक नीचे। पूरा शहर सुन रहा है तुम्हें।','Kabir? Main ACP Nalini Rawat. Bandook neeche. Poora sheher sun raha hai tumhein.'],
-    ['Khurana','मैडम, यही है वो अपराधी! मैंने खुद...','Madam, yahi hai woh apradhi! Maine khud...','','ACP Nalini'],
+    ['Khurana','<scare>मैडम, यही है वो अपराधी! मैंने खुद...','Madam, yahi hai woh apradhi! Maine khud...','','ACP Nalini'],
     ['ACP Nalini','आपका वीडियो भी देखा मैंने, खुराना। शुक्रवार वाला लिफ़ाफ़ा। वर्दी उतारिए।','Aapka video bhi dekha maine, Khurana. Shukravaar waala lifafa. Vardi utaariye.','','Khurana'],
     ['Kabir','और भाटी?','Aur Bhatti?'],
     ['ACP Nalini','मास्टर चाबियाँ लेकर भाग रहा है। मेरी गाड़ियाँ दस मिनट दूर हैं।','Master chaabiyan lekar bhaag raha hai. Meri gaadiyan dus minute door hain.'],
     ['Kabir','मैं दो मिनट दूर हूँ।','Main do minute door hoon.']])}},
 /* 14 */{n:'Possession day',at:[walk(5,1,'s'),'Bunty'],pay:10000,*run(){
   const w=walk(5,1,'s',4),bt=who('Bunty',w[0],w[1]);if(!PL.car||PL.car.T.max<40)mCar('sport',...kerb(5,1,'s',-12),{col:'#e01a2e',own:1});yield*tCut('hero',{Bunty:bt},[
-    ['Bunty','भाटी एक्सप्रेसवे की तरफ निकला है! काली स्कॉर्पियो!','Bhatti Expressway ki taraf nikla hai! Kaali Scorpio!'],
-    ['Kabir','आज नहीं भागेगा। बैठ!','Aaj nahi bhaagega. Baith!'],['Bunty','बेल्ट लगा लूँ? तेरी ड्राइविंग भाटी से ज़्यादा खतरनाक है।','Belt laga loon? Teri driving Bhatti se zyada khatarnaak hai.']]);
+    ['Bunty','<shout>भाटी एक्सप्रेसवे की तरफ निकला है! काली स्कॉर्पियो!','Bhatti Expressway ki taraf nikla hai! Kaali Scorpio!'],
+    ['Kabir','<shout>आज नहीं भागेगा। बैठ!','Aaj nahi bhaagega. Baith!'],['Bunty','बेल्ट लगा लूँ? तेरी ड्राइविंग भाटी से ज़्यादा खतरनाक है।','Belt laga loon? Teri driving Bhatti se zyada khatarnaak hai.']]);
   join(bt,{nm:'Bunty',gk:2,hp:200});yield*needCar();yield*palIn();let p=onRd(PL.x-70,PL.z,BIGR);const v=mCar('suv',p.x,p.z,ANG(p.tx,p.tz),{col:'#101014',mode:'ai',drv:1,villain:1,lat:17});v.hp=100;const gd=mCar('sedan',p.x-p.tx*16,p.z-p.tz*16,ANG(p.tx,p.tz),{col:'#17181b',mode:'ai',drv:1,villain:1,lat:15,hp:70,sid:1});big('Stop Bhatti','Ram or shoot his car until it gives up','#ffffff');let wt=1.5,far=0;flw={upd(dt){if(gd.hp>0)hunter(gd,dt)}};
   setGoal(v.x,v.z,3,"Stop Bhatti's black Scorpio",{e:v,quiet:1});const nx=()=>{for(let k=0;k<20;k++){const a=R0()*TAU,d=rr2(350,900),S=onRd(v.x+Math.sin(a)*d,v.z+Math.cos(a)*d,BIGR);if(hyp(S.x-v.x,S.z-v.z)>200&&hyp(S.x-PL.x,S.z-PL.z)>90){const r=route(v.x,v.z,S.x,S.z,4).slice(1);if(r.length>2)return r}}return route(v.x,v.z,...CAMP,4).slice(1)};v.path=nx();
   if(ckN(14)<1){for(;;){const dt=yield;goal.x=v.x;goal.z=v.z;const D=hyp(v.x-PL.x,v.z-PL.z);mcount=`Bhatti's car: ${Math.max(0,v.hp|0)}%`;if(v.hp<=0)break;if((wt-=dt)>0)continue;if(!v.path.length||follow(v,(D>90?12:D>40?15:20)*(.6+.4*v.hp/100),dt))v.path=nx();far=D>260?far+dt:0;if(far>9){failM('Bhatti escaped');return}}CKP[14]=1}
   flw=null;hunt_=0;mcount='';goal=null;drop(gd);v.mode='loose';v.drv=0;v.lock=1;yield*wait(1);const[cx,cz]=mid(6,0),s=walk(6,0,'s',3);yield*tFade(()=>{drop(v);if(PL.car)leave(true);place(s[0],s[1],ANG(cx-s[0],cz-s[1]));palFoot()});
   const B0=free_p(cx+4,cz-8,.6,6),V=own(goon(B0[0],B0[1],{gun:1,gk:4,hp:260,dmg:9,acc:1.1,see:4,still:1,lsh:26,L:{...LK.Bhatti}}));yield*tCut('tense',{Bhatti:V},[
     {c:look2([cx-56,34,cz+60],[cx-34,14,cz+44],[cx,8,cz],7,52),s:3},
-    ['Bhatti','यहीं गिरा था तेरा बाप! आज तू भी यहीं गिरेगा!','Yahin gira tha tera baap! Aaj tu bhi yahin girega!',()=>autoC(V,null,2)],
-    ['Kabir','नहीं भाटी। आज यहाँ से सिर्फ झूठ गिरेगा।','Nahi Bhatti. Aaj yahan se sirf jhooth girega.',()=>autoC(PL,V,2)]],{fr:1,re:0});V.still=0;if(!PL.gunOwn)giveGun(4,120);for(const g of PL.G)if(g)g.a=Math.max(g.a,60);PL.wep=PL.G[4]?4:PL.G[2]?2:1;ammoUp();mission.loud=1;PL.hp=100;dropG(0,s[0]+2,s[1]);
+    ['Bhatti','<shout>यहीं गिरा था तेरा बाप! आज तू भी यहीं गिरेगा!','Yahin gira tha tera baap! Aaj tu bhi yahin girega!',()=>autoC(V,null,2)],
+    ['Kabir','<angry>नहीं भाटी। आज यहाँ से सिर्फ झूठ गिरेगा।','Nahi Bhatti. Aaj yahan se sirf jhooth girega.',()=>autoC(PL,V,2)]],{fr:1,re:0});V.still=0;if(!PL.gunOwn)giveGun(4,120);for(const g of PL.G)if(g)g.a=Math.max(g.a,60);PL.wep=PL.G[4]?4:PL.G[2]?2:1;ammoUp();mission.loud=1;PL.hp=100;dropG(0,s[0]+2,s[1]);
   const g=squad(cx,cz,[[-24,10,2],[-6,14,1],[18,12,2],[26,-8,4],[-28,-20,3],[10,-28,1]],{see:34});yield*clearG(g,"Fight through Bhatti's last men at Dream Heights",'Guards');V.mad=1;V.see=60;V.h0=260;goal={x:V.x,z:V.z,r:1,e:V};while(V.hp>70&&V.st!=='down'){mtext='Bring Bhatti down';mcount=`Bhatti: ${Math.max(0,(V.hp-70)/1.9)|0}%`;goal.x=V.x;goal.z=V.z;V.mad=1;yield}
   mcount='';goal=null;mission.loud=0;if(V.st==='down'){V.st='walk';V.rd=null;V.hp=70}V.ai=null;V.gun=0;V.friend=1;V.cr=1;V.crW=1;V.sit=.4;V.v=0;const d=ANG(V.x-PL.x,V.z-PL.z);yield*tFade(()=>{const q=free_p(V.x-Math.sin(d)*2,V.z-Math.cos(d)*2,.4,2);place(q[0],q[1],ANG(V.x-q[0],V.z-q[1]))});V.crW=1;V.cr=1;const np=near2(2.6,1),N=who('ACP Nalini',np[0],np[1]);
   yield*tCut('sad',{Bhatti:V,'ACP Nalini':N},[
-    ['Bhatti','मार दे! मार दे ना! क्या देख रहा है?','Maar de! Maar de na! Kya dekh raha hai?'],
+    ['Bhatti','<shout>मार दे! मार दे ना! क्या देख रहा है?','Maar de! Maar de na! Kya dekh raha hai?'],
     ['Kabir','पापा ने मुझे दीवार बनाना सिखाया था। गिराना नहीं।','Papa ne mujhe deewar banana sikhaya tha. Giraana nahi.'],
     ['Kabir','चाबियाँ।','Chaabiyan.'],
-    ['Bhatti','...ले। सब ले ले।','...Le. Sab le le.'],
+    ['Bhatti','<cry>...ले। सब ले ले।','...Le. Sab le le.'],
     ['ACP Nalini','भाटी साहब, आपका भी नया घर तैयार है। सरकारी। खिड़की पर सलाखें हैं।','Bhatti sahab, aapka bhi naya ghar taiyaar hai. Sarkaari. Khidki par salaakhein hain.','','Bhatti']],{re:0});
   sfx('coin',.9);drop(V);drop(N);const[tx,tz]=mid(3,5),wk=walk(3,5,'n');yield*tFade(()=>{place(wk[0],wk[1],PI)});drop(bt);const ap=near2(1.8),am=who('Amma',ap[0],ap[1]),b3=near2(2.6,1),b4=who('Bunty',b3[0],b3[1]),m3=near2(2.6,-1),mh=who('RJ Meher',m3[0],m3[1]),cr=[];for(let k=0;k<12;k++){const a=k/12*TAU,q=free_p(PL.x+Math.sin(a)*6.5,PL.z+Math.cos(a)*6.5,.5,3);const c=guy(q[0],q[1],{wave:k%2,dance:!(k%2)});c.h=ANG(PL.x-c.x,PL.z-c.z);cr.push(c)}
   yield*tCut('hope',{Amma:am,Bunty:b4,'RJ Meher':mh},[
     ['Kabir','अम्मा... हाथ आगे करो।','Amma... haath aage karo.'],
-    ['Amma','चाबी... रमेश, देख रहे हो? अपना बेटा घर ले आया।','Chaabi... Ramesh, dekh rahe ho? Apna beta ghar le aaya.'],
+    ['Amma','<cry>चाबी... रमेश, देख रहे हो? अपना बेटा घर ले आया।','Chaabi... Ramesh, dekh rahe ho? Apna beta ghar le aaya.'],
     ['Kabir','आज खाना तीन थालियों में लगाना, अम्मा। एक पापा की भी।','Aaj khaana teen thaaliyon mein lagana, Amma. Ek Papa ki bhi.'],
-    ['Bunty','चार, अम्मा! चार! मैं भी तो हूँ।','Chaar, Amma! Chaar! Main bhi toh hoon.'],
-    ['Bunty','नौ परिवार, नौ चाबियाँ। ढोल बजाओ यार!','Nau parivaar, nau chaabiyan. Dhol bajao yaar!'],
+    ['Bunty','<laugh>चार, अम्मा! चार! मैं भी तो हूँ।','Chaar, Amma! Chaar! Main bhi toh hoon.'],
+    ['Bunty','<shout>नौ परिवार, नौ चाबियाँ। ढोल बजाओ यार!','Nau parivaar, nau chaabiyan. Dhol bajao yaar!'],
     ['RJ Meher','और टैक्सी कंपनी का नाम क्या रखोगे, कबीर?','Aur taxi company ka naam kya rakhoge, Kabir?'],
     ['Kabir','रमेश टैक्सी सर्विस। जहाँ किसी का हक नहीं मारा जाएगा।','Ramesh Taxi Service. Jahan kisi ka haq nahi maara jaayega.'],
     ['Amma','चल, जूते उतार कर अंदर आना। अपने घर में।','Chal, joote utaar kar andar aana. Apne ghar mein.'],
     ['Kabir','मैं सपना लेकर आया था। अब ये शहर मेरा घर है।','Main sapna lekar aaya tha. Ab yeh sheher mera ghar hai.',look2([PL.x+6,3,PL.z+7],[PL.x+34,44,PL.z+46],[PL.x,2,PL.z],11,50)]],{re:0,cl:16});CKP[14]=0;mission.end=1}});
 const CKP={},ckN=i=>CKP[i]||0;
 /* old saves counted a different set of missions */
-if(SAVE.v===2){SAVE.v=3;if(SAVE.n>10)SAVE.n++}else if(SAVE.v!==3){SAVE.v=3;SAVE.n=0}
+if(SAVE.v===2){SAVE.v=3;if(SAVE.n>10)SAVE.n++}else if(!(SAVE.v>2)){SAVE.v=4;SAVE.n=0}
+if(SAVE.v===3){SAVE.v=4;if(SAVE.n>4)SAVE.n++}
 /* go straight to the next mission when it is far away */
 const farM=()=>{const n=MS[SAVE.n];return started&&!mission&&n&&!stars&&!down&&hyp(n.at[0][0]-PL.x,n.at[0][1]-PL.z)>700?n:null};
 function rideNext(){const n=farM();if(!n||fading||cutOn)return 0;fade(()=>{const[x,z]=n.at[0],p=PL.car?onRd(x+9,z+9):{x,z};if(PL.car){warp(p.x,p.z,ANG(p.tx,p.tz))}else{const q=free_p(x+5,z+3,.5,6);place(q[0],q[1],ANG(x-q[0],z-q[1]))}});return 1}
@@ -2445,7 +2544,7 @@ try{if(R.compileAsync)await Promise.race([R.compileAsync(scene,cam),new Promise(
 $('lb').style.width='100%';try{snapEnv(-7,740)}catch(e){SU.uCk.value=0}render(.016);PL.show=true;
 mode='menu';show('menu',1);show('fresh',SAVE.n>0);$('play').textContent=SAVE.n>0?'Continue':'Play';if(SAVE.n>0)$('mtx').textContent=SAVE.n<MS.length?`Mission ${SAVE.n+1} of ${MS.length} is next: ${MS[SAVE.n].n}.`:'The story is done. The city is still open.';
 $('load').style.opacity=0;setTimeout(()=>show('load',0),650);
-if(/test/.test(location.search))window.NN={engWave,EKD,elR,engStep,audio,get eng(){return eng},get ac(){return ac},PAL:FRS,join,get pld(){return PLD},PL,cars,peds,cam,R,U,SAVE,MS,K,tc,inp,startM,setStars,enter,startEnter,startExit,police,get act(){return ACT},get cut(){return CUT},get cutOn(){return cutOn},ARN,MPT,squad,free_p,warp,rideNext,passM,MSX:MS,get flw(){return flw},doorSpec,GUN,giveGun,setW,reload,goon,own,rag,dropG,boom,cast,mkP,DRP,RDL,findCov,fire,PLC,RN,luse,nearR,blk_,bG:()=>({bX,bZ,bH,bT,bC,b0,XY}),WAT,onTar,inA,plat,leave,place,step,render,begin,setSky,get mission(){return mission},get goal(){return goal},get stars(){return stars},get mode(){return mode},get fps(){return fpsS},get mt(){return mtext+' | '+mcount+' | '+mtime.toFixed(0)},get hour(){return hour},set hour(h){hour=h},set yaw(y){camYaw=y;mouseT=0},get yaw(){return camYaw},set pitch(p){camP=p},set day(d){dayT=d},set q(q){ql=q;RS=1;size()},get q(){return ql+'/'+RS},gy,touch,mkCar,route,spd,ents,kerb,walk,mid,softAt,CAS,failM,clearHeat,scene,frameN:()=>frame,drive,aiDrive,follow,stream,onRd,chunks:CK,trees,bxs,pile_,bash,snapEnv,SU,WAT,REF,fogM,mbP,brM,airP,sight,bigMap,MV,set way(w){way=w;routeUp()},get rt(){return rt},set god(g){PL.god=g},size,comp};
+if(/test/.test(location.search))window.NN={bmpHit,bmpGet,BMP,engWave,EKD,elR,engStep,audio,get eng(){return eng},get ac(){return ac},PAL:FRS,join,get pld(){return PLD},PL,cars,peds,cam,R,U,SAVE,MS,K,tc,inp,startM,setStars,enter,startEnter,startExit,police,get act(){return ACT},get cut(){return CUT},get cutOn(){return cutOn},ARN,MPT,squad,free_p,warp,rideNext,passM,MSX:MS,get flw(){return flw},doorSpec,GUN,giveGun,setW,reload,goon,own,rag,dropG,boom,cast,mkP,DRP,RDL,findCov,fire,PLC,RN,luse,nearR,blk_,bG:()=>({bX,bZ,bH,bT,bC,b0,XY}),WAT,onTar,inA,plat,leave,place,step,render,begin,setSky,get mission(){return mission},get goal(){return goal},get stars(){return stars},get mode(){return mode},get fps(){return fpsS},get mt(){return mtext+' | '+mcount+' | '+mtime.toFixed(0)},get hour(){return hour},set hour(h){hour=h},set yaw(y){camYaw=y;mouseT=0},get yaw(){return camYaw},set pitch(p){camP=p},set day(d){dayT=d},set q(q){ql=q;RS=1;size()},get q(){return ql+'/'+RS},gy,touch,mkCar,route,spd,ents,kerb,walk,mid,softAt,CAS,failM,clearHeat,scene,frameN:()=>frame,drive,aiDrive,follow,stream,onRd,chunks:CK,trees,bxs,pile_,bash,snapEnv,SU,WAT,REF,fogM,mbP,brM,airP,sight,bigMap,MV,set way(w){way=w;routeUp()},get rt(){return rt},set god(g){PL.god=g},size,comp};
 requestAnimationFrame(tick);
 </script>
 <!-- Visitor count: goatcounter.com -->
