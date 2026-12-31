@@ -22,7 +22,7 @@
 
 3D open city. Sector 132 ke charo taraf 10 km: sadkein, galiyan aur 56,000 se zyada makaan [OpenStreetMap](https://www.openstreetmap.org/copyright) ke asli naksh se. Khaali jagah ke ghar, dukaanein, deewarein aur ped andaaze se bhare hain. Shaam ki sunehri dhoop mein paidal ghoomo ya koi bhi gaadi, auto, taxi, truck ya bus chalao, aur Space daba kar drift maaro.
 
-**10 mission:** Kabir 12 saal baad Noida lauta hai, aur builder Bhatti ne uski maa ka flat nahi diya. Saath mein taxi duty, 20 golden cassette, radio aur police. Sadkein asli naksh se hain, par office ke naam, kahani ki jagah aur sab log kalpanik hain.
+**14 mission, cutscene aur Hindi dialogue:** Kabir apne papa ka sapna poora karne Noida aata hai: maa ke haath mein ghar ki chaabi. Raste mein builder Bhatti hai. Mission mall, metro station, Film City, nadi kinare aur business park mein hain, cover wali gun fight ke saath. Saath mein taxi duty, 20 golden cassette, radio aur police. Sadkein asli naksh se hain, par office ke naam, kahani ki jagah aur sab log kalpanik hain.
 
 | Button | Kaam |
 |---|---|
