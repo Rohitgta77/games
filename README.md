@@ -18,17 +18,17 @@
 
 ## 🚗 Noida Drive
 
-<a href="https://rohitgta77.github.io/games/noida.html"><img src="noida-preview.jpg" alt="Din mein Noida Expressway par sedan, ped, metro line aur office" width="100%"></a>
+<a href="https://rohitgta77.github.io/games/noida.html"><img src="noida-preview.jpg" alt="Noida ki chaudi sadak par drift karti laal SUV, peeche office aur ped" width="100%"></a>
 
-3D open city. Expressway, service road, metro line, sheeshe ke tower, mall, market, park aur nadi ka kinara. Paidal ghoomo ya koi bhi gaadi, auto, taxi, truck ya bus chalao.
+3D open city. Sector 132 ke charo taraf 10 km: sadkein, galiyan aur 56,000 se zyada makaan [OpenStreetMap](https://www.openstreetmap.org/copyright) ke asli naksh se. Khaali jagah ke ghar, dukaanein, deewarein aur ped andaaze se bhare hain. Shaam ki sunehri dhoop mein paidal ghoomo ya koi bhi gaadi, auto, taxi, truck ya bus chalao, aur Space daba kar drift maaro.
 
-**10 mission:** Kabir 12 saal baad Noida lauta hai, aur builder Bhatti ne uski maa ka flat nahi diya. Saath mein taxi duty, 20 golden cassette, radio aur police. Sheher asli jagah se prerit hai, par mall, office aur sab log kalpanik hain.
+**10 mission:** Kabir 12 saal baad Noida lauta hai, aur builder Bhatti ne uski maa ka flat nahi diya. Saath mein taxi duty, 20 golden cassette, radio aur police. Sadkein asli naksh se hain, par office ke naam, kahani ki jagah aur sab log kalpanik hain.
 
 | Button | Kaam |
 |---|---|
 | `W A S D` / `Arrow` | Chalna ya gaadi chalana |
 | `F` | Gaadi mein baitho ya utro |
-| `Space` | Koodo, gaadi mein handbrake |
+| `Space` | Koodo, gaadi mein drift |
 | `Shift` | Daudo |
 | `M` / `P` | Map / pause |
 
