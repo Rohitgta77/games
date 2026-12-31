@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>Noida Drive: open-world 3D city game</title>
-<meta name="description" content="Noida Drive is a free open-world 3D browser game. Drive real roads and lanes within 10 km of Sector 132, play a 14 mission story with Hindi dialogue and outrun the police. Works on phone and computer.">
+<meta name="description" content="Noida Drive is a free open-world 3D browser game. Drive real roads and lanes within 10 km of Sector 132, play a 15 mission story with Hindi dialogue and outrun the police. Works on phone and computer.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#191c20">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Noida Drive: open-world 3D city game">
-<meta property="og:description" content="Drive the real roads of Noida, 10 km in every direction, with a 14 mission story and Hindi dialogue. Free to play, nothing to install.">
+<meta property="og:description" content="Drive the real roads of Noida, 10 km in every direction, with a 15 mission story and Hindi dialogue. Free to play, nothing to install.">
 <meta property="og:url" content="https://rohitgta77.github.io/games/noida.html">
 <meta property="og:image" content="https://rohitgta77.github.io/games/noida-preview.jpg">
 <meta property="og:image:width" content="1200">
@@ -1208,8 +1208,8 @@ const PG={
   farmS:()=>limb([[-.25,.026,-.021,.021],[-.18,.032,-.028,.028],[-.08,.041,-.039,.039],[0,.04,-.04,.04],[.02,.03,-.03,.03]],11,.25),
   hand:()=>mer([sph(0,-.042,.0,.04,.36,1.1,.95,12),...[0,1,2,3].map(k=>new THREE.CapsuleGeometry(.0085,.036-(k==3?.01:0),3,7).applyMatrix4(TRS(-.006,-.095+(k==3?.006:0),-.026+k*.0175,0,0,-.22))),new THREE.CapsuleGeometry(.0098,.034,3,7).applyMatrix4(TRS(.002,-.055,.043,-.55))].map(g=>pln(g))),
   thigh:()=>limb([[-.45,.057,-.062,.062],[-.4,.066,-.07,.072],[-.22,.08,-.086,.086],[-.06,.09,-.1,.098],[.0,.086,-.1,.096],[.05,.055,-.07,.066]],8,.45),
-  shin:()=>limb([[-.415,.056,-.06,.062],[-.39,.054,-.058,.06],[-.25,.057,-.068,.058],[-.1,.063,-.076,.062],[0,.061,-.066,.066],[.03,.045,-.05,.05]],8,.415),
-  shoe:()=>mer([upr(loft([[-.062,.043,-.09,.175],[-.05,.046,-.093,.182],[-.035,.044,-.09,.172]],2.7,18)),upr(loft([[-.04,.041,-.086,.168],[-.018,.04,-.085,.15],[.008,.036,-.078,.075],[.045,.036,-.07,.045]],2.4,18))].map(g=>pln(g))),
+  shin:()=>limb([[-.415,.056,-.062,.06],[-.39,.054,-.06,.058],[-.25,.057,-.058,.068],[-.1,.063,-.062,.076],[0,.061,-.066,.066],[.03,.045,-.05,.05]],8,.415),
+  shoe:()=>mer([upr(loft([[-.062,.043,-.175,.09],[-.05,.046,-.182,.093],[-.035,.044,-.172,.09]],2.7,18)),upr(loft([[-.04,.041,-.168,.086],[-.018,.04,-.15,.085],[.008,.036,-.075,.078],[.045,.036,-.045,.07]],2.4,18))].map(g=>pln(g))),
   gunS:()=>mer([[0,-.02,.1,.036,.06,.3],[0,-.1,.0,.026,.12,.04,.2],[0,-.13,.13,.024,.17,.035,-.12],[0,-.015,.3,.018,.018,.14],[0,0,-.13,.014,.03,.18],[0,.022,.06,.012,.022,.12]].map(gB)),gunP:()=>mer([[0,-.01,.16,.034,.052,.3],[0,-.09,-.02,.028,.11,.045,.35],[0,-.04,-.17,.034,.1,.26,.16],[0,0,.5,.024,.024,.5],[0,-.032,.46,.026,.026,.34],[0,-.03,.38,.042,.04,.16]].map(gB)),gunR:()=>mer([[0,-.01,.12,.036,.07,.36],[0,-.1,-.01,.028,.12,.045,.32],[0,-.12,.14,.026,.2,.055,-.22],[0,-.03,-.18,.034,.1,.24,.1],[0,-.005,.4,.036,.045,.22],[0,0,.6,.016,.016,.24],[0,.05,.06,.018,.022,.12],[0,.035,.52,.01,.05,.012]].map(gB)),
   gun:()=>mer([boxG.clone().applyMatrix4(TRS(0,-.06,.1,0,0,0,.026,.034,.18)),boxG.clone().applyMatrix4(TRS(0,-.105,.03,.2,0,0,.024,.09,.042))])};
 FACE.forEach((F,i)=>PG['head'+i]=()=>A.mergeGeometries([faceU(skull(),i),...[-1,1].map(s=>uvS(new THREE.SphereGeometry(.026,10,8).applyMatrix4(TRS(s*.079,.133,-.012,0,s*.35,0,.34,1.15,.75)),i,()=>[.5,.24])),uvS(upr(loft([[-.12,.062,-.055,.05],[-.03,.052,-.05,.048],[.06,.05,-.06,.045]],2,18)),i,()=>[.5,.24])]));
@@ -1235,15 +1235,15 @@ function pose(p,dt){if(p.rd&&!RDC){rdDraw(p);return}let ga=.4;
   if(p.st==='flee'){zL=2.5;zR=-2.5;eL=eR=-.4}
   if(p.st==='down'){const k=sst(0,.45,p.t)*(p.up?1-sst(p.up-.8,p.up,p.t):1);rx=-PI/2*k;ty=.1*k-(1-k)*0;tL=-.25;tR=.12;kL=.5;kR=.15;zL=1.2*k;zR=-.9*k;lean=0;aL=aR=0;eL=eR=-.4;bob=0}
   if(p.hurt>0){lean-=.35*p.hurt*3}
-  let hipY=.885+bob-(1-Math.cos(Math.min(Math.abs(tL),Math.abs(tR))))*.2;const cw=p.crW||0;if(cw>.01&&p.st!=='down'){const m=v>.25;tL=lerp(tL,m?-1.12+.42*s:-1.5,cw);kL=lerp(kL,m?1.5-.3*s:1.5,cw);tR=lerp(tR,m?-1.12-.42*s:.06,cw);kR=lerp(kR,m?1.5+.3*s:1.52,cw);hipY=lerp(hipY,m?.64:.5,cw);lean+=.14*cw;ga-=.14*cw}if(p.po){const o=p.po,w=o.w;tL=lerp(tL,o.tL,w);tR=lerp(tR,o.tR,w);kL=lerp(kL,o.kL,w);kR=lerp(kR,o.kR,w);aL=lerp(aL,o.aL,w);aR=lerp(aR,o.aR,w);eL=lerp(eL,o.eL,w);eR=lerp(eR,o.eR,w);zL=lerp(zL,o.zL,w);zR=lerp(zR,o.zR,w);lean=lerp(lean,o.lean,w);yaw=lerp(yaw,o.yaw,w);hx=lerp(hx,o.hx,w);hipY=lerp(hipY,o.hip,w)}
+  let hipY=.885;const cw=p.crW||0;if(cw>.01&&p.st!=='down'){const m=v>.25;tL=lerp(tL,m?-1.12+.42*s:-1.5,cw);kL=lerp(kL,m?1.5-.3*s:1.5,cw);tR=lerp(tR,m?-1.12-.42*s:.06,cw);kR=lerp(kR,m?1.5+.3*s:1.8,cw);lean+=.14*cw;ga-=.14*cw}if(p.po){const o=p.po,w=o.w;tL=lerp(tL,o.tL,w);tR=lerp(tR,o.tR,w);kL=lerp(kL,o.kL,w);kR=lerp(kR,o.kR,w);aL=lerp(aL,o.aL,w);aR=lerp(aR,o.aR,w);eL=lerp(eL,o.eL,w);eR=lerp(eR,o.eR,w);zL=lerp(zL,o.zL,w);zR=lerp(zR,o.zR,w);lean=lerp(lean,o.lean,w);yaw=lerp(yaw,o.yaw,w);hx=lerp(hx,o.hx,w)}const sL=tL+kL,sR=tR+kR,ft=w=>w>0?Math.min(1.2,Math.max(0,w-.3)*.95):Math.max(-.4,w*.3),fL=ft(sL),fR=ft(sR),ex=(t,w,a)=>Math.max(.12+.42*Math.cos(t),.06+.42*Math.cos(t)+.42*Math.cos(w)+.062*Math.cos(a)+(a>0?.17:.085)*Math.abs(Math.sin(a)));hipY=p.st==="down"?.885:p.air?.95:Math.max(ex(tL,sL,fL),ex(tR,sR,fR))+bob*run*1.3;if(p.po)hipY=lerp(hipY,lerp(p.po.hip,hipY,sst(.75,.885,p.po.hip)),p.po.w);
   const S=L.sc,M=TRS(p.x,p.y+ty,p.z,rx,p.h,0,S);
   const H=J(M,0,hipY,0,0,0,-yaw*.6);emit('hips',J(H,0,0,0,0,0,0).multiply(_m.makeScale(f*.95,1,f*.93)),L.pa);
   const B=J(H,0,.03,0,lean,0,yaw*1.6);emit('torso',J(B,0,0,0).multiply(_m.makeScale(f,1,f)),L.sh);
   const N=J(B,0,.528,.008,hx-lean*.7,0,-yaw).multiply(_m.makeScale(1.09,1.07,1.09));emit('head'+L.k,N,'#fff');emit(L.hr=='hair1'||L.hr=='bun'?L.hr:'hair0',N,L.ha);emit('col',J(B,0,0,0).multiply(_m.makeScale(f,1,f)),L.sh);if(L.ku)emit('kur',J(H,0,0,0,0,0,0).multiply(_m.makeScale(f,1,f*(1+A_*.55))),L.sh);if(L.hr=='turb')emit('turb',N,L.tc);if(L.hr=='cap')emit('cap',N,L.tc);
   for(const q of[1,-1]){const U1=J(B,q*.196*f,.405,0,q>0?aL:aR,q>0?zL:zR);emit('uarm',U1,L.sh);const F=J(U1,0,-.27,0,q>0?eL:eR);emit(L.sl?'farm':'farmS',F,L.sl?L.sh:L.sk);const Hd=J(F,0,-.25,0);emit('hand',Hd,L.sk);if(p.gun&&q<0)emit(p.gk>1?GUN[p.gk].k:'gun',J(Hd,q*-.004,-.05,p.gk>1||p.aim>0?.085:.015,ga,0,-yaw).multiply(_m.makeScale(1,1,p.gk>2?.84:1)),'#fff');
-    const T1=J(H,q*.088*f,-.06,0,q>0?tL:tR,q*.02);emit('thigh',T1,L.pa);const Sh=J(T1,0,-.42,0,q>0?kL:kR);emit('shin',Sh,L.pa);emit('shoe',J(Sh,0,-.42,0,-(q>0?tL+kL:tR+kR)*.55),L.so)}
+    const T1=J(H,q*.088*f,-.06,0,q>0?tL:tR,q*.02);emit('thigh',T1,L.pa);const Sh=J(T1,0,-.42,0,q>0?kL:kR);emit('shin',Sh,L.pa);emit('shoe',J(Sh,0,-.42,0,q>0?fL-sL:fR-sR),L.so)}
 }
-function drawPeople(dt){for(const k in PM)PM[k].n=0;if(!PL.car&&PL.show!==false)pose(PL,dt);if(ACT&&ACT.p)pose(ACT.p,dt);const cx=cam.position.x,cz=cam.position.z,fx=Math.sin(camYaw),fz=Math.cos(camYaw),far=[];for(const p of peds)if(p.near){const X=p.x-cx,Z=p.z-cz,D=hyp(X,Z);if(D<26)pose(p,dt);else if(D<150&&X*fx+Z*fz>D*.3)far.push(p)}for(const k in PM)PM[k].ns=PM[k].n;for(const p of far)pose(p,dt);for(const k in PM){const m=PM[k];m.count=m.n;m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}}
+function drawPeople(dt){for(const k in PM)PM[k].n=0;if(!PL.car&&PL.show!==false)pose(PL,dt);if(ACT&&ACT.p)pose(ACT.p,dt);palDraw(dt);const cx=cam.position.x,cz=cam.position.z,fx=Math.sin(camYaw),fz=Math.cos(camYaw),far=[];for(const p of peds)if(p.near){const X=p.x-cx,Z=p.z-cz,D=hyp(X,Z);if(D<26)pose(p,dt);else if(D<150&&X*fx+Z*fz>D*.3)far.push(p)}for(const k in PM)PM[k].ns=PM[k].n;for(const p of far)pose(p,dt);for(const k in PM){const m=PM[k];m.count=m.n;m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}}
 
 /* ---- player and crowd ---- */
 const peds=[];
@@ -1254,7 +1254,7 @@ function moveP(p,dx,dz,dt,r=.33){p.x+=dx*dt;p.z+=dz*dt;for(let i=0;i<2;i++){cons
     if(b<a){const k=Math.sign(l)*b;p.x+=c*k;p.z-=s*k}else{const k=Math.sign(f)*a;p.x+=s*k;p.z+=c*k}}}}
 function hitPed(p,d,kx,kz,by){
   if(p===PL){if(PL.god)return;PL.hp-=d*(by==='cop'?.55:.8);PL.hitT=0;if(PL.hp<=0&&!PL.car){PL.kx=kx;PL.kz=kz;PL.rag=[kx,kz]}PL.kx=kx*.8;PL.kz=kz*.8;hurtFx=1;PL.hurt=.12;sfx('thud',.6);return}
-  if(p.st==='down')return;p.hp-=d;p.kx=kx;p.kz=kz;p.hurt=.14;sfxAt('thud',p.x,p.z,.7);
+  if(p.st==='down')return;if(p.ai==='pal'){palHit(p,d,by);return}p.hp-=d;p.kx=kx;p.kz=kz;p.hurt=.14;sfxAt('thud',p.x,p.z,.7);
   if(p.hp<=0||d>26&&!p.ai){p.st='down';p.t=0;p.v=0;rag(p,kx,kz);if(p.ai==='goon'&&p.gun&&p.hp<=0)dropG(p.gk||1,p.x+.3,p.z+.2,[0,18,40,10,40][p.gk||1]);if(by==='player'&&p.hp<=0&&!p.ai){const c=20+(R0()*60|0);PL.cash+=c}}
   if(by==='player'){if(p.ai==='cop')crime(1);else if(!p.ai){crime(.55);scare(p.x,p.z,16)}}
   if(!p.ai&&p.st!=='down'){p.st='flee';p.t=0}}
@@ -1509,8 +1509,8 @@ const HT={};
 function cast(ox,oy,oz,dx,dy,dz,L,me){const H=HT;H.t=L;H.k='';H.r=null;H.part='';const s=sight(ox,oy,oz,ox+dx*L,oy+dy*L,oz+dz*L);if(s<1){H.t=L*s;H.k='wall'}
   if(dy<0){const g=gy(ox+dx*Math.min(H.t,40),oz+dz*Math.min(H.t,40)),t=(g+.01-oy)/dy;if(t>0&&t<H.t){H.t=t;H.k='ground'}}
   for(const v of cars){if(v===me||me===PL&&v===PL.car)continue;const X=v.x-ox,Z=v.z-oz,a=X*dx+Z*dz;if(a<-4||a>H.t+4||Math.abs(X*dz-Z*dx)>4+v.T.L*.4)continue;const t=rCar(v,ox,oy,oz,dx,dy,dz,H.t);if(t<H.t){H.t=t;H.k='car';H.r=v}}
-  const o={};for(const p of peds){if(p===me||me!==PL&&p.ai&&me&&me.ai)continue;const t=rPed(p,ox,oy,oz,dx,dy,dz,H.t,o);if(t<H.t){H.t=t;H.k='ped';H.r=p;H.part=o.part}}
-  if(me!==PL&&!PL.car&&PL.st!=='down'&&!ACT){const t=rPed(PL,ox,oy,oz,dx,dy,dz,H.t,o);if(t<H.t){H.t=t;H.k='pl';H.r=PL;H.part=o.part}}
+  const o={};for(const p of peds){if(p===me||(me&&me.ai==='pal'?p.ai!=='goon':me===PL?p.ai==='pal':p.ai&&me&&me.ai))continue;const t=rPed(p,ox,oy,oz,dx,dy,dz,H.t,o);if(t<H.t){H.t=t;H.k='ped';H.r=p;H.part=o.part}}
+  if(me!==PL&&!(me&&me.ai==='pal')&&!PL.car&&PL.st!=='down'&&!ACT){const t=rPed(PL,ox,oy,oz,dx,dy,dz,H.t,o);if(t<H.t){H.t=t;H.k='pl';H.r=PL;H.part=o.part}}
   for(const b of bxs){const X=b.p.x-ox,Y=b.p.y-oy,Z=b.p.z-oz,h=X*dx+Y*dy+Z*dz,r=b.s[0]*.5,q=X*X+Y*Y+Z*Z-h*h;if(h>0&&h-r<H.t&&q<r*r){H.t=h-Math.sqrt(r*r-q);H.k='box';H.r=b}}
   H.x=ox+dx*H.t;H.y=oy+dy*H.t;H.z=oz+dz*H.t;return H}
 /* bullet holes and empty shells */
@@ -1570,7 +1570,7 @@ function attack(){if(cutOn)return;if(PL.wep){fire();return}
 const blocked=(x,z,h=.95)=>{const X=PL.x-x,Z=PL.z-z,L=hyp(X,Z)||1,dy=(PL.y+1.3-h)/L;if(sight(x,h,z,PL.x,PL.y+1.3,PL.z)<1)return 1;for(const v of cars)if(v!==PL.car&&hyp(v.x-x,v.z-z)<7&&spd(v)<2&&rCar(v,x,h,z,X/L,dy,Z/L,L)<L)return 2;return 0};
 function findCov(p,D){let b=null,bs=1e9;const want=p.fl?9:p.gk===3?10:17;for(let k=0;k<16;k++){const a=k/16*TAU+R0()*.4,r=rr2(2.5,k%2?13:7),x=p.x+Math.sin(a)*r,z=p.z+Math.cos(a)*r,d=hyp(x-PL.x,z-PL.z);if(d<6||d>38||touch(x,z,.45)||p.hx!=null&&hyp(x-p.hx,z-p.hz)>(p.lsh||38))continue;const c=blocked(x,z);if(!c)continue;const X=(PL.x-x)/d,Z=(PL.z-z)/d;let q=null;if(!blocked(x,z,1.5))q=[x,z];else for(const s of[1,-1]){const u=x+Z*s*1.35,v=z-X*s*1.35;if(!touch(u,v,.4)&&!blocked(u,v,1.35)){q=[u,v];break}}if(!q)continue;
     let s=r+Math.abs(d-want)*.8;for(const o of peds)if(o!==p&&o.ai&&o.cv&&hyp(o.cv[0]-x,o.cv[1]-z)<2.5)s+=20;if(s<bs){bs=s;b=[x,z,q[0],q[1],c]}}return b}
-function eShoot(p,D){const W=GUN[p.gk||1],hd=.02;muzz(p,MZ);const T=PL.car,ty=(T?T.y+1.05:PL.y+1.2-PL.crW*.42),v=T?spd(T):PL.v,L0=Math.hypot(PL.x-MZ.x,ty-MZ.y,PL.z-MZ.z),
+function eShoot(p,D){if(!p.cv_&&atPal(p))return;const W=GUN[p.gk||1],hd=.02;muzz(p,MZ);const T=PL.car,ty=(T?T.y+1.05:PL.y+1.2-PL.crW*.42),v=T?spd(T):PL.v,L0=Math.hypot(PL.x-MZ.x,ty-MZ.y,PL.z-MZ.z),
     er=(p.ai==='cop'?.026:.03)*(p.acc||1)*(1+clamp(v/6,0,1.6))*(p.sh0>0?1.9:1)*(PL.crW>.5?1.25:1);p.sh0=(p.sh0||0)-1;p.ap=Math.atan2(ty-MZ.y,hyp(PL.x-MZ.x,PL.z-MZ.z));
   for(let i=0;i<(W.pel?5:1);i++){const a=R0()*TAU,q=Math.sqrt(R0())*(W.pel?.06:er);let x=(PL.x-MZ.x)/L0,y=(ty-MZ.y)/L0,z=(PL.z-MZ.z)/L0;const X=x,Z=z;x+=Math.cos(a)*q*Z;y+=Math.sin(a)*q;z-=Math.cos(a)*q*X;const H=cast(MZ.x,MZ.y,MZ.z,x,y,z,W.rg,p);trail(MZ.x,MZ.y,MZ.z,H);if(H.k!=='pl')impact(H,x,y,z,p.gk);
     if(H.k==='pl'){hitPed(PL,(p.dmg||7)*(W.pel?.55:p.gk===2?.62:p.gk===4?.95:1)*(H.part==='head'?1.5:1),x*.6,z*.6,p.ai);dirH=ANG(p.x-PL.x,p.z-PL.z);dirT=1.1;impact(H,x,y,z,1)}else if(H.k==='car'&&H.r===PL.car){shotCar(PL.car,W.pel?1.2:2);dirH=ANG(p.x-PL.x,p.z-PL.z);dirT=.8}else if(H.t>L0-3&&R0()<.35)tink(PL.x,PL.z,.25)}
@@ -1578,7 +1578,7 @@ function eShoot(p,D){const W=GUN[p.gk||1],hd=.02;muzz(p,MZ);const T=PL.car,ty=(T
 let dirH=0,dirT=0,barkT=0;const BARK=[['पकड़ो इसे! जाने मत देना!','Pakdo ise! Jaane mat dena!'],['उधर है! गोली चलाओ!','Udhar hai! Goli chalao!'],['घेर लो इसको!','Gher lo isko!'],['मैं आगे जा रहा हूँ, कवर दो!','Main aage ja raha hoon, cover do!'],['भाटी साहब को पता चला तो छोड़ेंगे नहीं!','Bhatti sahab ko pata chala toh chhodenge nahi!']],BARKH=[['लग गई रे!','Lag gayi re!'],['अरे मार दिया!','Arre maar diya!'],['पीछे हटो, पीछे!','Peeche hato, peeche!']];
 const bark=(p,l,c=.5)=>{if(barkT>0||R0()>c||p.ai!=='goon'||hyp(p.x-PL.x,p.z-PL.z)>40)return;barkT=rr2(5,9);const b=l[R0()*l.length|0];if(sub.q.length===0&&sub.t<=0&&!cutOn){sayH('Goon',b[0],b[1])}};
 function stepTo(p,x,z,v,dt){const d=hyp(x-p.x,z-p.z);if(d<.3){p.v=damp(p.v,0,12,dt);return[0,0]}let h=ANG(x-p.x,z-p.z);p.v=damp(p.v,Math.min(v,d*3+.6),9,dt);if(p.bmp>0){p.bmp-=dt;h+=p.sd*1.3}else if(hyp(p.x-(p.ox??0),p.z-(p.oz??0))<p.v*dt*.3){p.bmp=.55;p.sd=R0()<.5?1:-1;p.stk=(p.stk||0)+1}p.ox=p.x;p.oz=p.z;return[Math.sin(h)*p.v,Math.cos(h)*p.v]}
-function fighter(p,D,dt){
+function fighter(p,D,dt){if(p.ai==='pal')return palStep(p,dt);
   const tx=PL.x-p.x,tz=PL.z-p.z,a=ANG(tx,tz);p.cd=(p.cd||0)-dt;p.guard=0;p.sup=Math.max(0,(p.sup||0)-dt);p.crW=damp(p.crW||0,p.cr||0,9,dt);
   if(cutOn||fading||ACT&&ACT.f>19){p.v=0;p.aim=0;return[0,0]}
   if(p.ai==='cop'&&stars&&PL.car&&police.s>.7&&!PL.god){const o=police.ar;if(!o||o===p||o.st==='down'||!peds.includes(o)){police.ar=p;const r=copDoor(p,dt);if(r)return r}}
@@ -1633,7 +1633,7 @@ const xh=document.createElement('div');xh.id='xh';xh.innerHTML='<i></i><i></i><i
 let xhT=0;
 function gunHud(dt){const on=PL.wep&&!cutOn&&PL.st!=='down'&&(!PL.car||PL.wep<3)&&started&&!paused;xh.style.display=on?'':'none';hitM-=dt;dirT-=dt;hdE.style.opacity=clamp(dirT,0,1)*.8;if(dirT>0)hdE.style.transform=`rotate(${-wrap(dirH-camYaw)*180/PI}deg)`;if(!on)return;const W=GUN[PL.wep],px=innerHeight/2/Math.tan(cam.fov*PI/360),sp=W.pel?W.sp*.8:W.sp*(PL.ads>.5?.38:1)*(1+PL.bl*1.5)*(PL.v>4?1.9:PL.v>1?1.35:1);xh.style.setProperty('--g',(3+sp*px).toFixed(1));xh.lastChild.style.opacity=hitM>0?1:0;xh.classList.toggle('k',hitH===3&&hitM>0);
   if((xhT-=dt)<0){xhT=.09;const t=assist(.03);xh.classList.toggle('en',!!t&&t.ai&&t.st!=='down')}}
-function tracers(dt){let n=0;const at=trG.attributes.position;for(let i=trL.length-1;i>=0;i--){trL[i].t-=dt;if(trL[i].t<=0||n>=12){trL.splice(i,1);continue}at.array.set(trL[i].a,n*6);n++}trG.setDrawRange(0,n*2);at.needsUpdate=true;
+function tracers(dt){palTick(dt);let n=0;const at=trG.attributes.position;for(let i=trL.length-1;i>=0;i--){trL[i].t-=dt;if(trL[i].t<=0||n>=12){trL.splice(i,1);continue}at.array.set(trL[i].a,n*6);n++}trG.setDrawRange(0,n*2);at.needsUpdate=true;
   barkT-=dt;PL.gk=PL.wep;PL.gun=PL.wep?1:0;const W=GUN[PL.wep],adsW=PL.wep&&!PL.car&&!ACT&&(PL.adsB||tc.ads)&&PL.st!=='down'&&!cutOn?1:0;PL.ads=damp(PL.ads,adsW,13,dt);if(adsW)PL.aim=Math.max(PL.aim,.3);
   if(PL.car||PL.air||PL.st==='down'||ACT)PL.cr=0;upC=PL.cr&&PL.wep&&(adsW||PL.trg||tc.trg||K.KeyJ||K.KeyE||PL.qf>0||PL.acd>0)&&lowW();PL.crW=damp(PL.crW,upC?0:PL.cr,13,dt);if(PL.qf>0){PL.qf-=dt;if(PL.crW<.35){PL.qf=0;fire()}}PL.bl=Math.max(0,PL.bl-dt*(W.au?1.6:1.9));if(PL.rcv>0){const k=Math.min(PL.rcv,dt*.16);PL.rcv-=k;camP+=k}PL.kick=Math.max(0,(PL.kick||0)-dt*7);
   if(PL.rlT>0){PL.rlT-=dt;if(PL.rlT<=0){const g=curG();if(g){const q=Math.min(W.mag-g.m,g.a);g.m+=q;g.a-=q;ammoUp()}}}else if(PL.wep){const g=curG();if(g&&!g.m&&g.a&&PL.acd<=0)reload()}
@@ -1692,7 +1692,7 @@ const SIT={tL:-1.38,tR:-1.38,kL:1.15,kR:1.05,aL:-.95,aR:-.95,eL:-.75,eR:-.75,zL:
 const REACH={tL:-.1,tR:.1,kL:.12,kR:.1,aL:.05,aR:-1.05,eL:-.3,eR:-.45,zL:.12,zR:-.12,lean:.16,yaw:.18,hx:.1},GRAB={tL:-.35,tR:.25,kL:.45,kR:.2,aL:-1.3,aR:-1.4,eL:-.35,eR:-.3,zL:-.1,zR:.1,lean:.5,yaw:0,hx:-.1},HEAVE={tL:.3,tR:-.4,kL:.25,kR:.55,aL:-.9,aR:-1,eL:-.9,eR:-.9,zL:-.05,zR:.05,lean:-.1,yaw:0,hx:.1},STUM={tL:-.5,tR:.35,kL:.75,kR:.5,aL:-.8,aR:-1.1,eL:-.7,eR:-.5,zL:.9,zR:-.8,lean:.55,yaw:-.3,hx:-.2},SHUT={...SIT,aR:-.55,eR:-.25,zR:-.75,lean:-.05,yaw:-.25};
 const mixP=(a,b,k)=>{const o={};for(const q in b)o[q]=lerp(a[q]??0,b[q],k);return o};
 const cL=(v,a,b)=>{const s=Math.sin(v.h),c=Math.cos(v.h);return[v.x+c*a+s*b,v.z-s*a+c*b]};
-function startEnter(v){if(ACT||PL.air||PL.st==='down')return;const d=doorSpec(v.k),ok=s=>{const p=cL(v,s*(d.W+.5),d.zr-.1);return!touch(p[0],p[1],.3)};const s=ok(-1)?-1:ok(1)?1:0;
+function startEnter(v){if(ACT||PL.air||PL.st==='down')return;palSnap();const d=doorSpec(v.k),ok=s=>{const p=cL(v,s*(d.W+.5),d.zr-.1);return!touch(p[0],p[1],.3)};const s=ok(-1)?-1:ok(1)?1:0;
   if(!s){enter(v);return}
   ACT={v,d,s,f:0,t:0,m0:v.mode,k0:v.keep,held:inp.mx||inp.mz?1:0,w:0};if(v.mode==='traffic'||v.mode==='ai'){v.mode='parked';v.keep=1}
   v.door={a:0,s};if(v.drv){const p=mkP(v.x,v.z,v.cop?{L:{sh:'#b99a62',pa:'#8a7048',hr:'cap',tc:'#1d2a55',so:'#2a1a10',sl:true}}:{});ACT.p=p;seatP(p,1,v.h)}}
@@ -1701,8 +1701,8 @@ function seatP(p,k,h){const{v,d,s}=ACT,q=cL(v,(d.sx?s*d.sx:0),d.sz-.08);p.x=q[0]
 const CUFF={tL:0,tR:0,kL:.05,kR:.05,aL:.62,aR:.62,eL:-.75,eR:-.75,zL:-.34,zR:.34,lean:.16,yaw:0,hx:.32},HOLD={tL:-.05,tR:.05,kL:.05,kR:.05,aL:-.75,aR:-.9,eL:-.6,eR:-.5,zL:-.1,zR:.15,lean:.06,yaw:0,hx:.06};
 const doorSide=v=>{const d=doorSpec(v.k),ok=s=>{const p=cL(v,s*(d.W+.55),d.zr-.1);return!touch(p[0],p[1],.3)&&!cars.some(c=>c!==v&&hyp(c.x-p[0],c.z-p[1])<1.3)};return ok(-1)?-1:ok(1)?1:0};
 function seatPL(){const{v,d,s}=ACT,q=cL(v,(d.sx?s*d.sx:0),d.sz-.08);PL.x=q[0];PL.z=q[1];PL.y=v.y;PL.h=v.h;PL.v=0;PL.po={...SIT,hip:d.sy/PL.L.sc,w:1}}
-function startExit(){const v=PL.car;if(!v)return;const s=doorSide(v);if(!s||v.hp<=0||ACT){leave();return}const y=camYaw;leave(true);camYaw=y;v.keep=1;ACT={v,d:doorSpec(v.k),s,f:10,t:0,m0:'parked',k0:v.keep,out:1};v.door={a:0,s};seatPL();PL.kx=PL.kz=0}
-function startBust(p,s){const v=PL.car,y=camYaw;leave(true);camYaw=y;ACT={v,d:doorSpec(v.k),s,f:20,t:0,m0:'parked',k0:v.keep,cp:p,p,out:1};v.door={a:0,s};seatPL();const i=peds.indexOf(p);if(i>=0)peds.splice(i,1);p.gun=0;p.aim=0;p.cr=p.crW=0;PL.wep=0;talk('Police','Bahar nikal! Haath peeche!');sub.q[sub.q.length-1][2]='बाहर निकल! हाथ पीछे!'}
+function startExit(){const v=PL.car;if(!v)return;palSnap();const s=doorSide(v);if(!s||v.hp<=0||ACT){leave();return}const y=camYaw;leave(true);camYaw=y;v.keep=1;ACT={v,d:doorSpec(v.k),s,f:10,t:0,m0:'parked',k0:v.keep,out:1};v.door={a:0,s};seatPL();PL.kx=PL.kz=0}
+function startBust(p,s){palSnap();const v=PL.car,y=camYaw;leave(true);camYaw=y;ACT={v,d:doorSpec(v.k),s,f:20,t:0,m0:'parked',k0:v.keep,cp:p,p,out:1};v.door={a:0,s};seatPL();const i=peds.indexOf(p);if(i>=0)peds.splice(i,1);p.gun=0;p.aim=0;p.cr=p.crW=0;PL.wep=0;talk('Police','Bahar nikal! Haath peeche!');sub.q[sub.q.length-1][2]='बाहर निकल! हाथ पीछे!'}
 /* a policeman walks round the stopped car to the driver's door */
 function copDoor(p,dt){const v=PL.car,d=doorSpec(v.k),s=police.sd||(police.sd=doorSide(v)||9);if(s===9)return null;const S=Math.sin(v.h),C=Math.cos(v.h),X=p.x-v.x,Z=p.z-v.z,a=(X*C-Z*S)*s,b=X*S+Z*C,W=v.T.W/2,E=v.T.L/2+.8,g=b<0?-1:1;let q;if(a<W+.2)q=Math.abs(b)<E-.25?cL(v,(a<0?Math.min(a,-W-.5):W+.5)*s,E*g):cL(v,(W+.8)*s,E*g);else q=cL(v,s*(d.W+.55),d.zr);
   if(a>W&&hyp(q[0]-p.x,q[1]-p.z)<.6){startBust(p,s);return[0,0]}p.cr=0;p.aim=0;return stepTo(p,q[0],q[1],4.6,dt)}
@@ -1747,6 +1747,56 @@ function actStep(dt){const A_=ACT,{v,d,s}=A_,D=v.door,In=v.h-s*PI/2;A_.t+=dt;con
   {const q=cL(v,s*d.sx,d.sz-.08),T_=d.open?.15:.5;PL.x=q[0];PL.z=q[1];PL.y=v.y;PL.h=v.h;const k=sst(0,.16,t)*(1-sst(T_-.12,T_,t)),m=s<0?SHUT:{...SIT,aL:-.55,eL:-.25,zL:.75,yaw:.25};pose_(mixP(SIT,m,k),1,d.sy/PL.L.sc);D.a=1.18*(1-sst(.1,T_,t));
     if(t>=T_){const y=camYaw;endActIn(v);camYaw=y;PL.cb=1.1}}}
 function endActIn(v){ACT=null;PL.po=null;v.door=null;enter(v)}
+/* ---- friends: they follow, open the other front door, ride along, get out and fight beside Kabir ----
+   f: 0 on foot, 1 walking to the door, 10-12 getting in, 20 sitting, 30-32 getting out */
+const FRS=[];let PLD=null;const PSIT={...SIT,aL:-.3,aR:-.34,eL:-.62,eR:-.58,lean:-.12};
+const palOf=p=>FRS.find(q=>q.p===p),palOut_=p=>{const i=peds.indexOf(p);if(i>=0)peds.splice(i,1)};
+function join(p,o={}){let q=palOf(p);if(!q){q={p,f:0,t:0,v:null,s:0};FRS.push(q)}q.lv=0;p.ai='pal';p.friend=1;p.face=0;p.hp=p.h0=o.hp||170;p.gk=o.gk||0;p.gun=p.gk?1:0;q.nm=o.nm||'your friend';return p}
+const palFree=q=>{if(PLD===q){PLD=null;if(q.v&&q.v.door&&!(ACT&&ACT.v===q.v))q.v.door=null}};
+function palSit(q,v){palFree(q);palOut_(q.p);q.f=20;q.v=v;q.t=0;q.p.po=null;q.p.v=0;q.p.aim=0}
+function palStand(q,x,z){palFree(q);const p=q.p,s=free_p(x,z,.4,4);p.po=null;p.x=s[0];p.z=s[1];p.y=gy(s[0],s[1]);p.v=0;p.st='walk';p.near=1;q.f=0;q.v=null;q.t=0;if(p.mis&&!peds.includes(p))peds.push(p)}
+/* finish at once whatever a friend was doing at a door */
+function palSnap(){const q=PLD;if(!q)return;if(q.f<20&&q.v&&PL.car===q.v)palSit(q,q.v);else palStand(q,q.p.x,q.p.z)}
+const palFoot=()=>{for(const q of FRS)if(q.f)palStand(q,PL.x+Math.sin(PL.h+1)*1.8,PL.z+Math.cos(PL.h+1)*1.8)},palRide=()=>{if(PL.car)for(const q of FRS)if(q.f!==20&&!q.lv)palSit(q,PL.car)};
+const sideOK=(v,s)=>{const d=doorSpec(v.k),p=cL(v,s*(d.W+.55),d.zr-.1);return!touch(p[0],p[1],.3)&&!cars.some(c=>c!==v&&hyp(c.x-p[0],c.z-p[1])<1.3)};
+function* palIn(){let t=0;while(t<11&&PL.car&&FRS.some(q=>q.f!==20&&!q.lv)){const q=FRS.find(q=>q.f!==20&&!q.lv);goal=null;mtext='Wait for '+q.nm;t+=yield}palRide()}
+function palWalk(q,dt){const p=q.p,v=PL.car;if(!v||ACT){q.f=0;return[0,0]}const d=doorSpec(v.k);if(!q.s)q.s=sideOK(v,1)?1:sideOK(v,-1)?-1:9;if(q.s===9){palSit(q,v);return[0,0]}
+  const s=q.s,S=Math.sin(v.h),C=Math.cos(v.h),X=p.x-v.x,Z=p.z-v.z,a=(X*C-Z*S)*s,b=X*S+Z*C,W=v.T.W/2,E=v.T.L/2+.8,g=b<0?-1:1;let t;if(a<W+.2)t=Math.abs(b)<E-.25?cL(v,(a<0?Math.min(a,-W-.5):W+.5)*s,E*g):cL(v,(W+.8)*s,E*g);else t=cL(v,s*(d.W+.55),d.zr);
+  p.aim=0;p.cr=0;if(a>W&&hyp(t[0]-p.x,t[1]-p.z)<.6){if(PLD||spd(v)>1.5){p.v=0;return[0,0]}if(d.open){palSit(q,v);return[0,0]}palOut_(p);PLD=q;q.v=v;q.f=10;q.t=0;q.n=0;v.door={a:0,s}}
+  return stepTo(p,t[0],t[1],5.2,dt)}
+function palTick(dt){for(let i=FRS.length-1;i>=0;i--){const q=FRS[i],p=q.p,c=PL.car;if(!p.mis){palFree(q);FRS.splice(i,1);continue}q.t+=dt;
+    if(cutOn||fading){if(q.f>9&&q.f!==20)palSnap();continue}
+    if(q.f<2){if(c&&!ACT&&c.hp>0&&!q.lv){if(!q.f){q.f=1;q.t=0;q.s=0}if(q.t>8||hyp(p.x-c.x,p.z-c.z)>34)palSit(q,c)}else{q.f=0;if(!q.lv&&hyp(p.x-PL.x,p.z-PL.z)>46)palStand(q,PL.x-Math.sin(camYaw)*4,PL.z-Math.cos(camYaw)*4)}continue}
+    const v=q.v,d=doorSpec(v.k),s=q.s=q.s===9||!q.s?1:q.s,t=q.t;
+    if(q.f===20){p.x=v.x;p.z=v.z;p.y=v.y;if(c===v&&!q.lv){palGun(q,v,dt);continue}if(ACT||PLD)continue;const D=hyp(v.x-PL.x,v.z-PL.z);if(D>24||v.gone||v.hp<=0||d.open){const n=D>24?PL:v;palStand(q,n.x+2,n.z+1);continue}
+      if(spd(v)>1.2){if(q.lv){v.vx*=.95;v.vz*=.95}continue}q.s=sideOK(v,1)?1:sideOK(v,-1)?-1:9;if(q.s===9){palStand(q,v.x+2,v.z);continue}PLD=q;q.f=30;q.t=0;q.n=0;v.door={a:0,s:q.s};continue}
+    if(v.gone||v.hp<=0||!v.door||q.f<20&&c!==v){palStand(q,p.x,p.z);continue}
+    const br=Math.exp(-28*dt),D=v.door,In=v.h-s*PI/2,at=(a,b,h,k)=>{const u=cL(v,a,b),e=1-Math.exp(-k*dt);p.x+=(u[0]-p.x)*e;p.z+=(u[1]-p.z)*e;p.y=gy(p.x,p.z);p.h+=wrap(h-p.h)*e},ps=(o,w,hip=.885)=>{p.v=0;p.po={...o,hip,w}},H=d.sy/p.L.sc,sm=s<0?{...PSIT,aR:-.55,eR:-.25,zR:-.75,yaw:-.25}:{...PSIT,aL:-.55,eL:-.25,zL:.75,yaw:.25},snd=(k,n)=>{if(!q.n&&t>k){q.n=1;sfxAt('door',v.x,v.z,n)}},nx=()=>{q.f++;q.t=0;q.n=0};v.vx*=br;v.vz*=br;v.w*=br;
+    if(q.f===10){at(s*(d.W+.5),d.zr+.02,In,14);ps(REACH,sst(0,.18,t));snd(.2,.8);D.a=1.18*sst(.2,.62,t);if(t>.62){nx();q.o=[p.x,p.z,p.y,p.h]}}
+    else if(q.f===11){D.a=1.18;const e=sst(.08,.75,t),u=cL(v,s*d.sx,d.sz-.08),o=q.o;p.x=lerp(o[0],u[0],e);p.z=lerp(o[1],u[1],e);p.y=lerp(o[2],v.y,e);p.h=o[3]+wrap(v.h-o[3])*sst(.05,.6,t);ps(mixP({...REACH,tL:-1.2,kL:1.1,lean:.5,hx:.3},PSIT,sst(.25,.75,t)),sst(0,.3,t),lerp(.86,H,sst(.05,.65,t)));if(t>.8)nx()}
+    else if(q.f===12||q.f===30){const u=cL(v,s*d.sx,d.sz-.08),o=q.f===30;p.x=u[0];p.z=u[1];p.y=v.y;p.h=v.h;ps(mixP(PSIT,sm,sst(0,.16,t)*(1-sst(.38,.52,t))),1,H);snd(o?.12:.4,o?.8:1);D.a=1.18*(o?sst(.12,.5,t):1-sst(.1,.5,t));if(t>.52){if(o)nx();else palSit(q,v)}}
+    else if(q.f===31){D.a=1.18;const e=sst(.05,.75,t),a=cL(v,s*d.sx,d.sz-.08),b=cL(v,s*(d.W+.55),d.zr-.02);p.x=lerp(a[0],b[0],e);p.z=lerp(a[1],b[1],e);p.y=lerp(v.y,gy(b[0],b[1]),e);p.h=v.h+s*PI/2*sst(0,.4,t);ps(mixP(PSIT,{...REACH,tL:-.5,kL:.6,lean:.3,aR:-.3},sst(.1,.6,t)),1-sst(.5,.85,t),lerp(H,.885,sst(.15,.7,t)));if(t>.85)nx()}
+    else{at(s*(d.W+.62),d.zr-.12,v.h-s*PI/2,12);ps(REACH,sst(0,.18,t)*(1-sst(.34,.5,t)));snd(.34,1);D.a=1.18*(1-sst(.12,.38,t));if(t>.5)palStand(q,p.x,p.z)}}}
+/* people in the seats, seen only while a door stands open */
+function seatPose(p,v,s,dt){const d=doorSpec(v.k),u=cL(v,s*d.sx,d.sz-.08),o=[p.x,p.y,p.z,p.h,p.po,p.v];p.x=u[0];p.z=u[1];p.y=v.y;p.h=v.h;p.v=0;p.po={...(p===PL?SIT:PSIT),hip:d.sy/p.L.sc,w:1};pose(p,dt);[p.x,p.y,p.z,p.h,p.po,p.v]=o}
+function palDraw(dt){for(const q of FRS)if(q.f>9&&q.f!==20)pose(q.p,dt);if(PLD&&PL.car&&PLD.v===PL.car)seatPose(PL,PL.car,-PLD.s,dt);if(ACT&&!doorSpec(ACT.v.k).open){const q=FRS.find(q=>q.f===20&&q.v===ACT.v);if(q)seatPose(q.p,ACT.v,-ACT.s,dt)}}
+/* one shot from a friend. He helps, he does not win the fight for you */
+function palShot(p,x,y,z,k){const W=GUN[p.gk];muzz(p,MZ);if(p.inC){const a=ANG(x-p.x,z-p.z);MZ.x=p.x+Math.sin(a)*1.2;MZ.z=p.z+Math.cos(a)*1.2;MZ.y=p.y+1.3}const L=Math.hypot(x-MZ.x,y-MZ.y,z-MZ.z)||1,a=R0()*TAU,q=Math.sqrt(R0())*.023,X=(x-MZ.x)/L,Z=(z-MZ.z)/L,dx=X+Math.cos(a)*q*Z,dy=(y-MZ.y)/L+Math.sin(a)*q,dz=Z-Math.cos(a)*q*X,H=cast(MZ.x,MZ.y,MZ.z,dx,dy,dz,W.rg,p);trail(MZ.x,MZ.y,MZ.z,H);impact(H,dx,dy,dz,p.gk);flash(MZ.x,MZ.y,MZ.z,dx,dz,p.gk);gSnd(p.gk,p.x,p.z);
+  if(H.k==='ped'&&H.r.ai==='goon'){const g=H.r;g.hx_={x:H.x,y:H.y,z:H.z,dx,dy,dz,f:2.4};hitPed(g,W.dm*k,dx*1.2,dz*1.2,'pal');g.hx_=null;g.sup=.8}else if(H.k==='car'&&H.r.villain)shotCar(H.r,W.dm*.2)}
+function palGun(q,v,dt){const p=q.p;if(!p.gun||(p.cd=(p.cd||1)-dt)>0)return;let b=null,bd=40;for(const h of cars)if(h.villain&&h.hp>8&&h.mode==='ai'){const D=hyp(h.x-v.x,h.z-v.z);if(D<bd){bd=D;b=h}}if(!b||sight(v.x,v.y+1.3,v.z,b.x,b.y+1,b.z)<1){p.cd=.4;return}p.bu=(p.bu||0)>0?p.bu-1:rr2(3,6)|0;p.cd=p.bu?.13:rr2(1.2,2.2);p.inC=1;palShot(p,b.x,b.y+.8,b.z,.4);p.inC=0}
+/* the friend on foot */
+function palStep(p,dt){const q=palOf(p);p.cd=(p.cd||0)-dt;p.guard=0;p.crW=damp(p.crW||0,p.cr||0,9,dt);if(!q||cutOn||fading){p.v=0;p.aim=0;return[0,0]}if(q.f===1)return palWalk(q,dt);const X=PL.x-p.x,Z=PL.z-p.z,D=hyp(X,Z);
+  if(p.wd>0){p.wd-=dt*(D<2.6?3.5:1);p.cr=1;p.aim=0;p.v=0;if(D<2.6)hint('Helping '+q.nm);if(p.wd<=0){p.hp=p.h0*.7;p.cr=0;sayH(q.nm,'मैं ठीक हूँ! चलो!','Main theek hoon! Chalo!')}return[0,0]}
+  if(q.lv){p.v=0;p.h+=wrap(ANG(X,Z)-p.h)*Math.min(1,dt*4);return[0,0]}
+  if((p.lt=(p.lt||0)-dt)<0){p.lt=.3;let b=null,bd=p.gun?48:18;for(const g of peds)if(g.ai==='goon'&&g.mad&&g.st!=='down'){const d=hyp(g.x-p.x,g.z-p.z)+hyp(g.x-PL.x,g.z-PL.z)*.25;if(d<bd){bd=d;b=g}}p.tg=b;p.lo=b?sight(p.x,1.42,p.z,b.x,b.y+1.2,b.z)>=1:0}
+  const g=p.tg;if(g&&g.st!=='down'&&peds.includes(g)&&!p.stay){const a=ANG(g.x-p.x,g.z-p.z),d=hyp(g.x-p.x,g.z-p.z);
+    if(!p.gun){p.cr=0;if(d>1.45)return stepTo(p,g.x,g.z,5,dt);p.v=0;p.h+=wrap(a-p.h)*Math.min(1,dt*10);p.guard=1;if(p.cd<=0){p.cd=rr2(.75,1.25);p.pun=.32;p.pk=R0()<.5;hitPed(g,13,Math.sin(a)*2.2,Math.cos(a)*2.2,'pal')}return[0,0]}
+    if(D>15){p.cr=0;p.aim=0;return stepTo(p,PL.x-Math.sin(a)*1.5,PL.z-Math.cos(a)*1.5,5.6,dt)}if(!p.lo){p.cr=0;p.aim=0;return stepTo(p,g.x,g.z,3.6,dt)}
+    p.v=0;p.h+=wrap(a-p.h)*Math.min(1,dt*10);p.ap=Math.atan2(g.y+1.1-p.y-1.4,d);if((p.rs=(p.rs||0)-dt)>0){p.cr=1;p.aim=0;return[0,0]}p.cr=0;p.aim=.3;if(p.cd<=0&&p.crW<.25&&Math.abs(wrap(a-p.h))<.3){p.bu=(p.bu||0)>0?p.bu-1:rr2(3,6)|0;palShot(p,g.x,g.y+1.15-(g.crW||0)*.4,g.z,.5);p.cd=GUN[p.gk].rof*1.5;if(!p.bu)p.rs=rr2(.9,1.9)}return[0,0]}
+  p.aim=0;p.cr=p.stay||PL.cr&&D<7?1:0;if(p.stay){p.v=0;return[0,0]}const s=PL.h+2.3,x=PL.x+Math.sin(s)*1.7,z=PL.z+Math.cos(s)*1.7;if(D<3.1||hyp(x-p.x,z-p.z)<.5){p.v=damp(p.v,0,10,dt);if(p.v<.4)p.h+=wrap(ANG(X,Z)-p.h)*Math.min(1,dt*3);return[Math.sin(p.h)*p.v,Math.cos(p.h)*p.v]}return stepTo(p,x,z,D>7||PL.v>4?6.3:3,dt)}
+/* enemies sometimes shoot at the friend instead */
+function atPal(p){if(p.ai!=='goon'||PL.car||R0()>.3)return 0;const q=FRS.find(q=>q.f===0&&!q.lv&&!(q.p.wd>0)&&!q.p.stay&&hyp(q.p.x-p.x,q.p.z-p.z)<45);if(!q)return 0;const f=q.p;if(sight(p.x,1.4,p.z,f.x,f.y+1.1,f.z)<1)return 0;muzz(p,MZ);const h=R0()<.4,o=h?0:rr2(.3,.8)*(R0()<.5?-1:1);trL.push({a:[MZ.x,MZ.y,MZ.z,f.x+o,f.y+1.1,f.z+o],t:.045});flash(MZ.x,MZ.y,MZ.z,Math.sin(p.h),Math.cos(p.h),p.gk);gSnd(p.gk||1,p.x,p.z);if(h)hitPed(f,(p.dmg||7)*.9,0,0,'goon');return 1}
+function palHit(p,d,by){if(by==='player'||p.wd>0||cutOn)return;p.hp-=d;p.hurt=.14;sfxAt('thud',p.x,p.z,.6);if(p.hp<=0){p.hp=1;p.wd=12;const q=palOf(p);if(q){sayH(q.nm,'आह! लग गई... कबीर, इधर आ!','Aah! Lag gayi... Kabir, idhar aa!');note(q.nm+' is hurt. Stand close to help')}}}
 // make both door shaders ready while the game loads, so the first door does not stutter
 {const D=doorKit('hatch');D.ho.setMatrixAt(0,dZ);D.dr.setMatrixAt(0,dZ);D.ho.visible=D.dr.visible=true}
 
@@ -1758,8 +1808,11 @@ let vHi=null;const voList=()=>{try{const l=speechSynthesis.getVoices();vHi=l.len
 if('speechSynthesis'in window){voList();try{speechSynthesis.addEventListener('voiceschanged',voList)}catch(e){}}
 function voStop(){voT=0;voN++;try{speechSynthesis.cancel()}catch(e){}}
 function VO(who,h){if(window.NNT||!('speechSynthesis'in window)||SET.s<=0)return;if(!vHi)voList();if(!vHi||!vHi.length){if(vHi&&!VO.w){VO.w=1;note('No Hindi voice on this device. Subtitles are on')}return}
-  const c=VCH[who]||['m',.9,1],fem=v=>/kalpana|swara|lekha|google|female|neerja|ananya|aarti|kavya/i.test(v.name),nat=v=>/natural|online/i.test(v.name)?-2:0,want=vHi.filter(v=>fem(v)===(c[0]==='f')).sort((a,b)=>nat(a)-nat(b)),pool=want.length?want:vHi,v=pool[(who.length*7)%Math.min(pool.length,2)]||pool[0],u=new SpeechSynthesisUtterance(h),id=++voN;
-  u.voice=v;u.lang='hi-IN';u.pitch=want.length||c[0]==='f'?c[1]:Math.max(.4,c[1]*.62);u.rate=c[2];u.volume=Math.min(1,SET.s*1.3);voT=2.5+h.length*.11;const end=()=>{if(id===voN)voT=.12};u.onend=u.onerror=end;try{speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){voT=0}}
+  const c=VCH[who]||['m',.9,1],fem=v=>/kalpana|swara|lekha|google|female|neerja|ananya|aarti|kavya/i.test(v.name),nat=v=>/natural|online/i.test(v.name)?-2:0,want=vHi.filter(v=>fem(v)===(c[0]==='f')).sort((a,b)=>nat(a)-nat(b)),pool=want.length?want:vHi,N=nat(pool[0])<0,v=N?pool.filter(v=>nat(v)<0)[(who.length*7)%Math.min(pool.filter(v=>nat(v)<0).length,2)]:pool[(who.length*7)%Math.min(pool.length,2)]||pool[0],u=new SpeechSynthesisUtterance(h.replace(/\.\.\./g,'। ').replace(/^[।\s]+/,'')),id=++voN;
+  /* feeling: slow and low when sad, quick and high when shouting. Human-sounding voices are bent less, so they stay human */
+  const md=cutOn&&CUT?CUT.m:'',ex=/!/.test(h),qs=/\?/.test(h),sl=/\.\.\./.test(h),k=N?.4:1,fr=(md==='sad'?.9:md==='tense'?.98:1)*(ex?1.08:1)*(sl?.88:1),fp=(md==='sad'?.94:1)*(ex?1.1:1)*(qs?1.04:1)*(sl?.95:1)*(1+(R0()-.5)*.05);
+  if(!N&&!TOUCH&&!VO.e){VO.e=1;setTimeout(()=>note('Tip: Microsoft Edge has the most natural Hindi voices'),9000)}
+  u.voice=v;u.lang='hi-IN';u.pitch=clamp((want.length||c[0]==='f'?1+(c[1]-1)*k:Math.max(.4,c[1]*.62))*(1+(fp-1)*(N?.7:1)),.3,1.7);u.rate=(1+(c[2]-1)*(N?.6:1))*fr;u.volume=Math.min(1,SET.s*1.3);voT=2.5+h.length*.11;const end=()=>{if(id===voN)voT=.12};u.onend=u.onerror=end;try{speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){voT=0}}
 const sayH=(a,h,r)=>sub.q.push([a,r,h]);
 
 /* ---- score: a small orchestra for scenes and fights ---- */
@@ -1794,7 +1847,7 @@ const SEEN={},cutEnd=()=>{cutOn=0;CUT=null;document.body.classList.remove('cut')
 function* tCut(m,A,l,o={}){
   const ky=(mission?mission.id:'')+((l.find(Array.isArray)||[])[2]||''),sk_=window.SKIPC||mission&&mission.re&&SEEN[ky]&&o.re!==0;SEEN[ky]=1;cutOn=1;document.body.classList.add('cut');CUT={m,t:0,ct:0,sk:sk_?1:0,nx:0,c:null,sd:o.sd||(R0()<.5?1:-1),n:0};PL.trg=PL.adsB=0;tc.trg=0;PL.aim=0;PL.cr=0;const wp=PL.wep;PL.wep=0;ammoUp();if(PL.car&&!o.car)leave(true);
   for(const v of cars.slice())if(!v.mis&&v!==PL.car&&v.mode!=='parked'&&hyp(v.x-PL.x,v.z-PL.z)<(o.cl??11))rmCar(v);for(const p of peds.slice())if(!p.mis&&!p.keep&&!p.ai&&hyp(p.x-PL.x,p.z-PL.z)<6)peds.splice(peds.indexOf(p),1);
-  sub.q=[];sub.t=0;voStop();const W={Kabir:PL,...A},all=Object.values(W);for(const p of all){p.fc0=p.face;p.face=0;p.v=0}
+  if(o.car)palRide();else palFoot();for(const q of FRS)q.p.cr=q.p.crW=0;sub.q=[];sub.t=0;voStop();const W={Kabir:PL,...A},all=Object.values(W);for(const p of all){p.fc0=p.face;p.face=0;p.v=0}
   if(!o.fr)for(const n in A){const p=A[n];if(p!==PL&&!p.nof)p.h=ANG(PL.x-p.x,PL.z-p.z)}const f0=Object.values(A)[0];if(f0&&f0!==PL&&!PL.car&&!o.fr){PL.h=ANG(f0.x-PL.x,f0.z-PL.z);let k=0;for(const p of Object.values(A)){if(p===PL||p.nof||p.crW)continue;const D=hyp(p.x-PL.x,p.z-PL.z);if(D>2.6||D<1.1){const q=near2(k?2.1:1.7,k?k%2?.75:-.75:0);p.x=q[0];p.z=q[1];p.y=gy(p.x,p.z);p.h=ANG(PL.x-p.x,PL.z-p.z)}k++}PL.h=ANG(f0.x-PL.x,f0.z-PL.z)}let last=null;
   for(const q of l){if(CUT.sk){if(q.f)q.f();continue}CUT.nx=0;CUT.t=0;
     if(!Array.isArray(q)){if(q.f)q.f();if(q.c)setC(typeof q.c==='function'?q.c():q.c);let t=q.s??2;while(t>0&&!CUT.sk&&!CUT.nx){const dt=yield;t-=dt;CUT.t+=dt}continue}
@@ -1809,6 +1862,15 @@ const pLen=(R,n)=>{let L=0,i=R.length-1;for(;i>0;i--){L+=hyp(R[i][0]-R[i-1][0],R
 function* tRide(to,rest,m,l){const v=PL.car,R=route(PL.x,PL.z,to[0],to[1],3.2),i=pLen(R,rest+(l.length?170:0)),a=R[i],b=R[i+1]||to;yield*tFade(()=>warp(a[0],a[1],ANG(b[0]-a[0],b[1]-a[1])));if(!v||!l.length)return;v.path=R.slice(i+1).map(p=>[p[0],p[1]]);v.auto=1;const g0=v.god;v.god=1;
   const S=(f,s,y,t,k)=>()=>({f:k||42,d:9,fn:q=>{const n=Math.sin(v.h),c=Math.cos(v.h),F=f+q*(t||0);return[[v.x+n*F+c*s,v.y+y,v.z+c*F-n*s],[v.x+n*.3,v.y+.95,v.z+c*.3]]}}),cs=[S(6.4,2.2,1.5,-.25),S(1.6,2.7,.75,.1,50),S(-7.5,-2.4,2.6,.2),S(3.6,-3.2,1.3,-.2,46),S(9,.8,.8,-.4,30)];
   flw={upd(dt){if(v.path&&v.path.length>1)follow(v,15,dt)}};yield*tCut(m,{},l.map((q,k)=>Array.isArray(q)?[q[0],q[1],q[2],q[3]||cs[k%5]]:q),{car:1,fr:1});flw=null;v.auto=0;v.god=g0;v.path=null;camYaw=v.h}
+
+/* a long drive with the wheel in your hands. Talk is spread along the road, and the passenger notices how you drive */
+const RCT={hit:[['अरे! गाड़ी है, बुलडोज़र नहीं!','Arre! Gaadi hai, bulldozer nahi!'],['मेरा बंपर! किश्तें बाकी हैं भाई!','Mera bumper! Kishtein baaki hain bhai!'],['लाइसेंस चिप्स के पैकेट में मिला था क्या?','Licence chips ke packet mein mila tha kya?'],['हाय राम! मेरी तो आँखें ही बंद थीं!','Haay Ram! Meri toh aankhein hi band thi!']],fast:[['धीरे भाई! मुझे अभी शादी करनी है!','Dheere bhai! Mujhe abhi shaadi karni hai!'],['एक्सप्रेसवे पर कैमरे लगे हैं! चालान मेरे घर आएगा!','Expressway par camere lage hain! Challan mere ghar aayega!'],['वाह! अब मज़ा आ रहा है! पर थोड़ा सा धीरे।','Waah! Ab maza aa raha hai! Par thoda sa dheere.']],stop:[['सो गया क्या? हरी बत्ती का इंतज़ार है?','So gaya kya? Hari batti ka intezaar hai?'],['धक्का लगाऊँ?','Dhakka lagaun?']],off:[['ये रास्ता गूगल को भी नहीं पता होगा!','Yeh raasta Google ko bhi nahi pata hoga!'],['भाई, उल्टा जा रहे हैं हम। नक्शा देख!','Bhai, ulta ja rahe hain hum. Naksha dekh!']],drift:[['ओ तेरी! फिर से कर, फिर से!','O teri! Phir se kar, phir se!']]};
+function* rideTalk(to,txt,v,nm,B){const Q=()=>!sub.q.length&&sub.t<=0&&voT<=0,rem=()=>hyp(PL.x-to[0],PL.z-to[1]),L0=rem(),n={};let i=0,k=0,gap=1.5,cd=8,hp=v.hp,st=0,mn=L0,dr=0;setGoal(to[0],to[1],12,txt,{});
+  const re=t=>{if(cd>0)return;const l=RCT[t],q=l[(n[t]=(n[t]??-1)+1)%l.length];cd=t==='hit'?9:22;sub.q.unshift([nm,q[1],q[0]]);gap=1.2};
+  for(;;){const dt=yield,V=PL.car===v?spd(v):0,D=rem();cd-=dt;goal.off=PL.car!==v;if(PL.car!==v){hint('Get back in the '+v.T.nm);continue}
+    if(hp-v.hp>1.2)re('hit');hp=v.hp;if(V>36)re('fast');st=V<.6?st+dt:0;if(st>14){st=0;re('stop')}mn=Math.min(mn,D);if(D>mn+450){mn=D;re('off')}dr=v.slip>5?dr+dt:0;if(dr>.8)re('drift');
+    if(Q()){gap-=dt;if(gap<=0&&i<B.length){sayH(...B[i][k++]);gap=.25;if(k>=B[i].length){k=0;i++;gap=2.6}}}
+    if(D<14&&V<7){sfx('good',.5);while(!Q())yield;goal=null;return}}}
 
 /* ---- who they are ---- */
 const LK={Bunty:{k:2,sh:'#b08a45',pa:'#2b2f3a',hr:'turb',tc:'#9c3444',fat:1.2,sl:false},Amma:{sh:'#7d5c86',pa:'#d8d0c4',ku:true,hr:'hair1',ha:'#77716c',sc:.94,k:5},'RJ Meher':{sh:'#b84a72',pa:'#22242c',hr:'hair1',ha:'#1a0f18',k:4,ku:false,sl:true},Bhatti:{sh:'#ece9df',pa:'#e6e2d6',hr:'hair0',ha:'#8d8a88',fat:1.35,k:3,sl:true,ku:false},Khurana:{sh:'#b99a62',pa:'#8a7048',hr:'cap',tc:'#1d2a55',fat:1.25,k:1,sl:true,ku:false},Saxena:{sh:'#8d9a86',pa:'#4a4438',hr:'hair0',ha:'#8d8a88',k:3,sl:true,ku:false,fat:.95},'ACP Nalini':{sh:'#b99a62',pa:'#8a7048',hr:'bun',ha:'#17110e',k:4,sl:true,ku:false},Papa:{sh:'#8a7a5c',pa:'#5a4a3a',hr:'hair0',ha:'#3a3430',k:2,sl:true,ku:false}};
@@ -1825,7 +1887,7 @@ let hunt_=0;function hunter(v,dt){hunt_=1.5;const px=PL.x,pz=PL.z,D=hyp(v.x-px,v
   v.gcd=(v.gcd??1.5)-dt;if(v.gcd<=0&&v.los&&D<42&&!cutOn){v.gb=(v.gb||0)>0?v.gb-1:rr2(2,6)|0;v.gcd=v.gb>0?.12:rr2(1.1,2.4);const g={x:v.x,z:v.z,y:v.y-.1,h:ANG(px-v.x,pz-v.z),gk:2,ai:'goon',acc:2.1,cv_:v,dmg:5,L:{sc:1}};eShoot(g,D)}}
 
 /* ---- the plot ---- */
-const MPT={mall:[-1232,449],gal:[-8602,-1452],met:[-7296,-2021],film:[-9389,-1923.5],bird:[-9235,1067],navya:[2782,-526]};
+const MPT={mall:[-1232,449],gal:[-8602,-1452],met:[-7296,-2021],film:[-9389,-1923.5],bird:[-9235,1067],navya:[2782,-526],far:[3478,23]};
 const aer=(x,z,y,X,Z,Y,d=7,f=50)=>({p:[x,y,z],q:[X,Y,Z],t:null,raw:1,d,f});
 const look2=(p,q,t,d=7,f=46)=>({p,q,t,raw:1,d,f});
 const PH=(n,h,r)=>[n,h,r];
@@ -1845,12 +1907,15 @@ const RACE_=MS.find(m=>m.n==='Sector road race');MS.length=0;MS.push(
     ['Bunty','नौकरी चाहिए? गैराज में जगह है।','Naukri chahiye? Garage mein jagah hai.'],
     ['Kabir','नौकरी नहीं। पहले अम्मा के हाथ में घर की चाबी। फिर मेरी अपनी टैक्सी कंपनी, जहाँ किसी ड्राइवर का हक न मारा जाए।','Naukri nahi. Pehle Amma ke haath mein ghar ki chaabi. Phir meri apni taxi company, jahan kisi driver ka haq na maara jaye.'],
     ['Bunty','सपने बड़े हैं तेरे। चल, मेरी काली फॉर्च्यूनर ले। अम्मा घंटाघर पर इंतज़ार कर रही हैं।','Sapne bade hain tere. Chal, meri kaali Fortuner le. Amma Ghantaghar par intezaar kar rahi hain.']]);
-  yield*getIn(v,'Get in the black Fortuner');yield*say(['Bunty','आराम से चलाना। किश्तें अभी बाकी हैं!','Aaram se chalana. Kishtein abhi baaki hain!']);
-  yield*goTo(kerb(3,5,'n'),'Drive to the Clock Tower',{car:1,r:7});const w=walk(3,5,'n'),m=who('Amma',w[0],w[1]);yield*tFade(()=>{leave(true);const p=free_p(w[0]+1.6,w[1]+.4,.4,3);place(p[0],p[1],0)});
-  yield*tCut('sad',{Amma:m},[
+  join(bt,{nm:'Bunty'});yield*getIn(v,'Get in the black Fortuner');yield*palIn();yield*say(['Bunty','आराम से चलाना। किश्तें अभी बाकी हैं!','Aaram se chalana. Kishtein abhi baaki hain!'],['Kabir','कितनी?','Kitni?'],['Bunty','सारी।','Saari.'],['Bunty','देख, उधर एक्सप्रेसवे, सीधा परी चौक तक। और उस तरफ सेक्टर अठारह, जहाँ पार्किंग ढूँढते ढूँढते आदमी बूढ़ा हो जाता है।','Dekh, udhar Expressway, seedha Pari Chowk tak. Aur us taraf Sector atharah, jahan parking dhoondhte dhoondhte aadmi boodha ho jaata hai.']);
+  yield*goTo(kerb(3,5,'n'),'Drive to the Clock Tower',{car:1,r:7});const w=walk(3,5,'n'),m=who('Amma',w[0],w[1]);yield*tFade(()=>{leave(true);const p=free_p(w[0]+1.6,w[1]+.4,.4,3);place(p[0],p[1],0);palFoot()});
+  yield*tCut('sad',{Amma:m,Bunty:bt},[
     ['Amma','कबीर! कितना दुबला हो गया है, बेटा।','Kabir! Kitna dubla ho gaya hai, beta.'],
+    ['Bunty','अम्मा, मैं भी आया हूँ। मुझे कोई दुबला नहीं बोलता।','Amma, main bhi aaya hoon. Mujhe koi dubla nahi bolta.'],
+    ['Amma','तू तो मेरे हिस्से के पराँठे भी खा जाता है, बंटी।','Tu toh mere hisse ke paranthe bhi kha jaata hai, Bunty.','','Bunty'],
     ['Kabir','अम्मा, ये थैला लेकर रोज़ यहाँ क्यों बैठती हो?','Amma, yeh thaila lekar roz yahan kyun baithti ho?'],
     ['Amma','इसमें तेरे पापा की रसीदें हैं। बारह साल की। भाटी का दफ्तर रोज़ कहता है, अगले महीने आना।','Isme tere papa ki raseedein hain. Barah saal ki. Bhatti ka daftar roz kehta hai, agle mahine aana.'],
+    ['Amma','तेरे पापा आखिरी दिन भी यही थैला लेकर निकले थे। बोले थे, शाम को चाबी दिखाऊँगा... मैंने खाना दो थालियों में लगाया था।','Tere papa aakhiri din bhi yahi thaila lekar nikle the. Bole the, shaam ko chaabi dikhaunga... Maine khaana do thaaliyon mein lagaya tha.'],
     ['Kabir','अब हम नहीं जाएँगे, अम्मा। अब भाटी खुद आएगा। चाबी लेकर।','Ab hum nahi jaayenge, Amma. Ab Bhatti khud aayega. Chaabi lekar.'],
     ['Amma','गुस्से से नहीं, बेटा। तेरे पापा कहते थे, दीवार सब्र से खड़ी होती है।','Gusse se nahi, beta. Tere papa kehte the, deewar sabr se khadi hoti hai.']]);
   yield*goTo(GAR,"Drive back to Bunty's garage",{car:1,r:7});yield*say(['Bunty','भाटी बड़ी मछली है, भाई। पहले पैसा और दोस्त, फिर पंगा।','Bhatti badi machhli hai, bhai. Pehle paisa aur dost, phir panga.']);yield*wait(3)}},
@@ -1858,8 +1923,9 @@ const RACE_=MS.find(m=>m.n==='Sector road race');MS.length=0;MS.push(
   const v=mCar('auto',52+GDX,-49+GDZ,-PI/2,{}),bt=bGar();yield*tCut('hope',{Bunty:bt},[
     ['Bunty','पहला धंधा। चार दफ्तर, चार केतली, और सबको गरम चाहिए।','Pehla dhandha. Chaar daftar, chaar ketli, aur sabko garam chahiye.'],
     ['Kabir','चाय? मैं भाटी से लड़ने आया हूँ, बंटी।','Chai? Main Bhatti se ladne aaya hoon, Bunty.'],
-    ['Bunty','और भाटी के आधे राज़ इन्हीं दफ्तरों की चाय पर खुलते हैं। कान खुले रखना।','Aur Bhatti ke aadhe raaz inhi daftaron ki chai par khulte hain. Kaan khule rakhna.']]);
-  yield*getIn(v,'Get in the auto rickshaw');const l=[[4,4,'w'],[5,3,'n'],[4,1,'e'],[3,2,'e']],T=[['Guard','गरम है! शाबाश। सुना है भाटी ने एक फ्लैट नौ लोगों को बेचा है।','Garam hai! Shabash. Suna hai Bhatti ne ek flat nau logon ko becha hai.'],['Office boy','भाई, चीनी अगली बार ज़्यादा। भाटी की गाड़ी रोज़ रात को गोदाम जाती है।','Bhai, cheeni agli baar zyada. Bhatti ki gaadi roz raat ko godown jaati hai.'],['Manager','लिफ्ट से तेज़ निकला तू! दरोगा खुराना भी यहीं से लिफ़ाफ़ा लेता है।','Lift se tez nikla tu! Daroga Khurana bhi yahin se lifafa leta hai.'],['Guard','आ गई चाय! अब मीटिंग शुरू होगी।','Aa gayi chai! Ab meeting shuru hogi.']];clock_(420);let k=0;
+    ['Bunty','और भाटी के आधे राज़ इन्हीं दफ्तरों की चाय पर खुलते हैं। कान खुले रखना।','Aur Bhatti ke aadhe raaz inhi daftaron ki chai par khulte hain. Kaan khule rakhna.'],
+    ['Bunty','और हाँ, नोएडा में गोली से आदमी बच जाता है। ठंडी चाय से नहीं।','Aur haan, Noida mein goli se aadmi bach jaata hai. Thandi chai se nahi.']]);
+  yield*getIn(v,'Get in the auto rickshaw');const l=[[4,4,'w'],[5,3,'n'],[4,1,'e'],[3,2,'e']],T=[['Guard','गरम है! शाबाश। सुना है भाटी ने एक फ्लैट नौ लोगों को बेचा है।','Garam hai! Shabash. Suna hai Bhatti ne ek flat nau logon ko becha hai.'],['Office boy','भाई, चीनी अगली बार ज़्यादा। भाटी की गाड़ी रोज़ रात को गोदाम जाती है।','Bhai, cheeni agli baar zyada. Bhatti ki gaadi roz raat ko godown jaati hai.'],['Manager','सेक्टर बासठ से मेट्रो भी इतनी जल्दी नहीं आती! सुना है दरोगा खुराना सेक्टर अठारह में लिफ़ाफ़ा लेता है।','Sector baasath se metro bhi itni jaldi nahi aati! Suna hai Daroga Khurana Sector atharah mein lifafa leta hai.'],['Guard','आ गई चाय! अब मीटिंग शुरू होगी।','Aa gayi chai! Ab meeting shuru hogi.']];clock_(420);let k=0;
   for(const p of l){mcount=`Chai delivered: ${k} of 4`;yield*goTo(kerb(...p),'Deliver the chai',{r:7});mtime+=25;PL.cash+=50;yield*say(T[k]);k++}
   mtime=0;mcount='';yield*say(['Bunty','एक बूँद नहीं गिरी। हाथ अब भी साफ है तेरा। अब मेहर से मिल, रेडियो वाली।','Ek boond nahi giri. Haath ab bhi saaf hai tera. Ab Meher se mil, radio waali.']);yield*wait(4)}},
 /* 3 */{n:'Ninety seconds to air',at:[walk(4,4,'n'),'RJ Meher'],pay:1000,*run(){
@@ -1869,20 +1935,24 @@ const RACE_=MS.find(m=>m.n==='Sector road race');MS.length=0;MS.push(
     ['RJ Meher','तो अम्मा को निराश मत करो। चलो!','Toh Amma ko niraash mat karo. Chalo!']]);
   if(!PL.car&&!cars.some(c=>hyp(c.x-PL.x,c.z-PL.z)<30&&c.mode=='parked'&&!c.parkC))mCar('sedan',...kerb(4,4,'n',10));
   setGoal(m.x,m.z,4,'Bring a car next to Meher',{e:m});for(;;){yield;if(!PL.car)hint('Get in a car first');if(PL.car&&hyp(PL.x-m.x,PL.z-m.z)<9&&spd(PL.car)<3)break}
-  drop(m);const v=PL.car;sfx('door',.6);own(v);goal=null;
+  const v=PL.car;own(v);goal=null;join(m,{nm:'Meher'});yield*palIn();if(!PL.car)yield*getIn(v,'Get back in the car');palRide();
   yield*tRide(MPT.film,1000,'hope',[
+    ['RJ Meher','डीएनडी पर जाम, महामाया फ्लाईओवर पर जाम, और मेरा शो है, नोएडा की खुली सड़कें।','DND par jaam, Mahamaya Flyover par jaam, aur mera show hai, Noida ki khuli sadkein.'],
+    ['Kabir','कॉमेडी शो है?','Comedy show hai?'],
     ['RJ Meher','नोएडा नया शहर है, कबीर। यहाँ हर कोई कुछ बनने आता है।','Noida naya sheher hai, Kabir. Yahan har koi kuch banne aata hai.'],
     ['Kabir','मेरे पापा इसे बनाने आए थे। फ्लैट के पैसे भाटी को दिए थे।','Mere papa ise banane aaye the. Flat ke paise Bhatti ko diye the.'],
     ['RJ Meher','भाटी? वो हर चैनल की चुप्पी खरीदता है। मेरी नहीं खरीद पाया।','Bhatti? Woh har channel ki chuppi khareedta hai. Meri nahi khareed paya.'],
     ['RJ Meher','नब्बे सेकंड! दबाओ एक्सीलरेटर!','Nabbe second! Dabao accelerator!']]);
   clock_(118);mission.watch=()=>v.hp<=0?'The car is finished':null;yield*goTo(MPT.film,'Take Meher to Film City before the show',{car:v,r:9});mtime=0;mission.watch=null;
-  yield*say(['RJ Meher','दो सेकंड बाकी! कर्ज़ रहा मुझ पर, कबीर। सबूत ला दो, आवाज़ मैं दूँगी।','Do second baaki! Karz raha mujh par, Kabir. Saboot la do, awaaz main doongi.']);yield*wait(5)}},
+  yield*say(['RJ Meher','दो सेकंड बाकी! कर्ज़ रहा मुझ पर, कबीर। सबूत ला दो, आवाज़ मैं दूँगी।','Do second baaki! Karz raha mujh par, Kabir. Saboot la do, awaaz main doongi.']);palOf(m).lv=1;yield*wait(6)}},
 /* 4 */{n:'Grand opening',at:[MPT.mall,'Bunty'],pay:1500,*run(){
   const p=near2(1.8),bt=who('Bunty',p[0],p[1]);yield*tCut('tense',{Bunty:bt},[
     {c:look2([-1290,34,500],[-1262,22,482],[-1232,12,405],6,50),s:3.2},
     ['Bunty','गुलमोहर मॉल। भाटी आज नई स्कीम बेच रहा है। वही झूठ, नया पोस्टर।','Gulmohar Mall. Bhatti aaj nayi scheme bech raha hai. Wahi jhooth, naya poster.'],
     ['Kabir','अंदर कितने लोग हैं?','Andar kitne log hain?'],
-    ['Bunty','चार पहलवान। दिमाग कम, हाथ ज़्यादा। बंदूक नहीं है, बस मुक्के।','Chaar pehelwan. Dimaag kam, haath zyada. Bandook nahi hai, bas mukke.']]);
+    ['Bunty','चार पहलवान। दिमाग कम, हाथ ज़्यादा। बंदूक नहीं है, बस मुक्के।','Chaar pehelwan. Dimaag kam, haath zyada. Bandook nahi hai, bas mukke.'],
+    ['Kabir','दो तेरे, दो मेरे।','Do tere, do mere.'],
+    ['Bunty','भाई, मैंने आखिरी बार मुक्का वॉशिंग मशीन को मारा था। वो भी जीत गई थी।','Bhai, maine aakhiri baar mukka washing machine ko maara tha. Woh bhi jeet gayi thi.']]);join(bt,{nm:'Bunty'});
   const V=who('Bhatti',-1232,417,{face:0});yield*goTo([-1232,424],'Walk up to Bhatti in the mall courtyard',{r:4.5,foot:1});
   yield*tCut('tense',{Bhatti:V},[
     ['Bhatti','आइए आइए! ड्रीम हाइट्स फेज़ टू! सिर्फ दस प्रतिशत देकर बुक कीजिए।','Aaiye aaiye! Dream Heights Phase Two! Sirf dus pratishat dekar book kijiye.'],
@@ -1891,12 +1961,13 @@ const RACE_=MS.find(m=>m.n==='Sector road race');MS.length=0;MS.push(
     ['Kabir','गिरा था, या गिराया गया था?','Gira tha, ya giraya gaya tha?'],
     ['Bhatti','लड़के को बाहर छोड़ आओ। प्यार से। हड्डियाँ गिनकर।','Ladke ko bahar chhod aao. Pyaar se. Haddiyan ginkar.']]);
   drop(V);PL.wep=0;const gs=squad(-1232,428,[[-9,-4,0,70],[9,-4,0,70],[-7,7,0,70],[7,8,0,110]],{mad:1});note(TOUCH?'HIT to punch. Every third blow is a kick':'Left click to punch. Every third blow is a kick');yield*clearG(gs,"Beat Bhatti's bouncers",'Bouncers left');
-  yield*say(['Kabir','भाटी को बोलना, फेज़ वन का हिसाब अब शुरू हुआ है।','Bhatti ko bolna, Phase One ka hisaab ab shuru hua hai.'],['Bunty','भाग भाई, पुलिस आ रही है!','Bhaag bhai, police aa rahi hai!']);if(!PL.car&&!cars.some(c=>hyp(c.x-PL.x,c.z-PL.z)<40&&c.mode==='parked'))mCar('hatch',-1222,449,PI/2);setStars(2);yield*loseCops();yield*wait(1)}},
+  yield*say(['Kabir','भाटी को बोलना, फेज़ वन का हिसाब अब शुरू हुआ है।','Bhatti ko bolna, Phase One ka hisaab ab shuru hua hai.'],['Bunty','एक को मैंने गिराया! एक को! अब भाग भाई, पुलिस आ रही है!','Ek ko maine giraya! Ek ko! Ab bhaag bhai, police aa rahi hai!']);if(!PL.car&&!cars.some(c=>hyp(c.x-PL.x,c.z-PL.z)<40&&c.mode==='parked'))mCar('hatch',-1222,449,PI/2);setStars(2);yield*loseCops();yield*wait(1)}},
 /* 5 */{n:'The red one',at:[HOME,'Bunty'],pay:1500,*run(){
   const bt=bGar(),p=kerb(0,4,'e'),v=mCar('sport',p[0],p[1],p[2],{col:'#e01a2e'}),g=squad(p[0]-5,p[1],[[0,-3,0],[0,4,0]]);yield*tCut('hope',{Bunty:bt},[
     ['Bunty','भाटी के भतीजे ने मुझसे लाल बिजली जीटी ली थी। आज तक एक रुपया नहीं दिया।','Bhatti ke bhatije ne mujhse laal Bijli GT li thi. Aaj tak ek rupaya nahi diya.'],
     ['Kabir','मतलब गाड़ी तेरी है।','Matlab gaadi teri hai.'],
-    ['Bunty','कागज़ पर भी, दिल में भी। नदी किनारे खड़ी है। ले आ। तेरी रेस में काम आएगी।','Kaagaz par bhi, dil mein bhi. Nadi kinaare khadi hai. Le aa. Teri race mein kaam aayegi.']]);
+    ['Bunty','कागज़ पर भी, दिल में भी। नदी किनारे खड़ी है। ले आ। तेरी रेस में काम आएगी।','Kaagaz par bhi, dil mein bhi. Nadi kinaare khadi hai. Le aa. Teri race mein kaam aayegi.'],
+    ['Bunty','और सुन, सीट पर मेरा टिफिन रखा था। दो साल पहले। खोलना मत।','Aur sun, seat par mera tiffin rakha tha. Do saal pehle. Kholna mat.']]);
   yield*getIn(v,'Take the red Bijli GT near the river');setStars(2);yield*say(['Guard','चोर! चोर! पुलिस बुलाओ!','Chor! Chor! Police bulao!'],['Kabir','चोरी नहीं, वसूली है!','Chori nahi, vasooli hai!']);
   mission.watch=()=>v.hp<=0?'The Bijli GT is wrecked':null;yield*loseCops();yield*goTo(GAR,'Bring the Bijli GT to the garage',{car:v,r:7});yield*say(['Bunty','देख इसको! अब ये तेरी। जब चाहे चला।','Dekh isko! Ab yeh teri. Jab chahe chala.']);v.own=1;yield*wait(3)}},
 /* 6 */Object.assign(RACE_,{pay:2500}),
@@ -1911,6 +1982,7 @@ const RACE_=MS.find(m=>m.n==='Sector road race');MS.length=0;MS.push(
   if(!PL.gunOwn)giveGun(1,36);mcount='';yield*goTo([w[0],w[1]],'Take the files to Amma',{r:3.4,foot:1});yield*tCut('sad',{Amma:am},[
     ['Kabir','अम्मा... पापा गिरे नहीं थे। रस्सी सड़ी हुई थी। भाटी को सब पता था।','Amma... Papa gire nahi the. Rassi sadi hui thi. Bhatti ko sab pata tha.'],
     ['Amma','...बारह साल मैंने भगवान से पूछा था, क्यों।','...Barah saal maine Bhagwan se poocha tha, kyun.'],
+    ['Amma','लोगों ने कहा, रमेश का पैर फिसला होगा। मैंने भी मान लिया था, बेटा। मैंने भी...','Logon ne kaha, Ramesh ka pair phisla hoga. Maine bhi maan liya tha, beta. Maine bhi...'],
     ['Kabir','और यही एक फ्लैट उसने नौ परिवारों को बेचा है। नौ।','Aur yahi ek flat usne nau parivaron ko becha hai. Nau.'],
     ['Amma','तो अब सिर्फ हमारी चाबी नहीं, बेटा। नौ चाबियाँ।','Toh ab sirf hamari chaabi nahi, beta. Nau chaabiyan.']])}},
 /* 8 */{n:'Platform one',at:[MPT.met,'RJ Meher'],pay:2600,*run(){
@@ -1923,10 +1995,10 @@ const RACE_=MS.find(m=>m.n==='Sector road race');MS.length=0;MS.push(
     ['Saxena','तुम रमेश के बेटे हो? मैंने उसकी शिकायत वाली चिट्ठी दबा दी थी। माफ़ कर दो।','Tum Ramesh ke bete ho? Maine uski shikayat waali chitthi daba di thi. Maaf kar do.'],
     ['Kabir','माफ़ी बाद में। अभी सिर नीचे!','Maafi baad mein. Abhi sir neeche!']]);if(!PL.gunOwn)giveGun(1,48);PL.wep=PL.wep||1;PL.G[1]&&(PL.G[1].a=Math.max(PL.G[1].a,48));ammoUp();mission.loud=1;sx.cr=1;sx.crW=1;
   mission.watch=()=>sx.st==='down'?'Saxena did not make it':null;const g1=squad(A[0],A[1],[[24,-8,1],[27,6,1],[20,13,2],[-24,9,1]],{mad:1,see:60});yield*clearG(g1,'Protect Saxena. Duck behind the barriers','Gunmen');const g2=squad(A[0],A[1],[[-28,-7,2],[-26,8,1],[25,-12,3],[29,10,1,130]],{mad:1,see:60});yield*say(['Saxena','और आ रहे हैं! पीछे से!','Aur aa rahe hain! Peeche se!']);yield*clearG(g2,'Second group. Keep Saxena alive','Gunmen');
-  sx.cr=0;sx.crW=0;mission.watch=null;const k0=onRd(MPT.met[0],MPT.met[1]),v=mCar('suv',k0.x+k0.tx*9,k0.z+k0.tz*9,ANG(k0.tx,k0.tz),{col:'#24382c',tough:.5});drop(sx);yield*getIn(v,'Get Saxena away: take the SUV');
+  sx.cr=0;sx.crW=0;mission.watch=null;join(sx,{nm:'Saxena',hp:200});const k0=onRd(MPT.met[0],MPT.met[1]),v=mCar('suv',k0.x+k0.tx*9,k0.z+k0.tz*9,ANG(k0.tx,k0.tz),{col:'#24382c',tough:.5});yield*getIn(v,'Get Saxena away: take the SUV');yield*palIn();
   const hs_=[0,1].map(i=>{const S=onRd(PL.x-(i?90:70),PL.z+(i?50:-30));return mCar(i?'suv':'sedan',S.x,S.z,ANG(PL.x-S.x,PL.z-S.z),{col:'#17181b',mode:'ai',drv:1,villain:1,lat:15,sid:i?1:-1,hp:75})});flw={upd(dt){for(const h of hs_)if(h.hp>0)hunter(h,dt)}};
   note(PL.G[1]?'You can shoot from the car with the pistol or SMG':'Ram them off the road');const far=onRd(PL.x+1500,PL.z+900,BIGR);mission.watch=()=>v.hp<=0?'The SUV is wrecked':null;setGoal(far.x,far.z,14,'Shake off or wreck the two cars',{});let t=0;for(;;){t+=yield;const L=hs_.filter(h=>h.hp>0);mcount=`Cars behind you: ${L.length}`;goal.off=0;if(!L.length)break;if(hyp(PL.x-far.x,PL.z-far.z)<22&&L.every(h=>hyp(h.x-PL.x,h.z-PL.z)>90))break;if(t>150)break}
-  flw=null;hunt_=0;mcount='';goal=null;mission.watch=null;for(const h of hs_)if(h.hp>0)drop(h);yield*say(['Saxena','असली बहीखाता गोदाम सात में है। हर परिवार, हर रुपया।','Asli bahi-khaata Godown saat mein hai. Har parivaar, har rupaya.'],['Kabir','तो भाटी के पीछे चलते हैं। वो खुद रास्ता दिखाएगा।','Toh Bhatti ke peeche chalte hain. Woh khud raasta dikhayega.']);yield*wait(7)}},
+  flw=null;hunt_=0;mcount='';goal=null;mission.watch=null;for(const h of hs_)if(h.hp>0)drop(h);yield*say(['Saxena','असली बहीखाता गोदाम सात में है। हर परिवार, हर रुपया।','Asli bahi-khaata Godown saat mein hai. Har parivaar, har rupaya.'],['Kabir','तो भाटी के पीछे चलते हैं। वो खुद रास्ता दिखाएगा।','Toh Bhatti ke peeche chalte hain. Woh khud raasta dikhayega.'],['Saxena','बेटा, एक बात बोलूँ? अगली बार मैं मेट्रो से ही जाऊँगा।','Beta, ek baat bolun? Agli baar main metro se hi jaaunga.']);yield*wait(9)}},
 /* 9 */{n:'Follow the builder',at:[walk(3,2,'s'),'RJ Meher'],pay:2200,*run(){
   const w=walk(3,2,'s',4),m=who('RJ Meher',w[0],w[1]);if(!PL.car)mCar('sedan',...kerb(3,2,'s',-14),{col:'#39546e'});yield*tCut('tense',{'RJ Meher':m},[
     ['RJ Meher','काली स्कॉर्पियो, दफ्तर के गेट से। भाटी खुद चला रहा है।','Kaali Scorpio, daftar ke gate se. Bhatti khud chala raha hai.'],
@@ -1938,7 +2010,8 @@ const RACE_=MS.find(m=>m.n==='Sector road race');MS.length=0;MS.push(
 /* 10 */{n:'Caught on camera',at:[MPT.gal,'RJ Meher'],pay:2600,*run(){
   const q=near2(1.7),m=who('RJ Meher',q[0],q[1]),A=ARN.gal;yield*tCut('tense',{'RJ Meher':m},[
     {c:look2([MPT.gal[0]-70,40,MPT.gal[1]+60],[MPT.gal[0]-40,24,MPT.gal[1]+44],[-8570,14,-1490],7,54),s:3.4},
-    ['RJ Meher','सेक्टर अठारह। गैलेक्सी ग्रैंड मॉल। इंस्पेक्टर खुराना हर शुक्रवार यहीं लिफ़ाफ़ा लेता है।','Sector atharah. Galaxy Grand Mall. Inspector Khurana har shukravaar yahin lifafa leta hai.'],
+    ['RJ Meher','सेक्टर अठारह। सामने अट्टा मार्केट, इधर गैलेक्सी ग्रैंड मॉल। इंस्पेक्टर खुराना हर शुक्रवार यहीं लिफ़ाफ़ा लेता है।','Sector atharah. Saamne Atta Market, idhar Galaxy Grand Mall. Inspector Khurana har shukravaar yahin lifafa leta hai.'],
+    ['Kabir','अट्टा में लोग मोलभाव करते हैं। ये ईमान का कर रहा है।','Atta mein log molbhaav karte hain. Yeh imaan ka kar raha hai.'],
     ['Kabir','मुझे बस उसका वीडियो चाहिए।','Mujhe bas uska video chahiye.'],
     ['RJ Meher','तीस मीटर दूर रहना, और गाड़ियों के पीछे छिपकर। उसने देखा तो पूरा थाना पीछे होगा।','Tees metre door rehna, aur gaadiyon ke peeche chhipkar. Usne dekha toh poora thana peeche hoga.']]);drop(m);
   const kp=free_p(A[0],A[1],.6,4),I=who('Khurana',kp[0],kp[1],{face:0}),bp=free_p(kp[0]+1.4,kp[1]+.8,.4,2),B=who('Bhatti',bp[0],bp[1],{face:0});I.h=ANG(B.x-I.x,B.z-I.z);B.h=I.h+PI;const car=mCar('police',...free_p(kp[0]+5,kp[1]+3,1.4,6),.6,{parkC:1});
@@ -1948,7 +2021,33 @@ const RACE_=MS.find(m=>m.n==='Sector road race');MS.length=0;MS.push(
     ['Bhatti','लड़के को उठा लो, अगली बार भारी होगा। अरे... वो कौन है वहाँ, फ़ोन लेकर?','Ladke ko utha lo, agli baar bhaari hoga. Arre... woh kaun hai wahan, phone lekar?',()=>autoC(B,I,1)],
     ['Khurana','कबीर! सब यूनिट, सेक्टर अठारह! पकड़ो इसे!','Kabir! Sab unit, Sector atharah! Pakdo ise!',()=>autoC(I,B,2)]],{fr:1});drop(I);drop(B);
   PL.wep=W&&PL.G[W]?W:0;ammoUp();if(!PL.car)mCar('creta',...free_p(PL.x+4,PL.z+2,1.4,8),0,{col:'#d8d8d4'});setStars(3);heat=3;yield*loseCops('Escape with the video. Get out of sight');yield*say(['RJ Meher','वीडियो आ गया! खुराना अब हमारी जेब में है।','Video aa gaya! Khurana ab hamari jeb mein hai.']);yield*wait(4)}},
-/* 11 */{n:'Godown 7',at:[HOME,'Bunty'],pay:3500,*run(){
+/* 11 */{n:'The long drive',at:[HOME,'Bunty'],pay:3000,*run(){
+  const bt=bGar();yield*tCut('hope',{Bunty:bt},[
+    ['Bunty','चल, गाड़ी निकाल। कल गोदाम है। आज सिर्फ तू, मैं और एक्सप्रेसवे।','Chal, gaadi nikaal. Kal godown hai. Aaj sirf tu, main aur Expressway.'],
+    ['Kabir','कहाँ जाना है?','Kahan jaana hai?'],
+    ['Bunty','जहाँ तेरे पापा हमें इतवार को ले जाते थे। खुली सड़क, और कोई बिल्डिंग नहीं।','Jahan tere papa hamein itvaar ko le jaate the. Khuli sadak, aur koi building nahi.'],
+    ['Kabir','अब वहाँ भी बिल्डिंग होगी।','Ab wahan bhi building hogi.'],
+    ['Bunty','नोएडा है भाई। तू पलक झपक, एक टावर खड़ा।','Noida hai bhai. Tu palak jhapak, ek tower khada.']]);
+  join(bt,{nm:'Bunty'});let v=PL.car||cars.find(c=>c.hp>60&&!c.drv&&!c.lock&&!c.parkC&&c.T.max>30&&hyp(c.x-PL.x,c.z-PL.z)<24);if(!v)v=mCar('fortuner',52+GDX,-49+GDZ,-PI/2,{col:'#0b0b0d'});own(v);if(PL.car!==v)yield*getIn(v,'Get in the car with Bunty');yield*palIn();v.hp=Math.max(v.hp,100);
+  mission.watch=()=>v.hp<=0?'The car is finished':null;yield*rideTalk(MPT.far,'Take a long drive with Bunty. No hurry',v,'Bunty',[
+    [['Bunty','सीट पीछे कर लूँ? आराम से चलना। आज किसी का पीछा नहीं करना।','Seat peeche kar loon? Aaram se chalna. Aaj kisi ka peechha nahi karna.'],['Kabir','सीट टूटी तो पैसे तेरे।','Seat tooti toh paise tere.'],['Bunty','गाड़ी भी मेरी है, भाई।','Gaadi bhi meri hai, bhai.']],
+    [['Bunty','एक सवाल है। नोएडा में सेक्टर अठारह के बाद उन्नीस आता है, फिर सत्ताईस। बीच वाले कहाँ गए?','Ek sawaal hai. Noida mein Sector atharah ke baad unnees aata hai, phir sattaees. Beech waale kahan gaye?'],['Kabir','पार्किंग ढूँढने गए होंगे।','Parking dhoondhne gaye honge.'],['Bunty','हा हा! ये सही था।','Ha ha! Yeh sahi tha.']],
+    [['Bunty','मैंने एक बार जिम जॉइन किया था। सेक्टर बासठ में।','Maine ek baar gym join kiya tha. Sector baasath mein.'],['Kabir','कितने दिन गया?','Kitne din gaya?'],['Bunty','फॉर्म भरने गया था। लिफ्ट बंद थी, वापस आ गया।','Form bharne gaya tha. Lift band thi, wapas aa gaya.']],
+    [['Kabir','बंटी, तुझे पापा याद हैं?','Bunty, tujhe Papa yaad hain?'],['Bunty','याद? मेरी पहली साइकिल उन्होंने ही तो ठीक की थी। पैसे नहीं लिए। बोले, बड़ा होकर किसी और की ठीक कर देना।','Yaad? Meri pehli cycle unhone hi toh theek ki thi. Paise nahi liye. Bole, bada hokar kisi aur ki theek kar dena.'],['Bunty','गैराज इसीलिए खोला था मैंने।','Garage isiliye khola tha maine.']],
+    [['Kabir','तूने कभी बताया नहीं।','Tune kabhi bataya nahi.'],['Bunty','तू कभी रुका ही नहीं, कबीर। बारह साल... एक फ़ोन भी नहीं किया।','Tu kabhi ruka hi nahi, Kabir. Barah saal... ek phone bhi nahi kiya.'],['Kabir','क्या बोलता? माँ का घर नहीं दिला पाया, ये?','Kya bolta? Maa ka ghar nahi dila paaya, yeh?'],['Bunty','बस इतना बोल देता... कि ज़िंदा हूँ।','Bas itna bol deta... ki zinda hoon.']],
+    [['Bunty','छोड़ यार, रुला देगा। भूख लगी है।','Chhod yaar, rula dega. Bhookh lagi hai.'],['Kabir','अभी तो छोले भटूरे खाए थे। चार प्लेट।','Abhi toh chhole bhature khaaye the. Chaar plate.'],['Bunty','तीन। एक तो तेरी थी, बस मैंने खा ली।','Teen. Ek toh teri thi, bas maine kha li.']],
+    [['Bunty','मेहर अच्छी लड़की है।','Meher achhi ladki hai.'],['Kabir','हम्म।','Hmm.'],['Bunty','हम्म? हम्म क्या होता है? भाई, रेडियो पर तेरा नाम लेते हुए उसकी आवाज़ बदल जाती है।','Hmm? Hmm kya hota hai? Bhai, radio par tera naam lete hue uski awaaz badal jaati hai.'],['Kabir','नेटवर्क होगा।','Network hoga.']],
+    [['Kabir','पता है, टैक्सी कंपनी का पहला ड्राइवर कौन होगा?','Pata hai, taxi company ka pehla driver kaun hoga?'],['Bunty','मैं? मैं तो मालिक बनूँगा!','Main? Main toh maalik banunga!'],['Kabir','मालिक अम्मा हैं। तू उनका मुनीम।','Maalik Amma hain. Tu unka muneem.'],['Bunty','फिर तो चाय भी मुझे ही बनानी पड़ेगी।','Phir toh chai bhi mujhe hi banani padegi.']],
+    [['Bunty','कबीर... अगर कोई अपना, बहुत बड़ी गलती कर दे... तो तू क्या करेगा?','Kabir... agar koi apna, bahut badi galti kar de... toh tu kya karega?'],['Kabir','अपना है तो पहले पूछूँगा, क्यों।','Apna hai toh pehle poochhunga, kyun.'],['Bunty','...और अगर उसके पास जवाब न हो?','...Aur agar uske paas jawaab na ho?'],['Kabir','तू ठीक है ना, बंटी?','Tu theek hai na, Bunty?'],['Bunty','हाँ हाँ... भूख में ऐसी बातें निकल जाती हैं। आगे देख, आगे!','Haan haan... bhookh mein aisi baatein nikal jaati hain. Aage dekh, aage!']]]);
+  mission.watch=null;yield*tFade(()=>{leave(true);const p=free_p(MPT.far[0]+7,MPT.far[1]+7,.5,9);place(p[0],p[1],0);palFoot()});yield*tCut('sad',{Bunty:bt},[
+    ['Bunty','यही जगह थी। पापा जी यहीं खड़े होकर बोले थे, एक दिन इस शहर की हर खिड़की में रोशनी होगी।','Yahi jagah thi. Papa ji yahin khade hokar bole the, ek din is sheher ki har khidki mein roshni hogi.'],
+    ['Kabir','रोशनी तो है। बस हमारी खिड़की नहीं है।','Roshni toh hai. Bas hamari khidki nahi hai.'],
+    ['Bunty','होगी, भाई। होगी।','Hogi, bhai. Hogi.'],
+    ['Kabir','शुक्रिया, बंटी। बारह साल में पहली बार हँसा हूँ आज।','Shukriya, Bunty. Barah saal mein pehli baar hansa hoon aaj.'],
+    ['Bunty','...ऐसे मत बोल, यार।','...Aise mat bol, yaar.'],
+    ['Kabir','तेरा फ़ोन बज रहा है। किसका है?','Tera phone baj raha hai. Kiska hai?'],
+    ['Bunty','कोई नहीं। बैंक वाले हैं। चल... चलते हैं।','Koi nahi. Bank waale hain. Chal... chalte hain.']]);yield*wait(1)}},
+/* 12 */{n:'Godown 7',at:[HOME,'Bunty'],pay:3500,*run(){
   const bt=bGar();yield*tCut('tense',{Bunty:bt},[
     ['Bunty','कबीर... मत जा। भाटी से मैं बात कर लूँगा।','Kabir... mat jaa. Bhatti se main baat kar loonga.'],
     ['Kabir','तू? तू भाटी से क्या बात करेगा?','Tu? Tu Bhatti se kya baat karega?'],
@@ -1962,26 +2061,29 @@ const RACE_=MS.find(m=>m.n==='Sector road race');MS.length=0;MS.push(
     ['Kabir','उसे अम्मा का पता किसने दिया, बंटी?','Use Amma ka pata kisne diya, Bunty?'],
     ['Bunty','...मैंने। गैराज का कर्ज़ भाटी का है। उसने कहा था सिर्फ नज़र रखनी है। मुझे नहीं पता था, कबीर!','...Maine. Garage ka karz Bhatti ka hai. Usne kaha tha sirf nazar rakhni hai. Mujhe nahi pata tha, Kabir!'],
     ['Kabir','बचपन से भाई कहा तुझे।','Bachpan se bhai kaha tujhe.'],
-    ['Bunty','तो भाई की तरह एक मौका दे। अम्मा ओखला के पक्षी विहार पर हैं। मैं साथ चलूँगा।','Toh bhai ki tarah ek mauka de. Amma Okhla ke pakshi vihaar par hain. Main saath chalunga.']]);giveGun(4,150);if(!PL.G[2])giveGun(2,120,1);PL.hp=100;
-  let v=PL.car||cars.find(c=>c.hp>60&&!c.drv&&!c.lock&&!c.parkC&&hyp(c.x-PL.x,c.z-PL.z)<24);if(!v)v=mCar('fortuner',52+GDX,-49+GDZ,-PI/2,{col:'#0b0b0d'});if(PL.car!==v)yield*getIn(v,'Get in the car with Bunty');drop(bt);own(v);
+    ['Bunty','तो भाई की तरह एक मौका दे। अम्मा ओखला के पक्षी विहार पर हैं। मैं साथ चलूँगा।','Toh bhai ki tarah ek mauka de. Amma Okhla ke pakshi vihaar par hain. Main saath chalunga.']]);giveGun(4,150);if(!PL.G[2])giveGun(2,120,1);PL.hp=100;join(bt,{nm:'Bunty',gk:2});
+  let v=PL.car||cars.find(c=>c.hp>60&&!c.drv&&!c.lock&&!c.parkC&&hyp(c.x-PL.x,c.z-PL.z)<24);if(!v)v=mCar('fortuner',52+GDX,-49+GDZ,-PI/2,{col:'#0b0b0d'});if(PL.car!==v)yield*getIn(v,'Get in the car with Bunty');own(v);yield*palIn();if(!PL.car)yield*getIn(v,'Get back in the car');palRide();
   yield*tRide(MPT.bird,520,'tense',[
     ['Bunty','नदी के किनारे आठ आदमी हैं। रायफल वाले भी।','Nadi ke kinaare aath aadmi hain. Rifle waale bhi.'],
-    ['Kabir','मैं बीच से जाऊँगा। तू अम्मा को निकालना।','Main beech se jaaunga. Tu Amma ko nikaalna.'],
+    ['Kabir','तू मेरे साथ चलेगा। कंधे से कंधा।','Tu mere saath chalega. Kandhe se kandha.'],
+    ['Bunty','याद है, सेक्टर पंद्रह की झुग्गी में एक ही कंबल था? तू हमेशा मेरी तरफ सरका देता था।','Yaad hai, Sector pandrah ki jhuggi mein ek hi kambal tha? Tu hamesha meri taraf sarka deta tha.'],
+    ['Kabir','क्योंकि तू खर्राटे मारता था। कंबल से मुँह ढकना पड़ता था तेरा।','Kyunki tu kharraate maarta tha. Kambal se munh dhakna padta tha tera.'],
     ['Bunty','और अगर मैं न निकल पाऊँ तो... गैराज तेरा।','Aur agar main na nikal paaun toh... garage tera.']]);
   yield*goTo(MPT.bird,'Drive to the bird sanctuary by the river',{r:16,sp:9});const A=ARN.bird,am=who('Amma',...free_p(A[0]+A[2]*19,A[1]+A[3]*19,.5,4),{face:0});mission.loud=1;
   const g=squad(A[0],A[1],[[-8,-6,1],[7,-8,2],[-12,6,1],[12,5,2],[0,10,3]],{see:30});yield*clearG(g,'Fight your way to Amma. Move from cover to cover','Gunmen');yield*say(['Bunty','दाईं तरफ से और आ रहे हैं!','Daayin taraf se aur aa rahe hain!']);const g2=squad(A[0],A[1],[[16,-12,4],[-17,10,2],[14,13,1],[-6,17,4,170]],{mad:1,see:60});if(PL.hp<70)dropG(0,PL.x+2,PL.z+2);yield*clearG(g2,'Stop the last group','Gunmen');
-  yield*goTo([am.x,am.z],'Reach Amma',{r:2.6,foot:1});mission.loud=0;const bp=near2(2.1,1.2),b2=who('Bunty',bp[0],bp[1]);yield*tCut('sad',{Amma:am,Bunty:b2},[
+  yield*goTo([am.x,am.z],'Reach Amma',{r:2.6,foot:1});mission.loud=0;yield*tCut('sad',{Amma:am,Bunty:bt},[
     ['Amma','मुझे पता था तू आएगा। चाय ठंडी थी उनकी।','Mujhe pata tha tu aayega. Chai thandi thi unki.'],
     ['Bunty','अम्मा... ये सब मेरी वजह से हुआ।','Amma... yeh sab meri wajah se hua.'],
     ['Amma','गलती मान ली, तो आधी मिट गई। बाकी आधी साथ मिलकर मिटाओ।','Galti maan li, toh aadhi mit gayi. Baaki aadhi saath milkar mitao.','','Bunty'],
     ['Kabir','बंटी, मेहर को फ़ोन कर। आज रात पूरा नोएडा सुनेगा।','Bunty, Meher ko phone kar. Aaj raat poora Noida sunega.']])}},
 /* 13 */{n:'Live from the tower',at:[MPT.navya,'RJ Meher'],pay:5000,*run(){
-  const q=near2(1.7),m=who('RJ Meher',q[0],q[1]),A=ARN.navya;yield*tCut('hero',{'RJ Meher':m},[
+  const q=near2(1.7),m=who('RJ Meher',q[0],q[1]),A=ARN.navya,b0_=near2(2.3,1),bt=who('Bunty',b0_[0],b0_[1]);yield*tCut('hero',{'RJ Meher':m,Bunty:bt},[
     {c:look2([2700,64,-430],[2726,40,-452],[2782,44,-530],7,56),s:3.6},
     ['RJ Meher','नव्या टावर की छत पर मेरा ट्रांसमीटर है। बहीखाता पूरा पढ़ने में मुझे चार मिनट चाहिए।','Navya tower ki chhat par mera transmitter hai. Bahi-khaata poora padhne mein mujhe chaar minute chahiye.'],
     ['Kabir','और भाटी को यहाँ पहुँचने में दो।','Aur Bhatti ko yahan pahunchne mein do.'],
     ['RJ Meher','तो बाकी दो मिनट तुम्हारे।','Toh baaki do minute tumhare.'],
-    ['Kabir','पढ़ना शुरू करो। नीचे मैं हूँ।','Padhna shuru karo. Neeche main hoon.']]);drop(m);if(!PL.gunOwn)giveGun(4,120);for(const g of PL.G)if(g)g.a=Math.max(g.a,60);ammoUp();mission.loud=1;PL.hp=100;yield*goTo([A[0],A[1]],'Take position in the plaza',{r:5,foot:1});dropG(0,A[0]+4,A[1]+1);dropG(4,A[0]-4,A[1]+1,120);dropG(3,A[0]-2,A[1]-3,24);DRP.slice(-3).forEach(d=>d.keep=1);
+    ['Bunty','हमारे! मैं भी हूँ यहाँ। हर बार मुझे भूल जाते हो।','Hamare! Main bhi hoon yahan. Har baar mujhe bhool jaate ho.'],
+    ['Kabir','पढ़ना शुरू करो। नीचे हम हैं।','Padhna shuru karo. Neeche hum hain.']]);drop(m);join(bt,{nm:'Bunty',gk:4,hp:200});if(!PL.gunOwn)giveGun(4,120);for(const g of PL.G)if(g)g.a=Math.max(g.a,60);ammoUp();mission.loud=1;PL.hp=100;yield*goTo([A[0],A[1]],'Take position in the plaza',{r:5,foot:1});dropG(0,A[0]+4,A[1]+1);dropG(4,A[0]-4,A[1]+1,120);dropG(3,A[0]-2,A[1]-3,24);DRP.slice(-3).forEach(d=>d.keep=1);
   let pc=0;const wv=[[[-26,-9,1],[-24,8,2],[26,-6,1],[23,9,1]],[[27,8,2],[24,-10,4],[-27,-8,3],[-22,11,2],[4,24,1]],[[-28,4,4],[28,-4,4],[0,26,3],[-20,-12,2],[21,12,2,170]]],TXT=[['RJ Meher','ये सिटी एफ एम है। आज गाने नहीं, सच बजेगा।','Yeh City FM hai. Aaj gaane nahi, sach bajega.'],['RJ Meher','परिवार नंबर चार। श्रीमती वर्मा। बाईस लाख रुपये।','Parivaar number chaar. Shrimati Verma. Baees lakh rupaye.'],['RJ Meher','और आखिरी नाम... रमेश, राजमिस्त्री। बारह साल।','Aur aakhiri naam... Ramesh, raj-mistri. Barah saal.']];
   for(let w=0;w<3;w++){yield*say(TXT[w]);const g=squad(A[0],A[1],wv[w],{mad:1,see:70});for(const p of g){p.mad=1}for(;;){const dt=yield,l=g.filter(p=>p.st!=='down');pc=Math.min((w+1)*33.4,pc+dt*1.1);mtext='Hold the plaza while Meher is on air';mcount=`On air: ${pc|0}% · attackers ${l.length}`;if(!l.length)break;let b=l[0],bd=1e9;for(const p of l){const d=hyp(p.x-PL.x,p.z-PL.z);if(d<bd){bd=d;b=p}}goal={x:b.x,z:b.z,r:1,e:b}}pc=(w+1)*33.4;sfx('good',.4);yield*wait(1.6)}
   mcount='';goal=null;mission.loud=0;const n0=near2(2),N=who('ACP Nalini',n0[0],n0[1]),k1=near2(2.7,.9),I=who('Khurana',k1[0],k1[1]);yield*tCut('hero',{'ACP Nalini':N,Khurana:I},[
@@ -1994,11 +2096,11 @@ const RACE_=MS.find(m=>m.n==='Sector road race');MS.length=0;MS.push(
 /* 14 */{n:'Possession day',at:[walk(5,1,'s'),'Bunty'],pay:10000,*run(){
   const w=walk(5,1,'s',4),bt=who('Bunty',w[0],w[1]);if(!PL.car||PL.car.T.max<40)mCar('sport',...kerb(5,1,'s',-12),{col:'#e01a2e',own:1});yield*tCut('hero',{Bunty:bt},[
     ['Bunty','भाटी एक्सप्रेसवे की तरफ निकला है! काली स्कॉर्पियो!','Bhatti Expressway ki taraf nikla hai! Kaali Scorpio!'],
-    ['Kabir','आज नहीं भागेगा।','Aaj nahi bhaagega.'],['Bunty','चाबी लेकर आना, भाई। नौ की नौ।','Chaabi lekar aana, bhai. Nau ki nau.']]);
-  yield*needCar();let p=onRd(PL.x-70,PL.z,BIGR);const v=mCar('suv',p.x,p.z,ANG(p.tx,p.tz),{col:'#101014',mode:'ai',drv:1,villain:1,lat:17});v.hp=100;const gd=mCar('sedan',p.x-p.tx*16,p.z-p.tz*16,ANG(p.tx,p.tz),{col:'#17181b',mode:'ai',drv:1,villain:1,lat:15,hp:70,sid:1});big('Stop Bhatti','Ram or shoot his car until it gives up','#ffffff');let wt=1.5,far=0;flw={upd(dt){if(gd.hp>0)hunter(gd,dt)}};
+    ['Kabir','आज नहीं भागेगा। बैठ!','Aaj nahi bhaagega. Baith!'],['Bunty','बेल्ट लगा लूँ? तेरी ड्राइविंग भाटी से ज़्यादा खतरनाक है।','Belt laga loon? Teri driving Bhatti se zyada khatarnaak hai.']]);
+  join(bt,{nm:'Bunty',gk:2,hp:200});yield*needCar();yield*palIn();let p=onRd(PL.x-70,PL.z,BIGR);const v=mCar('suv',p.x,p.z,ANG(p.tx,p.tz),{col:'#101014',mode:'ai',drv:1,villain:1,lat:17});v.hp=100;const gd=mCar('sedan',p.x-p.tx*16,p.z-p.tz*16,ANG(p.tx,p.tz),{col:'#17181b',mode:'ai',drv:1,villain:1,lat:15,hp:70,sid:1});big('Stop Bhatti','Ram or shoot his car until it gives up','#ffffff');let wt=1.5,far=0;flw={upd(dt){if(gd.hp>0)hunter(gd,dt)}};
   setGoal(v.x,v.z,3,"Stop Bhatti's black Scorpio",{e:v,quiet:1});const nx=()=>{for(let k=0;k<20;k++){const a=R0()*TAU,d=rr2(350,900),S=onRd(v.x+Math.sin(a)*d,v.z+Math.cos(a)*d,BIGR);if(hyp(S.x-v.x,S.z-v.z)>200&&hyp(S.x-PL.x,S.z-PL.z)>90){const r=route(v.x,v.z,S.x,S.z,4).slice(1);if(r.length>2)return r}}return route(v.x,v.z,...CAMP,4).slice(1)};v.path=nx();
   if(ckN(14)<1){for(;;){const dt=yield;goal.x=v.x;goal.z=v.z;const D=hyp(v.x-PL.x,v.z-PL.z);mcount=`Bhatti's car: ${Math.max(0,v.hp|0)}%`;if(v.hp<=0)break;if((wt-=dt)>0)continue;if(!v.path.length||follow(v,(D>90?12:D>40?15:20)*(.6+.4*v.hp/100),dt))v.path=nx();far=D>260?far+dt:0;if(far>9){failM('Bhatti escaped');return}}CKP[14]=1}
-  flw=null;hunt_=0;mcount='';goal=null;drop(gd);v.mode='loose';v.drv=0;v.lock=1;yield*wait(1);const[cx,cz]=mid(6,0),s=walk(6,0,'s',3);yield*tFade(()=>{drop(v);if(PL.car)leave(true);place(s[0],s[1],ANG(cx-s[0],cz-s[1]))});
+  flw=null;hunt_=0;mcount='';goal=null;drop(gd);v.mode='loose';v.drv=0;v.lock=1;yield*wait(1);const[cx,cz]=mid(6,0),s=walk(6,0,'s',3);yield*tFade(()=>{drop(v);if(PL.car)leave(true);place(s[0],s[1],ANG(cx-s[0],cz-s[1]));palFoot()});
   const B0=free_p(cx+4,cz-8,.6,6),V=own(goon(B0[0],B0[1],{gun:1,gk:4,hp:260,dmg:9,acc:1.1,see:4,still:1,lsh:26,L:{...LK.Bhatti}}));yield*tCut('tense',{Bhatti:V},[
     {c:look2([cx-56,34,cz+60],[cx-34,14,cz+44],[cx,8,cz],7,52),s:3},
     ['Bhatti','यहीं गिरा था तेरा बाप! आज तू भी यहीं गिरेगा!','Yahin gira tha tera baap! Aaj tu bhi yahin girega!',()=>autoC(V,null,2)],
@@ -2011,10 +2113,12 @@ const RACE_=MS.find(m=>m.n==='Sector road race');MS.length=0;MS.push(
     ['Kabir','चाबियाँ।','Chaabiyan.'],
     ['Bhatti','...ले। सब ले ले।','...Le. Sab le le.'],
     ['ACP Nalini','भाटी साहब, आपका भी नया घर तैयार है। सरकारी। खिड़की पर सलाखें हैं।','Bhatti sahab, aapka bhi naya ghar taiyaar hai. Sarkaari. Khidki par salaakhein hain.','','Bhatti']],{re:0});
-  sfx('coin',.9);drop(V);drop(N);const[tx,tz]=mid(3,5),wk=walk(3,5,'n');yield*tFade(()=>{place(wk[0],wk[1],PI)});const ap=near2(1.8),am=who('Amma',ap[0],ap[1]),b3=near2(2.6,1),b4=who('Bunty',b3[0],b3[1]),m3=near2(2.6,-1),mh=who('RJ Meher',m3[0],m3[1]),cr=[];for(let k=0;k<12;k++){const a=k/12*TAU,q=free_p(PL.x+Math.sin(a)*6.5,PL.z+Math.cos(a)*6.5,.5,3);const c=guy(q[0],q[1],{wave:k%2,dance:!(k%2)});c.h=ANG(PL.x-c.x,PL.z-c.z);cr.push(c)}
+  sfx('coin',.9);drop(V);drop(N);const[tx,tz]=mid(3,5),wk=walk(3,5,'n');yield*tFade(()=>{place(wk[0],wk[1],PI)});drop(bt);const ap=near2(1.8),am=who('Amma',ap[0],ap[1]),b3=near2(2.6,1),b4=who('Bunty',b3[0],b3[1]),m3=near2(2.6,-1),mh=who('RJ Meher',m3[0],m3[1]),cr=[];for(let k=0;k<12;k++){const a=k/12*TAU,q=free_p(PL.x+Math.sin(a)*6.5,PL.z+Math.cos(a)*6.5,.5,3);const c=guy(q[0],q[1],{wave:k%2,dance:!(k%2)});c.h=ANG(PL.x-c.x,PL.z-c.z);cr.push(c)}
   yield*tCut('hope',{Amma:am,Bunty:b4,'RJ Meher':mh},[
     ['Kabir','अम्मा... हाथ आगे करो।','Amma... haath aage karo.'],
     ['Amma','चाबी... रमेश, देख रहे हो? अपना बेटा घर ले आया।','Chaabi... Ramesh, dekh rahe ho? Apna beta ghar le aaya.'],
+    ['Kabir','आज खाना तीन थालियों में लगाना, अम्मा। एक पापा की भी।','Aaj khaana teen thaaliyon mein lagana, Amma. Ek Papa ki bhi.'],
+    ['Bunty','चार, अम्मा! चार! मैं भी तो हूँ।','Chaar, Amma! Chaar! Main bhi toh hoon.'],
     ['Bunty','नौ परिवार, नौ चाबियाँ। ढोल बजाओ यार!','Nau parivaar, nau chaabiyan. Dhol bajao yaar!'],
     ['RJ Meher','और टैक्सी कंपनी का नाम क्या रखोगे, कबीर?','Aur taxi company ka naam kya rakhoge, Kabir?'],
     ['Kabir','रमेश टैक्सी सर्विस। जहाँ किसी का हक नहीं मारा जाएगा।','Ramesh Taxi Service. Jahan kisi ka haq nahi maara jaayega.'],
@@ -2022,7 +2126,7 @@ const RACE_=MS.find(m=>m.n==='Sector road race');MS.length=0;MS.push(
     ['Kabir','मैं सपना लेकर आया था। अब ये शहर मेरा घर है।','Main sapna lekar aaya tha. Ab yeh sheher mera ghar hai.',look2([PL.x+6,3,PL.z+7],[PL.x+34,44,PL.z+46],[PL.x,2,PL.z],11,50)]],{re:0,cl:16});CKP[14]=0;mission.end=1}});
 const CKP={},ckN=i=>CKP[i]||0;
 /* old saves counted a different set of missions */
-if(SAVE.v!==2){SAVE.v=2;SAVE.n=0}
+if(SAVE.v===2){SAVE.v=3;if(SAVE.n>10)SAVE.n++}else if(SAVE.v!==3){SAVE.v=3;SAVE.n=0}
 /* go straight to the next mission when it is far away */
 const farM=()=>{const n=MS[SAVE.n];return started&&!mission&&n&&!stars&&!down&&hyp(n.at[0][0]-PL.x,n.at[0][1]-PL.z)>700?n:null};
 function rideNext(){const n=farM();if(!n||fading||cutOn)return 0;fade(()=>{const[x,z]=n.at[0],p=PL.car?onRd(x+9,z+9):{x,z};if(PL.car){warp(p.x,p.z,ANG(p.tx,p.tz))}else{const q=free_p(x+5,z+3,.5,6);place(q[0],q[1],ANG(x-q[0],z-q[1]))}});return 1}
@@ -2141,7 +2245,7 @@ const fd=document.createElement('div');fd.style.cssText='position:fixed;inset:0;
 function fade(f){if(fading)return;fading=1;fd.style.opacity=1;setTimeout(()=>{f();setTimeout(()=>{fd.style.opacity=0;fading=0},250)},380)}
 let rt=[],rtT=0,way=null;
 const dest=()=>goal&&!goal.foot?[goal.x,goal.z]:goal?[goal.x,goal.z]:way||(giver&&!mission&&giver.arm!==false?[giver[0],giver[1]]:null);
-const blips=()=>{const l=[];const n=MS[SAVE.n];if(goal)l.push([goal.x,goal.z,'#ffc93c',1,'●']);else if(!mission&&n)l.push([n.at[0][0],n.at[0][1],'#4fe9f2',1,'★']);if(way)l.push([way[0],way[1],'#ffffff',1,'✕']);l.push([PNT[0],PNT[1],'#ffd25a',stars?1:0,'P']);l.push([SPOT['6,3'][0],SPOT['6,3'][1],'#ff6a7a',0,'H']);for(const v of cars)if(v.cop&&v.siren)l.push([v.x,v.z,U.uT.value%0.6<.3?'#ff4040':'#4f8bff',0]);for(const p of peds)if(p.ai&&p.st!=='down')l.push([p.x,p.z,p.ai==='cop'?'#4f8bff':'#ff4040',0]);if(flw&&flw.race)for(const v of cars)if(v.racer)l.push([v.x,v.z,'#ffd25a',0]);return l};
+const blips=()=>{const l=[];const n=MS[SAVE.n];if(goal)l.push([goal.x,goal.z,'#ffc93c',1,'●']);else if(!mission&&n)l.push([n.at[0][0],n.at[0][1],'#4fe9f2',1,'★']);if(way)l.push([way[0],way[1],'#ffffff',1,'✕']);l.push([PNT[0],PNT[1],'#ffd25a',stars?1:0,'P']);l.push([SPOT['6,3'][0],SPOT['6,3'][1],'#ff6a7a',0,'H']);for(const v of cars)if(v.cop&&v.siren)l.push([v.x,v.z,U.uT.value%0.6<.3?'#ff4040':'#4f8bff',0]);for(const p of peds)if(p.ai&&p.st!=='down')l.push([p.x,p.z,p.ai==='cop'?'#4f8bff':p.ai==='pal'?'#5dff8a':'#ff4040',0]);if(flw&&flw.race)for(const v of cars)if(v.racer)l.push([v.x,v.z,'#ffd25a',0]);return l};
 /* ---- the map: drawn from the same data as the streets, in the familiar web map colours ---- */
 const MC={bg:'#f1f3f4',1:'#9cd3ea',2:'#c3ecb2',3:'#b4e3a2',4:'#e6f0d2',5:'#f0e9d6',6:'#eceef1',7:'#e6e5ea',8:'#fdf3dc',9:'#e6ebf5',10:'#fbe3e4'},BF=['#dfe3e8','#d5dfe9','#e9e2d3','#e3e2df','#dcdce2','#dfe3e8'],LW=[1.05,1,1,1,1,1,1,.8];
 const pathOf=(g,a,n)=>{g.moveTo(XY[a*2],XY[a*2+1]);for(let k=a+1;k<a+n;k++)g.lineTo(XY[k*2],XY[k*2+1])};
@@ -2261,7 +2365,7 @@ function player(dt){
   const m=Math.min(1,hyp(inp.mx,inp.mz)),mv=m>.1&&PL.pun<=0.05&&!cutOn?1:0,st_f=PL.wep&&PL.aim>0&&(PL.ads>.3||!inp.run)?1:0;if(inp.run&&mv&&PL.cr&&m>.5&&!TOUCH)PL.cr=0;const want=mv?(PL.cr?1.9:PL.ads>.3?2.3:inp.run||m>.96&&TOUCH&&!st_f?6.4:3.1)*lerp(.55,1,m):0;PL.v=damp(PL.v,want,want?9:14,dt);
   if(mv){const a=camYaw+ANG(-inp.mx,inp.mz);PL.md=a;if(!st_f)PL.h+=wrap(a-PL.h)*Math.min(1,dt*11)}if(st_f)PL.h+=wrap(camYaw-PL.h)*Math.min(1,dt*16);const k=Math.exp(-6*dt);PL.kx*=k;PL.kz*=k;
   const a=st_f&&PL.md!=null?PL.md:PL.h;moveP(PL,Math.sin(a)*PL.v+PL.kx,Math.cos(a)*PL.v+PL.kz,dt,.33);
-  const g=gy(PL.x,PL.z)-.05*softAt(PL.x,PL.z);if(K.Space&&!PL.air&&PL.jc!==1){PL.vy=4.9;PL.air=1;PL.jc=1}if(!K.Space)PL.jc=0;if(PL.air){PL.vy-=13*dt;PL.y+=PL.vy*dt;if(PL.y<=g){PL.y=g;PL.air=0;PL.vy=0;sfx('step',1)}}else PL.y=damp(PL.y,g,18,dt);
+  const g=gy(PL.x,PL.z)-.012*softAt(PL.x,PL.z);if(K.Space&&!PL.air&&PL.jc!==1){PL.vy=4.9;PL.air=1;PL.jc=1}if(!K.Space)PL.jc=0;if(PL.air){PL.vy-=13*dt;PL.y+=PL.vy*dt;if(PL.y<=g){PL.y=g;PL.air=0;PL.vy=0;sfx('step',1)}}else PL.y=damp(PL.y,g,18,dt);
   const s=Math.floor(PL.ph/PI);if(s!==PL.sn){PL.sn=s;if(PL.v>1&&!PL.air){sfx('step',.7);const q=s%2?.1:-.1,X=PL.x+Math.cos(PL.h)*q,Z=PL.z-Math.sin(PL.h)*q,so=softAt(X,Z);if(so){dent(X,Z,.15,.34,PL.h,so*.8);if(PL.v>4)puff(X,PL.y+.05,Z,{t:.5,s:.3,gr:.6,vy:.4,c:[.5,.4,.3],a:.35})}}}}
 function carFx(v,dt){const V=spd(v);if(V<1&&v.hp>35)return;const s=Math.sin(v.h),c=Math.cos(v.h),X=v.x-s*v.T.wb*.5,Z=v.z-c*v.T.wb*.5,q=R0()<.5?1:-1,px=X+c*q*v.T.wx,pz=Z-s*q*v.T.wx,so=softAt(px,pz),lit=lerp(.55,.12,U.uNight.value);v.softN=so;
   if(so&&V>3&&R0()<V*.05)puff(px,v.gs+.15,pz,{t:rr2(.5,1),s:.5,gr:1.7,vx:-s*V*.2+(R0()-.5)*2,vz:-c*V*.2+(R0()-.5)*2,vy:rr2(.8,2.6),g:-3,c:[lit*1.3,lit,lit*.7],a:.55});
@@ -2321,7 +2425,7 @@ try{if(R.compileAsync)await Promise.race([R.compileAsync(scene,cam),new Promise(
 $('lb').style.width='100%';try{snapEnv(-7,740)}catch(e){SU.uCk.value=0}render(.016);PL.show=true;
 mode='menu';show('menu',1);show('fresh',SAVE.n>0);$('play').textContent=SAVE.n>0?'Continue':'Play';if(SAVE.n>0)$('mtx').textContent=SAVE.n<MS.length?`Mission ${SAVE.n+1} of ${MS.length} is next: ${MS[SAVE.n].n}.`:'The story is done. The city is still open.';
 $('load').style.opacity=0;setTimeout(()=>show('load',0),650);
-if(/test/.test(location.search))window.NN={PL,cars,peds,cam,R,U,SAVE,MS,K,tc,inp,startM,setStars,enter,startEnter,startExit,police,get act(){return ACT},get cut(){return CUT},get cutOn(){return cutOn},ARN,MPT,squad,free_p,warp,rideNext,passM,MSX:MS,get flw(){return flw},doorSpec,GUN,giveGun,setW,reload,goon,own,rag,dropG,boom,cast,mkP,DRP,RDL,findCov,fire,PLC,RN,luse,nearR,blk_,bG:()=>({bX,bZ,bH,bT,bC,b0,XY}),WAT,onTar,inA,plat,leave,place,step,render,begin,setSky,get mission(){return mission},get goal(){return goal},get stars(){return stars},get mode(){return mode},get fps(){return fpsS},get mt(){return mtext+' | '+mcount+' | '+mtime.toFixed(0)},get hour(){return hour},set hour(h){hour=h},set yaw(y){camYaw=y;mouseT=0},get yaw(){return camYaw},set pitch(p){camP=p},set day(d){dayT=d},set q(q){ql=q;RS=1;size()},get q(){return ql+'/'+RS},gy,touch,mkCar,route,spd,ents,kerb,walk,mid,softAt,CAS,failM,clearHeat,scene,frameN:()=>frame,drive,aiDrive,follow,stream,onRd,chunks:CK,trees,bxs,pile_,bash,snapEnv,SU,WAT,REF,fogM,mbP,brM,airP,sight,bigMap,MV,set way(w){way=w;routeUp()},get rt(){return rt},set god(g){PL.god=g},size,comp};
+if(/test/.test(location.search))window.NN={PAL:FRS,join,get pld(){return PLD},PL,cars,peds,cam,R,U,SAVE,MS,K,tc,inp,startM,setStars,enter,startEnter,startExit,police,get act(){return ACT},get cut(){return CUT},get cutOn(){return cutOn},ARN,MPT,squad,free_p,warp,rideNext,passM,MSX:MS,get flw(){return flw},doorSpec,GUN,giveGun,setW,reload,goon,own,rag,dropG,boom,cast,mkP,DRP,RDL,findCov,fire,PLC,RN,luse,nearR,blk_,bG:()=>({bX,bZ,bH,bT,bC,b0,XY}),WAT,onTar,inA,plat,leave,place,step,render,begin,setSky,get mission(){return mission},get goal(){return goal},get stars(){return stars},get mode(){return mode},get fps(){return fpsS},get mt(){return mtext+' | '+mcount+' | '+mtime.toFixed(0)},get hour(){return hour},set hour(h){hour=h},set yaw(y){camYaw=y;mouseT=0},get yaw(){return camYaw},set pitch(p){camP=p},set day(d){dayT=d},set q(q){ql=q;RS=1;size()},get q(){return ql+'/'+RS},gy,touch,mkCar,route,spd,ents,kerb,walk,mid,softAt,CAS,failM,clearHeat,scene,frameN:()=>frame,drive,aiDrive,follow,stream,onRd,chunks:CK,trees,bxs,pile_,bash,snapEnv,SU,WAT,REF,fogM,mbP,brM,airP,sight,bigMap,MV,set way(w){way=w;routeUp()},get rt(){return rt},set god(g){PL.god=g},size,comp};
 requestAnimationFrame(tick);
 </script>
 <!-- Visitor count: goatcounter.com -->
