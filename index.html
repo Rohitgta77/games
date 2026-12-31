@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>Desi browser games</title>
-<meta name="description" content="Chhe free desi browser games: Monsoon GT 3D car race, Baoli ka Raaz arcade adventure, Highway Raja car race, Kabadi Raja scrap trading, Mummy Aa Gayi! comedy aur Dhaayn Dhaayn! gun fight. Phone aur computer dono par.">
+<meta name="description" content="Saat free desi browser games: Monsoon GT 3D car race, Noida Drive 3D open city, Baoli ka Raaz arcade adventure, Highway Raja car race, Kabadi Raja scrap trading, Mummy Aa Gayi! comedy aur Dhaayn Dhaayn! gun fight. Phone aur computer dono par.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#5fb4f0">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Desi browser games: free, bina install">
-<meta property="og:description" content="Monsoon GT, Baoli ka Raaz, Highway Raja, Kabadi Raja, Mummy Aa Gayi! aur Dhaayn Dhaayn!. Phone aur computer dono par khelo.">
+<meta property="og:description" content="Monsoon GT, Noida Drive, Baoli ka Raaz, Highway Raja, Kabadi Raja, Mummy Aa Gayi! aur Dhaayn Dhaayn!. Phone aur computer dono par khelo.">
 <meta property="og:url" content="https://rohitgta77.github.io/games/">
 <meta property="og:image" content="https://rohitgta77.github.io/games/games-preview.png">
 <meta property="og:image:width" content="1280">
@@ -87,7 +87,9 @@ header p{margin-top:8px;font-weight:700;line-height:1.25}
 html:not(.js) .room>:not(header){display:none}
 footer{background:var(--dado);color:#fff;padding:0 16px 18px;text-align:center;font-weight:700;transition:background-color .5s}
 
-@media(min-width:600px){.row{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.row li:last-child::after{right:calc(-200% - var(--gap)*3)}
+@media(min-width:600px){.row{grid-template-columns:repeat(4,minmax(0,1fr))}.row li:last-child::after{right:calc(-100% - var(--gap)*2)}}
+@media(min-width:900px){.row{grid-template-columns:repeat(7,minmax(0,1fr))}.row li:last-child::after{right:calc(var(--gap)*-1)}}
 @media(min-width:1000px){
   .room{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:14px clamp(28px,4vw,72px);align-items:start;align-content:center}
   /* TV ki chaudai screen ki oonchai se bandhi hai, taaki neeche ki cassettes bhi dikhein */
@@ -154,7 +156,7 @@ footer{background:var(--dado);color:#fff;padding:0 16px 18px;text-align:center;f
         <span class="grill"></span>
       </div>
     </div>
-    <div class="con" aria-hidden="true"><span>6 in 1</span><b></b></div>
+    <div class="con" aria-hidden="true"><span>7 in 1</span><b></b></div>
   </div>
 
   <section class="info" aria-live="polite">
@@ -173,6 +175,9 @@ footer{background:var(--dado);color:#fff;padding:0 16px 18px;text-align:center;f
 <li><a class="cas" href="monsoon.html" data-m="monsoon.mp4" data-w="#5fb4f0" data-d="#1d5f9e" data-b="3D race khelo" style="--c:#2b7fc9">
   <span class="art"><img src="monsoon-preview.jpg" alt="" style="object-position:50% 80%"></span><h3>Monsoon GT</h3>
   <p>Realistic 3D car race. 10 sheher, 7 gaadiyan. Toofan, barf, tunnel aur samundar ke neeche nitro ke saath daudo. Zor se takraye to gaadi tabah!</p></a></li>
+<li><a class="cas" href="noida.html" data-m="noida.mp4" data-w="#f3c64a" data-d="#3c4a33" data-b="Sheher mein ghoomo" style="--c:#c9921a">
+  <span class="art"><img src="noida-preview.jpg" alt="" style="object-position:0 50%"></span><h3>Noida Drive</h3>
+  <p>3D open city. Expressway par gaadi chalao, paidal ghoomo, 10 mission karo, paise kamao aur police se bacho.</p></a></li>
 <li><a class="cas" href="baoli.html" data-m="baoli.mp4" data-w="#f58fc0" data-d="#7d1c5c" data-b="Baoli mein utro" style="--c:#c22a7c">
   <span class="art"><img src="baoli-preview.jpg" alt="" style="transform:scale(1.75);transform-origin:44% 100%"></span><h3>Baoli ka Raaz</h3>
   <p>Arcade adventure, 10 level aur 2 boss. Pagdi ko rassi bana kar jhoolo, naag se bacho, gaon ka paani wapas lao.</p></a></li>
@@ -267,6 +272,7 @@ const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return nul
 const time=s=>(s/60|0)+':'+(s%60<10?'0':'')+(s%60).toFixed(1);
 const REC=[
   ()=>{const t=[0,1,2].map(i=>+get('mgt-best'+i)).filter(x=>x>0);return t.length&&'Tumhara best time: '+time(Math.min(...t))},
+  ()=>{const n=+(get('noida-drive')||{}).n||0;return n&&`Tumne 10 mein se ${n} mission poore kiye`},
   ()=>{const n=Object.keys((get('baoli')||{}).d||{}).length;return n&&`Tumne 10 mein se ${n} level paar kiye`},
   ()=>{const l=get('hraja-lv'),n=Array.isArray(l)?l.filter(p=>p>0&&p<4).length:0;return n&&`Tumne 10 mein se ${n} level jeete`},
   ()=>{const s=get('kabadi-raja-v1');return s&&s.money>=0&&`Tumhari kamai: ₹${Math.round(s.money).toLocaleString('en-IN')}, din ${s.day}`},
@@ -296,7 +302,7 @@ function mark(i){
   const a=cas[i];cas.forEach((x,j)=>j===i?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'));
   root.style.setProperty('--wall',a.dataset.w);root.style.setProperty('--dado',a.dataset.d);
   document.querySelector('meta[name=theme-color]').content=a.dataset.w;
-  $('ch').style.setProperty('--r',i*60+'deg');$('osd').textContent='CH '+(i+1);
+  $('ch').style.setProperty('--r',i*360/cas.length+'deg');$('osd').textContent='CH '+(i+1);
 }
 function show(i,quiet){
   i=(i+cas.length)%cas.length;if(i===cur)return;cur=i;mark(i);

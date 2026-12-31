@@ -8,7 +8,7 @@
 
 ### [▶️ Abhi khelo: rohitgta77.github.io/games](https://rohitgta77.github.io/games/)
 
-[🏎️ Monsoon GT](#monsoon-gt) · [🪔 Baoli ka Raaz](#baoli-ka-raaz) · [🏁 Highway Raja](#-highway-raja) · [🛒 Kabadi Raja](#-kabadi-raja) · [😱 Mummy Aa Gayi!](#-mummy-aa-gayi) · [💥 Dhaayn Dhaayn!](#-dhaayn-dhaayn)
+[🏎️ Monsoon GT](#monsoon-gt) · [🚗 Noida Drive](#noida-drive) · [🪔 Baoli ka Raaz](#baoli-ka-raaz) · [🏁 Highway Raja](#-highway-raja) · [🛒 Kabadi Raja](#-kabadi-raja) · [😱 Mummy Aa Gayi!](#-mummy-aa-gayi) · [💥 Dhaayn Dhaayn!](#-dhaayn-dhaayn)
 
 </div>
 
@@ -34,6 +34,30 @@ Realistic 3D car race. 10 level, 10 jagah: Chennai, Konkan, Mumbai, Lonavala, Ja
 Game atke to menu mein Graphics ko **Low** karo. Is game ko chalne ke liye internet chahiye.
 
 ### [▶️ Monsoon GT khelo](https://rohitgta77.github.io/games/monsoon.html)
+
+---
+
+<a id="noida-drive"></a>
+
+## 🚗 Noida Drive
+
+<a href="https://rohitgta77.github.io/games/noida.html"><img src="noida-preview.jpg" alt="Din mein Noida Expressway par sedan, ped, metro line aur office" width="100%"></a>
+
+3D open city. Expressway, service road, metro line, sheeshe ke tower, mall, market, park aur nadi ka kinara. Paidal ghoomo ya koi bhi gaadi, auto, taxi, truck ya bus chalao.
+
+**10 mission:** Kabir 12 saal baad Noida lauta hai, aur builder Bhatti ne uski maa ka flat nahi diya. Saath mein taxi duty, 20 golden cassette, radio aur police. Sheher asli jagah se prerit hai, par mall, office aur sab log kalpanik hain.
+
+| Button | Kaam |
+|---|---|
+| `W A S D` / `Arrow` | Chalna ya gaadi chalana |
+| `F` | Gaadi mein baitho ya utro |
+| `Space` | Koodo, gaadi mein handbrake |
+| `Shift` | Daudo |
+| `M` / `P` | Map / pause |
+
+Phone par button screen par aate hain. Game English mein hai aur internet chahiye. Atke to Graphics ko **Low** karo.
+
+### [▶️ Noida Drive khelo](https://rohitgta77.github.io/games/noida.html)
 
 ---
 
@@ -136,12 +160,13 @@ Mohalle mein gunde ghus aaye hain. Hero tum ho. Laal gola band hone se pehle chh
 
 ## 🛠️ Kaise bana hai
 
-Har game ek hi HTML file hai: seedha HTML, CSS aur JavaScript. Koi build step nahi. Library sirf Monsoon GT mein hai: [three.js](https://threejs.org), 3D ke liye.
+Har game ek hi HTML file hai: seedha HTML, CSS aur JavaScript. Koi build step nahi. Library sirf Monsoon GT aur Noida Drive mein hai: [three.js](https://threejs.org), 3D ke liye.
 
 | File | Kya hai |
 |---|---|
 | [`index.html`](index.html) | Home page |
 | [`monsoon.html`](monsoon.html) | Monsoon GT |
+| [`noida.html`](noida.html) | Noida Drive |
 | [`baoli.html`](baoli.html) | Baoli ka Raaz |
 | [`highway.html`](highway.html) | Highway Raja |
 | [`kabadi.html`](kabadi.html) | Kabadi Raja |
