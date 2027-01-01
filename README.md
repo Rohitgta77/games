@@ -22,7 +22,10 @@
 
 3D open city. Sector 132 ke charo taraf 10 km: sadkein, galiyan aur 56,000 se zyada makaan [OpenStreetMap](https://www.openstreetmap.org/copyright) ke asli naksh se. Khaali jagah ke ghar, dukaanein, deewarein aur ped andaaze se bhare hain. Shaam ki sunehri dhoop mein paidal ghoomo ya koi bhi gaadi, auto, taxi, truck ya bus chalao, aur Space daba kar drift maaro.
 
-**16 mission, cutscene aur Hindi dialogue:** Kabir apne papa ka sapna poora karne Noida aata hai: maa ke haath mein ghar ki chaabi. Raste mein builder Bhatti hai. Mission mall, metro station, Film City, nadi kinare aur business park mein hain, cover wali gun fight ke saath. Dost gaadi mein saath baithte hain, raste bhar baatein karte hain aur fight mein saath dete hain. Saath mein taxi duty, 20 golden cassette, radio aur police. Sadkein asli naksh se hain, par office ke naam, kahani ki jagah aur sab log kalpanik hain.
+**Do kahaniyan, 24 mission, cutscene aur Hindi dialogue:**
+
+- **Rohit story (8 mission, pehle ye khelo):** Kanpur ka naya software engineer Rohit, uska mazaakiya dost Babban Kantaap, pehla pyaar Ananya, aur office ke andar chhupa ek raaz. Aakhir mein faisla tumhara.
+- **Kabir story (16 mission):** Kabir apne papa ka sapna poora karne Noida aata hai: maa ke haath mein ghar ki chaabi. Raste mein builder Bhatti hai. Mission mall, metro station, Film City, nadi kinare aur business park mein hain, cover wali gun fight ke saath. Dost gaadi mein saath baithte hain, raste bhar baatein karte hain aur fight mein saath dete hain. Saath mein taxi duty, 20 golden cassette, radio aur police. Sadkein asli naksh se hain, par office ke naam, kahani ki jagah aur sab log kalpanik hain.
 
 | Button | Kaam |
 |---|---|
@@ -37,6 +40,8 @@ Phone par button screen par aate hain. Game English mein hai aur internet chahiy
 ### [▶️ Noida Drive khelo](https://rohitgta77.github.io/games/noida.html)
 
 **[Behind the Scenes](https://rohitgta77.github.io/games/behind-the-scenes.html):** 31 live demos (English) that show how the graphics, physics and performance work.
+
+**[Voice maker](https://rohitgta77.github.io/games/voice-maker.html):** game ki 615 Hindi lines ko Gemini text to speech se emotion ke saath record karne wala tool. Apni Gemini key chahiye, wo kahin save nahi hoti.
 
 ---
 
@@ -168,6 +173,7 @@ Har game ek hi HTML file hai: seedha HTML, CSS aur JavaScript. Koi build step na
 |---|---|
 | [`index.html`](index.html) | Home page |
 | [`noida.html`](noida.html) | Noida Drive |
+| [`voice-maker.html`](voice-maker.html) | Noida Drive ka voice recorder |
 | [`monsoon.html`](monsoon.html) | Monsoon GT |
 | [`baoli.html`](baoli.html) | Baoli ka Raaz |
 | [`highway.html`](highway.html) | Highway Raja |
