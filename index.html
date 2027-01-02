@@ -124,9 +124,117 @@ footer{background:var(--dado);color:#fff;padding:0 16px 18px;text-align:center;f
   .note.none{display:none}
   .shelf{margin-top:14px;padding-top:24px}
 }
+/* Retro ya Modern: chunne wala button */
+.mode{display:inline-flex;vertical-align:middle;margin:4px 6px;padding:3px;border:3px solid var(--ink);border-radius:14px;background:#fffbe9}
+.mode button{border:0;background:none;border-radius:9px;min-height:36px;padding:3px 14px 1px;font-weight:800;font-size:16px;line-height:1.2}
+.mode button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.neo-only{display:none}
+
+/* ===== Modern mode: naya room, patla TV, console ===== */
+.neo{color-scheme:dark;--ink:#f5efe4;--cream:#14181a;--gold:#f5efe4}
+.neo body{font-family:Figtree,system-ui,sans-serif;font-size:16px;line-height:1.45;color:#f5efe4;background:radial-gradient(90% 70% at 50% 0,#4a5350,#2c3331 60%,#1f2524);transition:none}
+.neo .toran,.neo .ant,.neo .con,.neo .osd,.neo .grill,.neo .scr canvas,.neo .panel i{display:none!important}
+.neo .neo-only{display:block}
+.neo .room{position:relative;overflow-x:clip;max-width:none;margin:auto 0 0;padding:14px var(--side) 0}
+/* lakdi ki patti wali deewar */
+.neo .room::before{content:"";position:absolute;z-index:-2;top:-100vh;bottom:0;left:50%;width:min(1180px,86vw);transform:translateX(-50%);background:linear-gradient(#0008,#0000 70%),repeating-linear-gradient(90deg,#7b5436 0 3px,#67442b 3px 15px,#1d130d 15px 20px);box-shadow:0 0 40px #0007}
+.neo body{overflow-x:clip;position:relative;isolation:isolate}
+.neo header{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left}
+.neo .board{background:none;border:0;outline:0;box-shadow:none;padding:0;margin:0}
+.neo h1{color:#f5efe4;font-size:22px;font-weight:700;text-shadow:0 1px 6px #000a;letter-spacing:-.01em;white-space:normal}
+.neo header p{display:none}
+.neo .mode{margin:0;border:1px solid #ffffff3a;border-radius:99px;background:#101415cc;flex:none}
+.neo .mode button{border-radius:99px;font-weight:600;font-size:15px;padding:0 16px;color:#f5efe4}
+.neo .mode button[aria-pressed=true]{background:#f5efe4;color:#14181a}
+.neo :focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+.neo .set{max-width:none;padding:0}
+.neo .tv{display:block;padding:7px;border-radius:12px;background:#08090a;box-shadow:0 0 0 1px #3c4143,0 0 110px 20px color-mix(in srgb,var(--wall) 80%,#0000),0 24px 40px #000a;transition:box-shadow .7s}
+.neo .scr{aspect-ratio:16/9;border:0;border-radius:7px;box-shadow:none;background:#000}
+.neo .scr .gif{inset:0 auto auto 0;width:100%;height:auto;transform:none}
+.neo .scr .live{transition:opacity .5s}
+.neo .scr::after{background:linear-gradient(0deg,#05080bf2,#05080bb8 30%,#05080b00 68%)}
+.neo .panel{flex-direction:row;position:absolute;z-index:4;right:20px;top:20px;gap:8px}
+.neo .panel button{display:block;min-width:0;min-height:40px;padding:0 15px;border-radius:99px;background:#0b0f11b8;border:1px solid #ffffff38;color:#fff;font-size:14px;font-weight:600}
+.neo .panel button:hover{background:#0b0f11}
+
+.neo .info{text-align:left}
+.neo .info h2{font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+.neo .info>p{font-size:17px;line-height:1.45;max-width:36em}
+.neo .go{display:inline-block;background:#fff;color:#101415;border:0;border-radius:99px;box-shadow:none;font-size:19px;font-weight:700;padding:13px 32px}
+.neo .go:hover{background:#ffe7c2}.neo .go:active{transform:scale(.97);box-shadow:none}
+.neo .more{justify-content:flex-start;gap:8px}
+.neo .luck,.neo .bts{min-height:44px;display:inline-flex;align-items:center;background:#ffffff1f;color:#fff;border:1px solid #ffffff38;border-radius:99px;font-size:15px;font-weight:600;padding:0 18px}
+.neo .luck:hover,.neo .bts:hover{background:#ffffff3d}
+.neo .note{transform:none;background:none;box-shadow:none;padding:0 4px;font-weight:500;color:#ffe0ac}
+
+/* TV unit aur game ke dabbe */
+.neo .shelf{position:relative;margin-top:0;border-top:12px solid #a87850;padding:22px var(--side) 22px;background:linear-gradient(color-mix(in srgb,var(--wall) 42%,#2a1c13),#2a1c13 46%);box-shadow:inset 0 8px 10px -4px #000a,0 -1px 0 #d9b08a}
+.neo .row{align-items:start}
+.neo .row li::after{display:none}
+.neo .cas{height:auto;padding:0;border:0;border-radius:14px;background:none;color:#f5efe4;transition:transform .25s cubic-bezier(.2,.8,.3,1)}
+.neo .cas:hover{transform:translateY(-4px)}
+.neo .art{aspect-ratio:1;border-radius:14px;box-shadow:0 8px 18px #0009}
+.neo .cas[aria-current]{transform:translateY(-6px);box-shadow:none}
+.neo .cas[aria-current] .art{box-shadow:0 0 0 3px #2a1c13,0 0 0 6px #fff,0 12px 26px #000}
+.neo .cas h3{background:none;color:#e6dccd;font-size:14px;font-weight:600;line-height:1.2;padding:11px 0 0}
+.neo .cas[aria-current] h3{color:#fff;font-weight:700}
+.neo footer{background:linear-gradient(#1a120c,#4b3626 30%,#5b4330);min-height:26px;padding-top:6px;color:#f5efe4}
+
+/* saaman */
+.neo .kit{position:absolute;z-index:-1;bottom:0;pointer-events:none}
+.neo .kit svg{display:block;width:100%;height:auto}
+.neo .lamp::before{content:"";position:absolute;left:50%;top:-30%;width:420px;height:420px;margin-left:-210px;border-radius:50%;background:radial-gradient(#ffc98055,#ffc98000 68%)}
+
+@media(min-width:1000px){
+  .neo .room{display:grid;grid-template-columns:minmax(0,max(560px,min(100%,calc((100vh - 322px)*1.7778))));grid-template-rows:auto auto;justify-content:center;gap:14px 0}
+  .neo header{grid-area:1/1;width:calc(100vw - 2*var(--side));position:relative;left:50%;transform:translateX(-50%)}
+  .neo .set{grid-area:2/1;padding-bottom:18px}
+  .neo .set::after{content:"";position:absolute;left:14%;right:14%;bottom:0;height:18px;background:linear-gradient(#17191b,#17191b) 0 0/12px 100% no-repeat,linear-gradient(#17191b,#17191b) 100% 0/12px 100% no-repeat}
+  .neo .info{grid-area:2/1;align-self:end;z-index:3;min-height:0;padding:0 34px 48px;pointer-events:none;text-shadow:0 1px 10px #000b}
+  .neo .info a,.neo .info button{pointer-events:auto;text-shadow:none}
+  .neo .info h2{font-size:clamp(34px,4.4vw,62px)}
+  .neo .info>p{margin:8px 0 16px}
+  .neo .more{margin-top:12px}
+  .neo .bar{position:absolute;left:27%;right:27%;bottom:0;height:13px;border-radius:5px 5px 2px 2px;background:repeating-linear-gradient(90deg,#3b4042 0 2px,#23272a 2px 4px);box-shadow:inset 0 2px 0 #5a6063}
+  .neo .box{left:calc(100% + 26px);width:86px}
+  .neo .pad{right:calc(100% + 14px);width:98px;z-index:0}
+  .neo .plant{left:.6vw;width:clamp(104px,10vw,160px)}
+  .neo .lamp{right:3.5vw;width:clamp(64px,6vw,92px)}
+  .neo .row{grid-template-columns:repeat(9,minmax(0,1fr));gap:20px;max-width:1160px}
+}
+/* chhoti chaudai mein kone ka saaman hata do, warna TV se takrata hai */
+@media(min-width:1000px) and (max-aspect-ratio:3/2){.neo .plant,.neo .lamp{display:none!important}}
+@media(max-width:999px){
+  .neo .room{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-top:12px}
+  .neo .room::before{width:100%}
+  .neo header{margin-bottom:14px}
+  .neo h1{font-size:18px}
+  .neo .mode button{padding:0 12px;font-size:14px;min-height:40px}
+  .neo .set{max-width:720px;padding-bottom:12px}
+  .neo .tv{padding:5px;box-shadow:0 0 0 1px #3c4143,0 0 50px 12px var(--wall),0 14px 24px #000a}
+  .neo .scr::after{background:none}
+  .neo .panel{right:12px;top:12px}
+  .neo .panel button{min-height:44px}
+  .neo .kit,.neo .bar{display:none}
+  .neo .box,.neo .pad{display:block;position:static}
+  .neo .desk{display:flex;align-items:flex-end;justify-content:space-between;height:84px;margin:0 calc(-1*var(--side));padding:0 max(38px,calc(50vw - 330px));border-bottom:10px solid #a87850}
+  .neo .box{width:30px}.neo .pad{width:76px;order:-1}
+  .neo .info{max-width:none;width:auto;margin:0 calc(-1*var(--side));padding:18px max(var(--side),calc(50vw - 360px)) 22px;background:#211813}
+  .neo .room{background:linear-gradient(#0000 0,#0000 100%)}
+  .neo .info>p{margin:4px 0 14px}
+  .neo .go{display:block;max-width:none;margin:0;padding:13px 20px}
+  .neo .shelf{margin-top:0;padding:20px 0 20px}
+  .neo .row{display:flex;gap:14px;overflow-x:auto;padding:10px var(--side) 6px;scrollbar-width:none;scroll-padding:0 var(--side)}
+  .neo .row li{flex:0 0 108px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
-<script>document.documentElement.className='js'</script>
+<script>
+// Chuna hua mode pehle hi laga do, taaki page khulte hi sahi dikhe
+function neoFont(){if(!document.getElementById('nf')){var l=document.createElement('link');l.id='nf';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&display=swap';document.head.append(l)}}
+document.documentElement.className='js';try{if(localStorage.getItem('desi-ui')==='modern'){document.documentElement.classList.add('neo');neoFont()}}catch(e){}
+</script>
 </head>
 <body>
 <svg class="toran" aria-hidden="true">
@@ -144,6 +252,7 @@ footer{background:var(--dado);color:#fff;padding:0 16px 18px;text-align:center;f
 <div class="room">
   <header>
     <div class="board"><h1>Desi browser games</h1></div>
+    <div class="mode" role="group" aria-label="Page ka look"><button type="button" data-ui="retro">Retro</button><button type="button" data-ui="modern">Modern</button></div>
     <p>Free hai, kuch install nahi karna. <span>Phone aur computer dono par khelo.</span></p>
   </header>
 
@@ -158,6 +267,16 @@ footer{background:var(--dado);color:#fff;padding:0 16px 18px;text-align:center;f
       </div>
     </div>
     <div class="con" aria-hidden="true"><span>9 in 1</span><b></b></div>
+    <div class="neo-only bar" aria-hidden="true"></div>
+    <div class="neo-only desk" aria-hidden="true">
+      <div class="neo-only kit box"><svg viewBox="0 0 120 300"><defs><linearGradient id="pw" x2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c9ced3"/></linearGradient><linearGradient id="pw2" x2="1"><stop stop-color="#b9bfc5"/><stop offset=".5" stop-color="#f4f6f7"/><stop offset="1" stop-color="#dfe3e6"/></linearGradient></defs>
+        <ellipse cx="60" cy="293" rx="42" ry="7" fill="#0c0d0f"/><path fill="#101215" d="M40 22q20-9 40 0l-3 268H43z"/><path stroke="#2c3136" stroke-width="2" d="M52 30v250M60 27v255M68 30v250"/>
+        <path fill="none" stroke="#5cc3ff" stroke-width="3" d="M43 28q-5 130 3 258M77 28q5 130-3 258"/>
+        <path fill="url(#pw)" d="M12 6q24 6 30 26-5 130 3 258l-15-3Q4 160 12 6z"/><path fill="url(#pw2)" d="M108 6q-24 6-30 26 5 130-3 258l15-3Q116 160 108 6z"/><path fill="#5cc3ff" d="M57 52h6v3h-6z"/></svg></div>
+      <div class="neo-only kit pad"><svg viewBox="0 0 160 84"><ellipse cx="80" cy="79" rx="66" ry="5" fill="#0007"/><path fill="#eef1f3" d="M34 12q46-9 92 0 15 4 21 32 6 27-3 33-11 6-26-19H42Q27 83 16 77q-9-6-3-33 6-28 21-32z"/><path fill="#16191c" d="M52 10q28-4 56 0l-4 26q-24 7-48 0zM42 58l8-14h60l8 14q-38 9-76 0z"/>
+        <circle cx="56" cy="47" r="10" fill="#24292d"/><circle cx="104" cy="47" r="10" fill="#24292d"/><circle cx="56" cy="46" r="6" fill="#3c4348"/><circle cx="104" cy="46" r="6" fill="#3c4348"/><path fill="none" stroke="#5cc3ff" stroke-width="2.500" d="M50 12l5 25M110 12l-5 25"/>
+        <path fill="#aab2b8" d="M33 21h6v5h5v6h-5v5h-6v-5h-5v-6h5z"/><g fill="#aab2b8"><circle cx="124" cy="20" r="3"/><circle cx="124" cy="36" r="3"/><circle cx="116" cy="28" r="3"/><circle cx="132" cy="28" r="3"/></g></svg></div>
+    </div>
   </div>
 
   <section class="info" aria-live="polite">
@@ -170,6 +289,8 @@ footer{background:var(--dado);color:#fff;padding:0 16px 18px;text-align:center;f
       <p class="note" id="rec"></p>
     </div>
   </section>
+  <div class="neo-only kit plant" aria-hidden="true"><svg viewBox="0 0 170 330"><g stroke="#9fbf7a" stroke-width="3" stroke-linejoin="round"><path fill="#2f5b41" d="M62 250Q20 150 34 62q30 76 46 188z"/><path fill="#3c7350" d="M78 250Q66 110 92 10q22 110 6 240z"/><path fill="#2f5b41" d="M96 250q2-110 44-172 2 96-26 172z"/><path fill="#437f59" d="M58 252Q28 190 8 158q46 26 72 94z"/><path fill="#437f59" d="M100 252q14-64 62-96-16 50-46 96z"/></g><path fill="#d9d2c6" d="M36 244h98l-12 78q-37 9-74 0z"/><path fill="#b9b0a2" d="M36 244h98l-2 12H38z"/></svg></div>
+  <div class="neo-only kit lamp" aria-hidden="true"><svg viewBox="0 0 92 330"><path stroke="#c79a5e" stroke-width="5" d="M46 90v226"/><ellipse cx="46" cy="320" rx="30" ry="7" fill="#c79a5e"/><path fill="#ffe3b3" d="M22 8h48l20 88H2z"/><path fill="#fff3d9" d="M30 8h22l6 88H20z"/></svg></div>
 </div>
 
 <main class="shelf">
@@ -273,6 +394,7 @@ footer{background:var(--dado);color:#fff;padding:0 16px 18px;text-align:center;f
 const $=i=>document.getElementById(i),cas=[...document.querySelectorAll('.cas')],root=document.documentElement;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,save=navigator.connection&&navigator.connection.saveData;
 let cur=-1,spin=0,nzT=0,ac,mute=false;
+const neo=()=>root.classList.contains('neo');
 try{mute=localStorage.getItem('desi-mute')==='1'}catch(e){}
 
 // Player ka apna record: har game apna record isi browser mein rakhta hai
@@ -297,6 +419,7 @@ function snd(k){
     ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
     const t=ac.currentTime,g=ac.createGain();g.connect(ac.destination);
     if(k==='tick'){const o=ac.createOscillator();o.type='square';o.frequency.value=520;g.gain.setValueAtTime(.04,t);g.gain.exponentialRampToValueAtTime(.001,t+.06);o.connect(g);o.start(t);o.stop(t+.07);return}
+    if(neo()){[392,587].forEach((f,i)=>{const o=ac.createOscillator(),h=ac.createGain(),s=t+i*.07;o.frequency.value=f;h.gain.setValueAtTime(0,t);h.gain.setValueAtTime(.06,s);h.gain.exponentialRampToValueAtTime(.001,s+.22);o.connect(h);h.connect(ac.destination);o.start(s);o.stop(s+.23)});return}
     const b=ac.createBuffer(1,ac.sampleRate*.3,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
     const n=ac.createBufferSource();n.buffer=b;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);n.connect(g);n.start(t);
     const o=ac.createOscillator(),h=ac.createGain();o.frequency.setValueAtTime(170,t);o.frequency.exponentialRampToValueAtTime(55,t+.12);h.gain.setValueAtTime(.25,t);h.gain.exponentialRampToValueAtTime(.001,t+.14);o.connect(h);h.connect(ac.destination);o.start(t);o.stop(t+.15);
@@ -311,7 +434,8 @@ function noise(on){
 function mark(i){
   const a=cas[i];cas.forEach((x,j)=>j===i?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current'));
   root.style.setProperty('--wall',a.dataset.w);root.style.setProperty('--dado',a.dataset.d);
-  document.querySelector('meta[name=theme-color]').content=a.dataset.w;
+  document.querySelector('meta[name=theme-color]').content=neo()?'#2c3331':a.dataset.w;
+  if(neo()&&$('row').scrollWidth>$('row').clientWidth)$('row').scrollTo({left:a.parentElement.offsetLeft-($('row').clientWidth-a.offsetWidth)/2,behavior:calm?'auto':'smooth'});
   $('ch').style.setProperty('--r',i*360/cas.length+'deg');$('osd').textContent='CH '+(i+1);
 }
 function show(i,quiet){
@@ -326,7 +450,7 @@ function show(i,quiet){
   if(!quiet){try{history.replaceState(null,'','#'+url.replace('.html',''))}catch(e){}snd('in');$('set').classList.remove('drop');void $('set').offsetWidth;$('set').classList.add('drop')}
   if(calm||save)return;
   // Sirf chune hue game ka gameplay load hota hai
-  if(!quiet){noise(true);setTimeout(()=>{if(cur===i)noise(false)},380)}
+  if(!quiet&&!neo()){noise(true);setTimeout(()=>{if(cur===i)noise(false)},380)}
   const vid=/mp4$/.test(a.dataset.m),m=document.createElement(vid?'video':'img');
   m.className='live'+(vid?'':' gif');
   const on=()=>m.classList.add('on');
@@ -358,6 +482,10 @@ $('scr').addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[
 $('scr').addEventListener('touchend',e=>{const t=e.changedTouches[0],x=t.clientX-x0;if(Math.abs(x)>45&&Math.abs(x)>Math.abs(t.clientY-y0)*1.5){e.preventDefault();stop();show(cur+(x<0?1:-1))}});
 // Game se wapas aane par wahi cassette lagi mile aur record naya ho
 addEventListener('pageshow',e=>{const r=e.persisted&&cur>=0&&REC[cur]();if(r){$('rec').textContent=r;$('rec').classList.remove('none')}});
+// Retro ya Modern. Chuna hua mode isi browser mein yaad rehta hai
+const modes=[...document.querySelectorAll('[data-ui]')],modeUI=()=>modes.forEach(b=>b.setAttribute('aria-pressed',(b.dataset.ui==='modern')===neo()));
+modes.forEach(b=>b.onclick=()=>{const m=b.dataset.ui==='modern';if(m===neo())return;if(m)neoFont();noise(false);root.classList.toggle('neo',m);try{localStorage.setItem('desi-ui',b.dataset.ui)}catch(e){}modeUI();if(cur>=0)mark(cur);snd('tick')});
+modeUI();
 sndUI();
 show(Math.max(0,cas.findIndex(a=>'#'+a.getAttribute('href').replace('.html','')===location.hash)),true);
 }
