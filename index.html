@@ -153,10 +153,16 @@ footer{background:var(--dado);color:#fff;padding:0 16px 18px;text-align:center;f
 .neo .scr{aspect-ratio:16/9;border:0;border-radius:7px;box-shadow:none;background:#000}
 .neo .scr .gif{inset:0 auto auto 0;width:100%;height:auto;transform:none}
 .neo .scr .live{transition:opacity .5s}
-.neo .scr::after{background:linear-gradient(0deg,#05080bf2,#05080bb8 30%,#05080b00 68%)}
+.neo .scr::after{background:linear-gradient(0deg,#05080bf2,#05080bb8 34%,#05080b00 84%),linear-gradient(90deg,#05080ba6,#05080b66 45%,#05080b00 78%)}
 .neo .panel{flex-direction:row;position:absolute;z-index:4;right:20px;top:20px;gap:8px}
 .neo .panel button{display:block;min-width:0;min-height:40px;padding:0 15px;border-radius:99px;background:#0b0f11b8;border:1px solid #ffffff38;color:#fff;font-size:14px;font-weight:600}
 .neo .panel button:hover{background:#0b0f11}
+
+.neo #ch{display:none}
+.neo .arw{display:grid;place-items:center;position:absolute;z-index:4;top:50%;width:52px;height:52px;margin-top:-26px;padding:0;border-radius:50%;background:#0b0f11b8;border:1px solid #ffffff4d;color:#fff;cursor:pointer;transition:background .2s,transform .2s}
+.neo .arw:hover{background:#fff;color:#101415}.neo .arw:active{transform:scale(.92)}
+.neo .arw svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.neo .prv{left:22px}.neo .nxt{right:22px}
 
 .neo .info{text-align:left}
 .neo .info h2{font-weight:800;letter-spacing:-.025em;text-wrap:balance}
@@ -191,7 +197,7 @@ footer{background:var(--dado);color:#fff;padding:0 16px 18px;text-align:center;f
   .neo header{grid-area:1/1;width:calc(100vw - 2*var(--side));position:relative;left:50%;transform:translateX(-50%)}
   .neo .set{grid-area:2/1;padding-bottom:18px}
   .neo .set::after{content:"";position:absolute;left:14%;right:14%;bottom:0;height:18px;background:linear-gradient(#17191b,#17191b) 0 0/12px 100% no-repeat,linear-gradient(#17191b,#17191b) 100% 0/12px 100% no-repeat}
-  .neo .info{grid-area:2/1;align-self:end;z-index:3;min-height:0;padding:0 34px 48px;pointer-events:none;text-shadow:0 1px 10px #000b}
+  .neo .info{grid-area:2/1;align-self:end;z-index:3;min-height:0;padding:0 96px 48px;pointer-events:none;text-shadow:0 1px 10px #000b}
   .neo .info a,.neo .info button{pointer-events:auto;text-shadow:none}
   .neo .info h2{font-size:clamp(34px,4.4vw,62px)}
   .neo .info>p{margin:8px 0 16px}
@@ -215,6 +221,7 @@ footer{background:var(--dado);color:#fff;padding:0 16px 18px;text-align:center;f
   .neo .tv{padding:5px;box-shadow:0 0 0 1px #3c4143,0 0 50px 12px var(--wall),0 14px 24px #000a}
   .neo .scr::after{background:none}
   .neo .panel{right:12px;top:12px}
+  .neo .arw{width:44px;height:44px;margin-top:-22px}.neo .prv{left:12px}.neo .nxt{right:12px}
   .neo .panel button{min-height:44px}
   .neo .kit,.neo .bar{display:none}
   .neo .box,.neo .pad{display:block;position:static}
@@ -233,7 +240,7 @@ footer{background:var(--dado);color:#fff;padding:0 16px 18px;text-align:center;f
 <script>
 // Chuna hua mode pehle hi laga do, taaki page khulte hi sahi dikhe
 function neoFont(){if(!document.getElementById('nf')){var l=document.createElement('link');l.id='nf';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&display=swap';document.head.append(l)}}
-document.documentElement.className='js';try{if(localStorage.getItem('desi-ui')==='modern'){document.documentElement.classList.add('neo');neoFont()}}catch(e){}
+document.documentElement.className='js';var ui;try{ui=localStorage.getItem('desi-ui')}catch(e){}if(ui!=='retro'){document.documentElement.classList.add('neo');neoFont()}
 </script>
 </head>
 <body>
@@ -260,6 +267,8 @@ document.documentElement.className='js';try{if(localStorage.getItem('desi-ui')==
     <svg class="ant" viewBox="0 0 200 56" aria-hidden="true"><path d="M100 54L22 6M100 54l74-46" stroke="#4a4048" stroke-width="4" stroke-linecap="round"/><circle cx="22" cy="6" r="5" fill="#c8102e"/><circle cx="174" cy="8" r="5" fill="#c8102e"/><path d="M76 56q24-24 48 0z" fill="#2b1509"/></svg>
     <div class="tv">
       <a class="scr" id="scr" href="noida.html"><span class="osd" id="osd" aria-hidden="true">CH 1</span><canvas id="nz" width="120" height="75" aria-hidden="true"></canvas></a>
+      <button class="neo-only arw prv" type="button" aria-label="Pichla game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="neo-only arw nxt" type="button" aria-label="Agla game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       <div class="panel">
         <button id="ch" type="button" aria-label="Agla game"><i></i>Channel</button>
         <button id="snd" type="button"><i></i><span id="sndT">Awaaz</span></button>
@@ -465,6 +474,7 @@ cas.forEach((a,i)=>a.addEventListener('click',e=>{
   const r=$('set').getBoundingClientRect();if(r.top<-60)scrollTo({top:0,behavior:calm?'auto':'smooth'});
 }));
 $('ch').onclick=()=>{stop();show(cur+1)};
+document.querySelectorAll('.arw').forEach((b,i)=>b.onclick=()=>{stop();show(cur+(i?1:-1))});
 const sndUI=()=>{$('snd').style.setProperty('--r',mute?'-130deg':'40deg');$('sndT').textContent=mute?'Awaaz off':'Awaaz on'};
 $('snd').onclick=()=>{mute=!mute;try{localStorage.setItem('desi-mute',mute?'1':'0')}catch(e){}sndUI();snd('tick')};
 $('luck').onclick=()=>{
