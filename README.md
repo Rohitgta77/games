@@ -8,7 +8,7 @@
 
 ### [▶️ Abhi khelo: rohitgta77.github.io/games](https://rohitgta77.github.io/games/)
 
-[🚗 Noida Drive](#noida-drive) · [🕰️ Kanpur](#kanpur) · [🏎️ Monsoon GT](#monsoon-gt) · [❄️ WHITEOUT](#whiteout) · [🪔 Baoli ka Raaz](#baoli-ka-raaz) · [🏁 Highway Raja](#-highway-raja) · [🛒 Kabadi Raja](#-kabadi-raja) · [😱 Mummy Aa Gayi!](#-mummy-aa-gayi) · [💥 Dhaayn Dhaayn!](#-dhaayn-dhaayn)
+[🚗 Noida Drive](#noida-drive) · [🕰️ Kanpur Drive](#kanpur) · [🏎️ Monsoon GT](#monsoon-gt) · [❄️ WHITEOUT](#whiteout) · [🪔 Baoli ka Raaz](#baoli-ka-raaz) · [🏁 Highway Raja](#-highway-raja) · [🛒 Kabadi Raja](#-kabadi-raja) · [😱 Mummy Aa Gayi!](#-mummy-aa-gayi) · [💥 Dhaayn Dhaayn!](#-dhaayn-dhaayn)
 
 </div>
 
@@ -47,7 +47,7 @@ Phone par button screen par aate hain. Game English mein hai aur internet chahiy
 
 <a id="kanpur"></a>
 
-## 🕰️ Kanpur: The City of Dreams
+## 🕰️ Kanpur Drive
 
 <a href="https://rohitgta77.github.io/games/kanpur/index.html"><img src="kanpur-preview.jpg" alt="Shaam mein Ghanta Ghar ke saamne laal gaadi, upar Hindi sadak board" width="100%"></a>
 
@@ -68,7 +68,7 @@ Paidal ghoomo ya gaadi, auto, truck aur bus chalao.
 
 Phone par button screen par aate hain. Menu English mein hai aur internet chahiye. Hindi awaaz tab aati hai jab browser mein Hindi voice ho, warna subtitles dikhte hain. Atke to Graphics ko **Low** karo.
 
-### [▶️ Kanpur khelo](https://rohitgta77.github.io/games/kanpur/index.html)
+### [▶️ Kanpur Drive khelo](https://rohitgta77.github.io/games/kanpur/index.html)
 
 ---
 
@@ -218,14 +218,14 @@ Mohalle mein gunde ghus aaye hain. Hero tum ho. Laal gola band hone se pehle chh
 
 ## 🛠️ Kaise bana hai
 
-Har game ek hi HTML file hai: seedha HTML, CSS aur JavaScript. Koi build step nahi, sirf WHITEOUT TypeScript se build hota hai. Library sirf 3D games mein hai: Monsoon GT, Noida Drive, Kanpur aur WHITEOUT mein [three.js](https://threejs.org), aur WHITEOUT ki physics mein [Rapier](https://rapier.rs).
+Har game ek hi HTML file hai: seedha HTML, CSS aur JavaScript. Koi build step nahi, sirf WHITEOUT TypeScript se build hota hai. Library sirf 3D games mein hai: Monsoon GT, Noida Drive, Kanpur Drive aur WHITEOUT mein [three.js](https://threejs.org), aur WHITEOUT ki physics mein [Rapier](https://rapier.rs).
 
 | File | Kya hai |
 |---|---|
 | [`index.html`](index.html) | Home page |
 | [`noida.html`](noida.html) | Noida Drive |
 | [`voice-maker.html`](voice-maker.html) | Noida Drive ka voice recorder |
-| [`kanpur/index.html`](kanpur/index.html) | Kanpur: The City of Dreams |
+| [`kanpur/index.html`](kanpur/index.html) | Kanpur Drive |
 | [`monsoon.html`](monsoon.html) | Monsoon GT |
 | [`whiteout.html`](whiteout.html) | WHITEOUT: Extreme Snow Rally |
 | [`baoli.html`](baoli.html) | Baoli ka Raaz |
