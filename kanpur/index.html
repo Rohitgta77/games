@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KANPUR – The City of Dreams</title>
+<meta name="claude:search" content="An open-world 3D browser game set in Kanpur, India, around the Ghanta Ghar clock tower, Kanpur Central station and a Hanuman temple. The player walks, drives bikes, autos and cars through traffic, and completes story missions and passenger rides. Hindi and English text, day and night, rain, minimap. A GTA-style city driving game.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="ui.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","@dimforge/rapier3d-compat":"./vendor/rapier/rapier.es.js"}}</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div id="hud" hidden>
+  <section id="obj" hidden><p id="objH"></p><p id="objE"></p><p class="row"><span id="dist"></span><span id="timer" hidden></span></p></section>
+  <section id="stat"><p class="row"><span id="time"></span><span id="wx"></span></p><p id="money"></p></section>
+  <section id="mini"><canvas id="miniC" width="260" height="260"></canvas><div id="hpb"><i id="hp"></i></div></section>
+  <section id="speed" hidden><b id="kmh">0</b><span>km/h</span><i id="gear">N</i><i id="lamp" title="Headlights">◉</i></section>
+  <div id="prompt" hidden><kbd id="pKey"></kbd><span id="pTxt"></span></div>
+  <div id="fps" hidden></div>
+</div>
+<div id="toasts" role="status"></div>
+<div id="title" hidden><p id="titleK"></p><h2 id="titleH"></h2><p id="titleE"></p></div>
+<div id="dialog" hidden><b id="dWho"></b><p id="dHi"></p><p id="dEn"></p><small>F / क्लिक: आगे</small></div>
+<div id="bars"><i></i><i></i><small>Space: छोड़ें / skip</small></div>
+<div id="fade"></div>
+
+<main id="load" class="screen"><div class="brand"><h1>KANPUR</h1><p>The City of Dreams</p></div><div class="track"><i id="bar"></i></div><p id="loadT">शहर तैयार हो रहा है…</p></main>
+
+<main id="menu" class="screen" hidden>
+  <div class="brand"><h1>KANPUR</h1><p>The City of Dreams</p></div>
+  <nav><button id="bStart">खेल शुरू करें <span>Start Game</span></button><button id="bCont">जारी रखें <span>Continue</span></button><button id="bMap">नक्शा <span>Map</span></button><button id="bSet">सेटिंग्स <span>Settings</span></button><button id="bQual">ग्राफ़िक्स <span>Graphics Quality</span></button><button id="bHelp">कंट्रोल <span>Controls</span></button></nav>
+  <footer>Map data © OpenStreetMap contributors (ODbL). Textures: Poly Haven (CC0).</footer>
+</main>
+
+<main id="paused" class="screen dim" hidden><div class="panel"><h2>रुका हुआ <span>Paused</span></h2><nav><button id="pRes">वापस खेलें <span>Resume</span></button><button id="pMap">नक्शा <span>Map</span></button><button id="pSet">सेटिंग्स <span>Settings</span></button><button id="pQual">ग्राफ़िक्स <span>Graphics Quality</span></button><button id="pHelp">कंट्रोल <span>Controls</span></button><button id="pFix">फँस गए? <span>Unstick me</span></button><button id="pMenu">मुख्य मेन्यू <span>Save and exit to menu</span></button></nav></div></main>
+
+<main id="confirm" class="screen dim" hidden><div class="panel"><h2>नया खेल? <span>New game</span></h2><p>पुराना सेव मिट जाएगा। This replaces your saved progress.</p><nav><button id="bYes">नया खेल शुरू करें <span>Start new game</span></button><button data-back>रहने दें <span>Cancel</span></button></nav></div></main>
+
+<main id="settings" class="screen dim" hidden><div class="panel wide"><h2>सेटिंग्स <span>Settings</span></h2>
+  <div class="grid">
+    <label>कुल आवाज़ <small>Master volume</small><input type="range" min="0" max="1" step=".05" data-s="master"><output></output></label>
+    <label>इफ़ेक्ट <small>Effects and engines</small><input type="range" min="0" max="1" step=".05" data-s="sfx"><output></output></label>
+    <label>शहर का शोर <small>City ambience</small><input type="range" min="0" max="1" step=".05" data-s="amb"><output></output></label>
+    <label>संगीत <small>Music</small><input type="range" min="0" max="1" step=".05" data-s="music"><output></output></label>
+    <label>माउस की गति <small>Mouse sensitivity</small><input type="range" min=".3" max="3" step=".1" data-s="sens"><output></output></label>
+    <label>दृश्य कोण <small>Field of view</small><input type="range" min="50" max="90" step="1" data-s="fov"><output></output></label>
+    <label>मौसम <small>Weather</small><select data-s="weather"><option value="auto">अपने आप / Auto</option><option value="clear">साफ़ / Clear</option><option value="haze">धुंध / Haze</option><option value="rain">बारिश / Rain</option></select></label>
+    <label>समय बदलें <small>Jump to time of day</small><select id="sTime"><option value="">चुनें / Choose</option><option value="7.3">सुबह / Morning</option><option value="14">दोपहर / Afternoon</option><option value="17.6">शाम / Evening</option><option value="21">रात / Night</option></select></label>
+    <label class="chk"><input type="checkbox" data-s="clock">समय चलता रहे <small>Clock keeps running</small></label>
+    <label class="chk"><input type="checkbox" data-s="invert">माउस उल्टा <small>Invert mouse Y</small></label>
+    <label class="chk"><input type="checkbox" data-s="dyn">डायनामिक रिज़ॉल्यूशन <small>Lower resolution when slow</small></label>
+    <label class="chk"><input type="checkbox" data-s="fps">FPS दिखाएँ <small>Show frame rate</small></label>
+  </div><nav><button data-back>ठीक है <span>Done</span></button></nav></div></main>
+
+<main id="quality" class="screen dim" hidden><div class="panel"><h2>ग्राफ़िक्स <span>Graphics Quality</span></h2><p>बदलने पर शहर दोबारा लोड होगा, आपकी प्रगति बनी रहेगी। Changing this reloads the city and keeps your progress.</p>
+  <nav><button data-q="low">Low <span>Integrated graphics</span></button><button data-q="medium">Medium <span>AO, sun shafts</span></button><button data-q="high">High <span>Reflections, DOF, 1K textures</span></button><button data-q="ultra">Ultra <span>4K shadows, longest view</span></button><button data-back>वापस <span>Back</span></button></nav></div></main>
+
+<main id="help" class="screen dim" hidden><div class="panel wide"><h2>कंट्रोल <span>Controls</span></h2>
+  <dl><dt>W A S D</dt><dd>चलना, गाड़ी चलाना / Walk, drive</dd><dt>Mouse</dt><dd>देखना / Look (click the game first)</dd><dt>Shift</dt><dd>दौड़ना / Sprint</dd><dt>Space</dt><dd>कूदना, हैंड ब्रेक / Jump, handbrake</dd><dt>E</dt><dd>गाड़ी में बैठना, उतरना / Enter, exit vehicle</dd><dt>F</dt><dd>बात करना, चाय, घंटी / Interact</dd><dt>V</dt><dd>कैमरा बदलना / Change camera</dd><dt>H · L</dt><dd>हॉर्न · हेडलाइट / Horn · Headlights</dd><dt>M</dt><dd>नक्शा / Map (click to set a marker)</dd><dt>Esc</dt><dd>रोकना / Pause</dd></dl>
+  <nav><button data-back>ठीक है <span>Done</span></button></nav></div></main>
+
+<main id="mapS" class="screen dim" hidden><div class="mapbox"><canvas id="mapC"></canvas><div class="mapbar"><p id="mapHint">नक्शे पर क्लिक करके निशान लगाइए / Click the map to set a marker</p><small>© OpenStreetMap contributors</small><button data-back>बंद करें <span>Close</span></button></div></div></main>
+
+<main id="fail" class="screen dim" hidden><div class="panel"><h2 id="failH"></h2><p id="failE"></p><nav><button id="failB">फिर कोशिश करें <span>Try again</span></button></nav></div></main>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
