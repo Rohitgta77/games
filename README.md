@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://rohitgta77.github.io/games/"><img src="games-preview.png" alt="Desi browser games ki home page: purana TV aur chhe games" width="100%"></a>
+<a href="https://rohitgta77.github.io/games/"><img src="games.gif" alt="TV par ek ke baad ek nau desi games, neeche sabke logo" width="100%"></a>
 
 # 🎮 Desi browser games
 
