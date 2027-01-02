@@ -1,37 +1,30 @@
-# KANPUR – The City of Dreams
+# Kanpur: The City of Dreams
 
-A browser game set around Ghanta Ghar, Kanpur Central and Shree Jhandeshwar Maharaj Mandir.
+A browser game set around Ghanta Ghar, Kanpur Central and Shree Jhandeshwar Maharaj Mandir, with a seven-mission story in Hindi.
 
-## Run
+**Play:** https://rohitgta77.github.io/games/kanpur/index.html
 
-Double-click `start.bat`, then play at http://localhost:5190/. Nothing needs to be installed. Keep the black window open while playing.
-Opening `index.html` directly as a file will not work, because browsers block modules loaded that way.
+## Files
 
-With Node.js you can instead use `npm install` and `npm run dev`. This Vite setup has **not been tested**; Node was not available on the machine where the game was built.
+The whole game is `index.html`. It needs an internet connection, because three.js and the fonts load from the web.
 
-## Controls
+Everything else in this folder (`src`, `assets`, `vendor`, `ui.css`, `package.json`, `vite.config.js`) belongs to the previous version and is not used by the game.
 
-| Key | Action |
-| --- | --- |
-| W A S D, mouse | Move or drive, look |
-| Shift / Space | Sprint / jump, handbrake |
-| E / F | Enter or exit a vehicle / talk, eat, ring the bell |
-| V / H / L | Camera / horn / headlights |
-| M / Esc | Map / pause |
+`start.bat` runs the game on your own Windows computer at http://localhost:5190/.
+
+## Voices
+
+If the browser has a Hindi voice, the dialogue is spoken with it. Otherwise the game shows subtitles only.
 
 ## What is real and what is not
 
-- Roads, railway tracks, platforms and mapped building outlines come from OpenStreetMap.
-- The clock tower, the temple and the buildings beside the temple were modelled by hand after looking at public Street View. No Google imagery or map tile is included in the game.
-- Most other buildings are generated to fill the gaps between mapped ones. Their shops, names and heights are invented.
-- The city-side front of Kanpur Central, and building backs and exact dimensions, are approximations.
-
-## Code
-
-`src/main.js` runs the game loop. Other folders: `world`, `buildings`, `environment`, `rendering`, `physics`, `vehicles`, `traffic`, `characters`, `npc`, `missions`, `audio`, `ui`, `core`.
+- Roads, railway tracks and mapped building outlines come from OpenStreetMap.
+- The clock tower, the temple and the buildings beside it were modelled by hand after looking at public Street View. No Google imagery or map tile is included in the game.
+- Houses missing from the map are filled in. Shops, their names and building heights are invented.
+- The front of Kanpur Central, building backs and exact dimensions are approximations.
+- The story and all characters are fictional.
 
 ## Credits
 
 - Map data © OpenStreetMap contributors, ODbL: https://www.openstreetmap.org/copyright
-- Textures: Poly Haven, CC0
-- three.js r170, MIT. Rapier 0.14, Apache-2.0. Licence files are in `vendor`.
+- three.js, MIT
