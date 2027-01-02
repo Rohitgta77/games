@@ -4,7 +4,7 @@
 
 # 🎮 Desi browser games
 
-**Free hai, kuch install nahi karna. Phone aur computer dono par khelo (Kanpur sirf computer par).**
+**Free hai, kuch install nahi karna. Phone aur computer dono par khelo.**
 
 ### [▶️ Abhi khelo: rohitgta77.github.io/games](https://rohitgta77.github.io/games/)
 
@@ -49,24 +49,24 @@ Phone par button screen par aate hain. Game English mein hai aur internet chahiy
 
 ## 🕰️ Kanpur: The City of Dreams
 
-<a href="https://rohitgta77.github.io/games/kanpur/index.html"><img src="kanpur-preview.jpg" alt="Kanpur ka game: Ghanta Ghar ke paas ki sadak" width="100%"></a>
+<a href="https://rohitgta77.github.io/games/kanpur/index.html"><img src="kanpur-preview.jpg" alt="Shaam mein Ghanta Ghar ke saamne laal gaadi, upar Hindi sadak board" width="100%"></a>
 
-**Sirf computer par: keyboard aur mouse chahiye.**
+3D open city. Ghanta Ghar, Kanpur Central aur Shree Jhandeshwar Maharaj Mandir ke aas paas ki sadkein, galiyan aur makaan [OpenStreetMap](https://www.openstreetmap.org/copyright) ke asli naksh se hain. Khaali jagah ke ghar, dukaanein aur unke naam andaaze se bhare hain.
 
-3D open city. Ghanta Ghar, Kanpur Central aur Shree Jhandeshwar Maharaj Mandir. Sadkein, railway track aur naksh mein bane makaan [OpenStreetMap](https://www.openstreetmap.org/copyright) se hain. Khaali jagah ki imaratein, dukaanein aur unke naam andaaze se hain.
+**7 mission ki kahani, cutscene aur Hindi dialogue:** Arjun saat saal baad Kanpur lautta hai, haath mein babuji ki dukaan ki chaabi lekar. Par Lallan Seth ko poori gali chahiye. Saath mein Guddu, Dadi, Chai Chacha, Pandit ji aur Inspector Meera hain. Aakhir mein faisla tumhara. Kahani aur sab log kalpanik hain.
 
-Paidal ghoomo ya bike, auto aur car chalao. **5 mission** hain, aur sawari ko manzil tak pahunchakar paise kamao.
+Paidal ghoomo ya gaadi, auto, truck aur bus chalao.
 
 | Button | Kaam |
 |---|---|
-| `W A S D` + mouse | Chalna ya gaadi chalana, dekhna |
-| `Shift` / `Space` | Daudo / koodo, gaadi mein handbrake |
-| `E` | Gaadi mein baitho ya utro |
-| `F` | Baat karo, khao, mandir ki ghanti bajao |
-| `V` / `H` / `L` | Camera / horn / headlight |
-| `M` / `Esc` | Map / pause |
+| `W A S D` / `Arrow` | Chalna ya gaadi chalana |
+| `F` | Gaadi mein baitho ya utro |
+| `Space` | Koodo, gaadi mein drift |
+| `Shift` | Daudo |
+| `N` | Agle mission par jao |
+| `M` / `P` | Map / pause |
 
-Game Hindi aur English mein hai. Pehli baar khulne mein thoda samay lagta hai. Atke to Graphics ko **Low** karo.
+Phone par button screen par aate hain. Menu English mein hai aur internet chahiye. Hindi awaaz tab aati hai jab browser mein Hindi voice ho, warna subtitles dikhte hain. Atke to Graphics ko **Low** karo.
 
 ### [▶️ Kanpur khelo](https://rohitgta77.github.io/games/kanpur/index.html)
 
@@ -194,14 +194,14 @@ Mohalle mein gunde ghus aaye hain. Hero tum ho. Laal gola band hone se pehle chh
 
 ## 🛠️ Kaise bana hai
 
-Har game ek hi HTML file hai: seedha HTML, CSS aur JavaScript. Sirf Kanpur ka apna folder hai. Koi build step nahi. Library sirf 3D games mein hai: Monsoon GT, Noida Drive aur Kanpur mein [three.js](https://threejs.org), aur Kanpur mein physics ke liye [Rapier](https://rapier.rs).
+Har game ek hi HTML file hai: seedha HTML, CSS aur JavaScript. Koi build step nahi. Library sirf 3D games mein hai: Monsoon GT, Noida Drive aur Kanpur mein [three.js](https://threejs.org).
 
 | File | Kya hai |
 |---|---|
 | [`index.html`](index.html) | Home page |
 | [`noida.html`](noida.html) | Noida Drive |
 | [`voice-maker.html`](voice-maker.html) | Noida Drive ka voice recorder |
-| [`kanpur/`](kanpur) | Kanpur: The City of Dreams |
+| [`kanpur/index.html`](kanpur/index.html) | Kanpur: The City of Dreams |
 | [`monsoon.html`](monsoon.html) | Monsoon GT |
 | [`baoli.html`](baoli.html) | Baoli ka Raaz |
 | [`highway.html`](highway.html) | Highway Raja |
@@ -209,7 +209,7 @@ Har game ek hi HTML file hai: seedha HTML, CSS aur JavaScript. Sirf Kanpur ka ap
 | [`mummy.html`](mummy.html) | Mummy Aa Gayi! |
 | [`dhaayn.html`](dhaayn.html) | Dhaayn Dhaayn! |
 
-Apne computer par chalane ke liye file download karo aur browser mein kholo. Kanpur ke liye poora `kanpur` folder download karo aur Windows par `start.bat` chalao.
+Apne computer par chalane ke liye file download karo aur browser mein kholo.
 
 <div align="center">
 

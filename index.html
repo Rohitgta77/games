@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>Desi browser games</title>
-<meta name="description" content="Aath free desi browser games: Noida Drive 3D open city, Kanpur 3D open city, Monsoon GT 3D car race, Baoli ka Raaz arcade adventure, Highway Raja car race, Kabadi Raja scrap trading, Mummy Aa Gayi! comedy aur Dhaayn Dhaayn! gun fight. Phone aur computer dono par, Kanpur sirf computer par.">
+<meta name="description" content="Aath free desi browser games: Noida Drive 3D open city, Kanpur 3D open city, Monsoon GT 3D car race, Baoli ka Raaz arcade adventure, Highway Raja car race, Kabadi Raja scrap trading, Mummy Aa Gayi! comedy aur Dhaayn Dhaayn! gun fight. Phone aur computer dono par.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#5fb4f0">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Desi browser games: free, bina install">
-<meta property="og:description" content="Noida Drive, Kanpur, Monsoon GT, Baoli ka Raaz, Highway Raja, Kabadi Raja, Mummy Aa Gayi! aur Dhaayn Dhaayn!. Phone aur computer dono par khelo, Kanpur sirf computer par.">
+<meta property="og:description" content="Noida Drive, Kanpur, Monsoon GT, Baoli ka Raaz, Highway Raja, Kabadi Raja, Mummy Aa Gayi! aur Dhaayn Dhaayn!. Phone aur computer dono par khelo.">
 <meta property="og:url" content="https://rohitgta77.github.io/games/">
 <meta property="og:image" content="https://rohitgta77.github.io/games/games-preview.png">
 <meta property="og:image:width" content="1280">
@@ -144,7 +144,7 @@ footer{background:var(--dado);color:#fff;padding:0 16px 18px;text-align:center;f
 <div class="room">
   <header>
     <div class="board"><h1>Desi browser games</h1></div>
-    <p>Free hai, kuch install nahi karna. <span>Phone aur computer dono par khelo.</span> <span>Kanpur sirf computer par.</span></p>
+    <p>Free hai, kuch install nahi karna. <span>Phone aur computer dono par khelo.</span></p>
   </header>
 
   <div class="set" id="set">
@@ -179,7 +179,7 @@ footer{background:var(--dado);color:#fff;padding:0 16px 18px;text-align:center;f
   <p>3D open city. Asli Indian gaadiyan, Expressway aur Sector 132. Do kahaniyan, 24 mission aur Hindi dialogue, gun fight, aur police se bacho.</p></a></li>
 <li><a class="cas" href="kanpur/index.html" data-m="kanpur.mp4" data-w="#ffa25c" data-d="#8a2f1c" data-b="Ghanta Ghar ghoomo" style="--c:#d9622b">
   <span class="art"><img src="kanpur-preview.jpg" alt=""></span><h3>Kanpur</h3>
-  <p>3D open city. Ghanta Ghar, Kanpur Central aur Jhandeshwar Mandir, asli naksh ki sadkon par. Bike, auto aur car chalao, 5 mission aur sawari. Sirf computer par: keyboard aur mouse chahiye.</p></a></li>
+  <p>3D open city. Ghanta Ghar, Kanpur Central aur Jhandeshwar Mandir, asli naksh ki sadkon par. Babuji ki dukaan bachao: 7 mission ki kahani, cutscene aur Hindi dialogue. Gaadi, auto, truck ya bus, jo mile chalao.</p></a></li>
 <li><a class="cas" href="monsoon.html" data-m="monsoon.mp4" data-w="#5fb4f0" data-d="#1d5f9e" data-b="3D race khelo" style="--c:#2b7fc9">
   <span class="art"><img src="monsoon-preview.jpg" alt="" style="object-position:50% 80%"></span><h3>Monsoon GT</h3>
   <p>Realistic 3D car race. 10 sheher, 7 gaadiyan. Toofan, barf, tunnel aur samundar ke neeche nitro ke saath daudo. Zor se takraye to gaadi tabah!</p></a></li>
@@ -277,7 +277,7 @@ const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return nul
 const time=s=>(s/60|0)+':'+(s%60<10?'0':'')+(s%60).toFixed(1);
 const REC=[
   ()=>{const n=+(get('noida-drive')||{}).n||0;return n&&`Tumne 15 mein se ${n} mission poore kiye`},
-  ()=>{const n=Math.min(5,+(get('kanpur-save')||{}).mission||0);return n&&`Tumne 5 mein se ${n} mission poore kiye`},
+  ()=>{const n=Math.min(7,+(get('kanpur-dreams')||{}).n||0);return n&&`Tumne 7 mein se ${n} mission poore kiye`},
   ()=>{const t=[0,1,2].map(i=>+get('mgt-best'+i)).filter(x=>x>0);return t.length&&'Tumhara best time: '+time(Math.min(...t))},
   ()=>{const n=Object.keys((get('baoli')||{}).d||{}).length;return n&&`Tumne 10 mein se ${n} level paar kiye`},
   ()=>{const l=get('hraja-lv'),n=Array.isArray(l)?l.filter(p=>p>0&&p<4).length:0;return n&&`Tumne 10 mein se ${n} level jeete`},
