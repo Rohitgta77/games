@@ -1,4 +1,4 @@
-# Kanpur: The City of Dreams
+# Kanpur Drive
 
 A browser game set around Ghanta Ghar, Kanpur Central and Shree Jhandeshwar Maharaj Mandir, with a seven-mission story in Hindi.
 

@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Kanpur: The City of Dreams</title>
-<meta name="description" content="Kanpur: The City of Dreams is a free open-world 3D browser game. Walk and drive the real roads of Kanpur around Ghanta Ghar, Kanpur Central and Jhandeshwar Maharaj Mandir, and play a seven-mission story with Hindi voices. Works on phone and computer.">
+<title>Kanpur Drive</title>
+<meta name="description" content="Kanpur Drive is a free open-world 3D browser game. Walk and drive the real roads of Kanpur around Ghanta Ghar, Kanpur Central and Jhandeshwar Maharaj Mandir, and play a seven-mission story with Hindi voices. Works on phone and computer.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#191c20">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Kanpur: The City of Dreams">
+<meta property="og:title" content="Kanpur Drive">
 <meta property="og:description" content="The real roads of Kanpur, Ghanta Ghar, Kanpur Central and a seven-mission story with Hindi voices. Free to play, nothing to install.">
 <meta property="og:url" content="https://rohitgta77.github.io/games/kanpur/">
 <meta property="og:image" content="https://rohitgta77.github.io/games/kanpur-preview.jpg">
@@ -129,9 +129,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   <button class="tb foot" id="bAtk">HIT</button><button class="tb foot" id="bRun">RUN</button><button class="tb foot" id="bJmp">JUMP</button><button class="tb foot" id="bWep">SWAP</button><button class="tb foot" id="bAim">AIM</button><button class="tb foot" id="bCov">COVER</button>
   <button class="tb" id="bCar">CAR</button><button class="tb" id="bPau" aria-label="Pause">II</button>
 </div>
-<div id="load"><h1 class="logo">Kanpur<b style="display:block;font-size:.5em;line-height:1.15">City of Dreams</b></h1><div class="bar" style="margin-top:26px"><i id="lb"></i></div><div id="lt">Loading the city</div></div>
+<div id="load"><h1 class="logo">Kanpur <b>Drive</b></h1><div class="bar" style="margin-top:26px"><i id="lb"></i></div><div id="lt">Loading the city</div></div>
 <div id="menu" class="hide">
-  <h1 class="logo">Kanpur<b style="display:block;font-size:.5em;line-height:1.15">City of Dreams</b></h1>
+  <h1 class="logo">Kanpur <b>Drive</b></h1>
   <p id="mtx"></p>
   <div class="rowb"><button class="btn" id="play">Play</button><button class="btn b2" id="fresh">New game</button><button class="btn b2" id="opt">Controls and settings</button></div>
   <p style="font-size:12px;opacity:.75;margin-top:12px">Roads, lanes and building outlines: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit">© OpenStreetMap contributors</a>. Houses missing from the map are filled in. The story and all characters are fictional.<span id="vcr"></span></p>
@@ -2342,7 +2342,7 @@ MS.push(
 /* 1 */{n:'Kanpur Central',at:[SNP,'Chai Chacha'],pay:200,*run(){
   PL.hp=100;const X=PL.x,Z=PL.z;
   yield*tCut('hope',{},[
-    {s:.1,f:()=>chap('Kanpur: The City of Dreams','CHAPTER 1 · KANPUR CENTRAL')},
+    {s:.1,f:()=>chap('Kanpur Drive','CHAPTER 1 · KANPUR CENTRAL')},
     ['Arjun','मेरा नाम अर्जुन है। सात साल बाद कानपुर लौटा हूँ।','Mera naam Arjun hai. Saat saal baad Kanpur lauta hoon.',look2([183,7,183],[203.7,3,189.6],[217,7,211],9,52)],
     ['Arjun','जेब में बाबूजी की दुकान की चाबी है, और दिल में थोड़ा सा डर।','Jeb mein Babuji ki dukaan ki chaabi hai, aur dil mein thoda sa darr.',look2([X-8,2,Z-9],[X-4,1.8,Z-5],[X,1.5,Z],8,40)],
     ['Arjun','ये शहर सपने भी देता है, और धक्के भी।','Yeh sheher sapne bhi deta hai, aur dhakke bhi.']],{fr:1});
