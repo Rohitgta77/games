@@ -4,11 +4,11 @@
 
 # 🎮 Desi browser games
 
-**Free hai, kuch install nahi karna. Phone aur computer dono par khelo.**
+**Free hai, kuch install nahi karna. Phone aur computer dono par khelo (WHITEOUT sirf computer par).**
 
 ### [▶️ Abhi khelo: rohitgta77.github.io/games](https://rohitgta77.github.io/games/)
 
-[🚗 Noida Drive](#noida-drive) · [🕰️ Kanpur](#kanpur) · [🏎️ Monsoon GT](#monsoon-gt) · [🪔 Baoli ka Raaz](#baoli-ka-raaz) · [🏁 Highway Raja](#-highway-raja) · [🛒 Kabadi Raja](#-kabadi-raja) · [😱 Mummy Aa Gayi!](#-mummy-aa-gayi) · [💥 Dhaayn Dhaayn!](#-dhaayn-dhaayn)
+[🚗 Noida Drive](#noida-drive) · [🕰️ Kanpur](#kanpur) · [🏎️ Monsoon GT](#monsoon-gt) · [❄️ WHITEOUT](#whiteout) · [🪔 Baoli ka Raaz](#baoli-ka-raaz) · [🏁 Highway Raja](#-highway-raja) · [🛒 Kabadi Raja](#-kabadi-raja) · [😱 Mummy Aa Gayi!](#-mummy-aa-gayi) · [💥 Dhaayn Dhaayn!](#-dhaayn-dhaayn)
 
 </div>
 
@@ -92,6 +92,30 @@ Realistic 3D car race. 10 level, 10 jagah: Chennai, Konkan, Mumbai, Lonavala, Ja
 Game atke to menu mein Graphics ko **Low** karo. Is game ko chalne ke liye internet chahiye.
 
 ### [▶️ Monsoon GT khelo](https://rohitgta77.github.io/games/monsoon.html)
+
+---
+
+<a id="whiteout"></a>
+
+## ❄️ WHITEOUT: Extreme Snow Rally
+
+<a href="https://rohitgta77.github.io/games/whiteout.html"><img src="whiteout-preview.jpg" alt="Barfile pahaadon ke beech rally car, aage checkpoint arch" width="100%"></a>
+
+3D snow rally. 7.5 km ka pahaadi raasta: hairpin mod, khaai, tunnel, pul aur jami hui jheel. Barfbaari aur toofan race ke beech badalte hain.
+
+**5 mode:** Career (6 stage, top 3 mein aao to agla khulega), Extreme Snow Rally (6 gaadiyan tak), Time Trial (apne best ke ghost ke saath), Checkpoint Challenge aur Free Roam.
+
+| Button | Kaam |
+|---|---|
+| `W A S D` / `Arrow` | Gas, brake, mudna |
+| `Space` / `Shift` | Handbrake / nitro |
+| `C` / `L` | Camera / headlight |
+| `R` | Gaadi wapas sadak par |
+| `Esc` | Pause |
+
+**Sirf computer par**, keyboard ya gamepad se. Game English mein hai aur internet chahiye. Ye bhaari game hai: accha graphics card ho to best, atke to Settings mein Graphics ko **Low** karo.
+
+### [▶️ WHITEOUT khelo](https://rohitgta77.github.io/games/whiteout.html)
 
 ---
 
@@ -194,7 +218,7 @@ Mohalle mein gunde ghus aaye hain. Hero tum ho. Laal gola band hone se pehle chh
 
 ## 🛠️ Kaise bana hai
 
-Har game ek hi HTML file hai: seedha HTML, CSS aur JavaScript. Koi build step nahi. Library sirf 3D games mein hai: Monsoon GT, Noida Drive aur Kanpur mein [three.js](https://threejs.org).
+Har game ek hi HTML file hai: seedha HTML, CSS aur JavaScript. Koi build step nahi, sirf WHITEOUT TypeScript se build hota hai. Library sirf 3D games mein hai: Monsoon GT, Noida Drive, Kanpur aur WHITEOUT mein [three.js](https://threejs.org), aur WHITEOUT ki physics mein [Rapier](https://rapier.rs).
 
 | File | Kya hai |
 |---|---|
@@ -203,6 +227,7 @@ Har game ek hi HTML file hai: seedha HTML, CSS aur JavaScript. Koi build step na
 | [`voice-maker.html`](voice-maker.html) | Noida Drive ka voice recorder |
 | [`kanpur/index.html`](kanpur/index.html) | Kanpur: The City of Dreams |
 | [`monsoon.html`](monsoon.html) | Monsoon GT |
+| [`whiteout.html`](whiteout.html) | WHITEOUT: Extreme Snow Rally |
 | [`baoli.html`](baoli.html) | Baoli ka Raaz |
 | [`highway.html`](highway.html) | Highway Raja |
 | [`kabadi.html`](kabadi.html) | Kabadi Raja |
