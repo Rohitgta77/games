@@ -4,11 +4,11 @@
 
 # 🎮 Desi browser games
 
-**Free hai, kuch install nahi karna. Phone aur computer dono par khelo.**
+**Free hai, kuch install nahi karna. Phone aur computer dono par khelo (Kanpur sirf computer par).**
 
 ### [▶️ Abhi khelo: rohitgta77.github.io/games](https://rohitgta77.github.io/games/)
 
-[🚗 Noida Drive](#noida-drive) · [🏎️ Monsoon GT](#monsoon-gt) · [🪔 Baoli ka Raaz](#baoli-ka-raaz) · [🏁 Highway Raja](#-highway-raja) · [🛒 Kabadi Raja](#-kabadi-raja) · [😱 Mummy Aa Gayi!](#-mummy-aa-gayi) · [💥 Dhaayn Dhaayn!](#-dhaayn-dhaayn)
+[🚗 Noida Drive](#noida-drive) · [🕰️ Kanpur](#kanpur) · [🏎️ Monsoon GT](#monsoon-gt) · [🪔 Baoli ka Raaz](#baoli-ka-raaz) · [🏁 Highway Raja](#-highway-raja) · [🛒 Kabadi Raja](#-kabadi-raja) · [😱 Mummy Aa Gayi!](#-mummy-aa-gayi) · [💥 Dhaayn Dhaayn!](#-dhaayn-dhaayn)
 
 </div>
 
@@ -42,6 +42,33 @@ Phone par button screen par aate hain. Game English mein hai aur internet chahiy
 **[Behind the Scenes](https://rohitgta77.github.io/games/behind-the-scenes.html):** 31 live demos (English) that show how the graphics, physics and performance work.
 
 **[Voice maker](https://rohitgta77.github.io/games/voice-maker.html):** game ki 615 Hindi lines ko Gemini text to speech se emotion ke saath record karne wala tool. Apni Gemini key chahiye, wo kahin save nahi hoti.
+
+---
+
+<a id="kanpur"></a>
+
+## 🕰️ Kanpur: The City of Dreams
+
+<a href="https://rohitgta77.github.io/games/kanpur/index.html"><img src="kanpur-preview.jpg" alt="Kanpur ka game: Ghanta Ghar ke paas ki sadak" width="100%"></a>
+
+**Sirf computer par: keyboard aur mouse chahiye.**
+
+3D open city. Ghanta Ghar, Kanpur Central aur Shree Jhandeshwar Maharaj Mandir. Sadkein, railway track aur naksh mein bane makaan [OpenStreetMap](https://www.openstreetmap.org/copyright) se hain. Khaali jagah ki imaratein, dukaanein aur unke naam andaaze se hain.
+
+Paidal ghoomo ya bike, auto aur car chalao. **5 mission** hain, aur sawari ko manzil tak pahunchakar paise kamao.
+
+| Button | Kaam |
+|---|---|
+| `W A S D` + mouse | Chalna ya gaadi chalana, dekhna |
+| `Shift` / `Space` | Daudo / koodo, gaadi mein handbrake |
+| `E` | Gaadi mein baitho ya utro |
+| `F` | Baat karo, khao, mandir ki ghanti bajao |
+| `V` / `H` / `L` | Camera / horn / headlight |
+| `M` / `Esc` | Map / pause |
+
+Game Hindi aur English mein hai. Pehli baar khulne mein thoda samay lagta hai. Atke to Graphics ko **Low** karo.
+
+### [▶️ Kanpur khelo](https://rohitgta77.github.io/games/kanpur/index.html)
 
 ---
 
@@ -167,13 +194,14 @@ Mohalle mein gunde ghus aaye hain. Hero tum ho. Laal gola band hone se pehle chh
 
 ## 🛠️ Kaise bana hai
 
-Har game ek hi HTML file hai: seedha HTML, CSS aur JavaScript. Koi build step nahi. Library sirf Monsoon GT aur Noida Drive mein hai: [three.js](https://threejs.org), 3D ke liye.
+Har game ek hi HTML file hai: seedha HTML, CSS aur JavaScript. Sirf Kanpur ka apna folder hai. Koi build step nahi. Library sirf 3D games mein hai: Monsoon GT, Noida Drive aur Kanpur mein [three.js](https://threejs.org), aur Kanpur mein physics ke liye [Rapier](https://rapier.rs).
 
 | File | Kya hai |
 |---|---|
 | [`index.html`](index.html) | Home page |
 | [`noida.html`](noida.html) | Noida Drive |
 | [`voice-maker.html`](voice-maker.html) | Noida Drive ka voice recorder |
+| [`kanpur/`](kanpur) | Kanpur: The City of Dreams |
 | [`monsoon.html`](monsoon.html) | Monsoon GT |
 | [`baoli.html`](baoli.html) | Baoli ka Raaz |
 | [`highway.html`](highway.html) | Highway Raja |
@@ -181,7 +209,7 @@ Har game ek hi HTML file hai: seedha HTML, CSS aur JavaScript. Koi build step na
 | [`mummy.html`](mummy.html) | Mummy Aa Gayi! |
 | [`dhaayn.html`](dhaayn.html) | Dhaayn Dhaayn! |
 
-Apne computer par chalane ke liye file download karo aur browser mein kholo.
+Apne computer par chalane ke liye file download karo aur browser mein kholo. Kanpur ke liye poora `kanpur` folder download karo aur Windows par `start.bat` chalao.
 
 <div align="center">
 
